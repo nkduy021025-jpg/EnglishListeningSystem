@@ -1,35 +1,11 @@
-﻿.listening-landing {
-    background: #f8f5ee;
-}
-
-.listening-landing .listening-nav {
+﻿.listening-landing .listening-nav {
     padding-block: .9rem;
-    background: #f8f5ee;
-    border-bottom: 1px solid #e4ddd0;
-}
-
-.listening-landing .navbar-brand {
-    color: #19382f;
-    font-weight: 800;
-    letter-spacing: -.045em;
-    word-break: normal;
-}
-
-.listening-nav .btn {
-    border: 1px solid #a9b5a9;
-    color: #19382f;
-    border-radius: 2rem;
-    font-weight: 650;
-    padding-inline: 1.1rem;
-}
-
-.listening-nav .btn:hover {
-    background: #19382f;
-    color: white;
+    background: var(--bg-cream);
+    border-bottom: 1px solid var(--border-beige);
 }
 
 .listening-home {
-    color: #19382f;
+    color: var(--brand-forest);
     margin-block: clamp(1.25rem, 4vw, 3rem) 2rem;
 }
 
@@ -40,35 +16,34 @@
     gap: clamp(2rem, 5vw, 5rem);
     padding: clamp(1.65rem, 5vw, 5rem);
     border-radius: 1.75rem;
-    background: #142f28;
-    color: #fff8ea;
+    background: var(--brand-forest-dark);
+    color: var(--ink-light);
 }
 
 .listening-label {
     margin: 0 0 1rem;
-    color: #ffbd8e;
+    color: var(--brand-peach);
     font-size: .78rem;
-    font-weight: 750;
+    font-weight: 700;
     letter-spacing: .14em;
     text-transform: uppercase;
 }
 
 .listening-intro h1 {
     margin: 0;
-    font-family: Georgia, serif;
     font-size: clamp(2.45rem, 5.1vw, 5.2rem);
     line-height: 1.08;
     letter-spacing: -.06em;
 }
 
 .listening-intro h1 span {
-    color: #ffbd8e;
+    color: var(--brand-peach);
 }
 
 .listening-description {
     max-width: 36rem;
     margin: 1.35rem 0 1.75rem;
-    color: #d7e0d4;
+    color: var(--surface-sage);
     font-size: clamp(1rem, 1.4vw, 1.16rem);
     line-height: 1.7;
 }
@@ -86,26 +61,24 @@
     align-items: center;
     gap: .55rem;
     min-height: 2.8rem;
-    font-weight: 700;
     text-decoration: none;
 }
 
 .listening-primary {
-    padding: .55rem 1.1rem;
-    border: 1px solid transparent;
-    border-radius: 2rem;
-    background: #ffbd8e;
-    color: #142f28;
-}
-
-.listening-primary:hover {
-    background: #ffdbbc;
-    color: #142f28;
+    --bs-btn-padding-x: 1.1rem;
+    --bs-btn-padding-y: .55rem;
+    --bs-btn-color: var(--brand-forest-dark);
+    --bs-btn-bg: var(--brand-peach);
+    --bs-btn-hover-color: var(--brand-forest-dark);
+    --bs-btn-hover-bg: #ffdbbc;
+    --bs-btn-active-color: var(--bs-btn-hover-color);
+    --bs-btn-active-bg: var(--bs-btn-hover-bg);
 }
 
 .listening-secondary,
 .listening-secondary:hover {
-    color: #fff8ea;
+    color: var(--ink-light);
+    font-weight: 700;
 }
 
 .listening-secondary:hover {
@@ -113,7 +86,7 @@
 }
 
 .listening-actions :focus-visible {
-    outline: 2px solid #fff8ea;
+    outline: 2px solid var(--ink-light);
     outline-offset: 4px;
 }
 
@@ -138,12 +111,11 @@
     width: min(3.1%, .52rem);
     height: var(--bar-height);
     border-radius: 1rem;
-    background: #ffbd8e;
+    background: var(--brand-peach);
 }
 
 .listening-example blockquote p {
     margin: 0;
-    font-family: Georgia, serif;
     font-size: clamp(1.45rem, 2.5vw, 2.25rem);
     line-height: 1.15;
 }
@@ -154,7 +126,7 @@
 
 .listening-translation {
     margin: 0;
-    color: #d7e0d4;
+    color: var(--surface-sage);
 }
 
 .listening-guide {
@@ -163,7 +135,6 @@
 
 .listening-guide h2 {
     margin-bottom: 1.25rem;
-    font-family: Georgia, serif;
     font-size: clamp(1.85rem, 3vw, 2.7rem);
     letter-spacing: -.035em;
 }
@@ -180,9 +151,9 @@
 
 .listening-steps li {
     padding: 1.4rem;
-    border: 1px solid #e4ddd0;
+    border: 1px solid var(--border-beige);
     border-radius: 1rem;
-    background: #fffcf6;
+    background: var(--bg-card);
     counter-increment: listening-step;
 }
 
@@ -193,20 +164,20 @@
     height: 2.3rem;
     margin-bottom: .9rem;
     border-radius: 50%;
-    background: #e4ece3;
-    font-weight: 750;
+    background: var(--surface-sage);
+    font-weight: 700;
     content: counter(listening-step);
 }
 
 .listening-steps h3 {
     margin-bottom: .45rem;
     font-size: 1.15rem;
-    font-weight: 750;
+    font-weight: 700;
 }
 
 .listening-steps p {
     margin: 0;
-    color: #465e53;
+    color: var(--ink-muted);
     line-height: 1.6;
 }
 

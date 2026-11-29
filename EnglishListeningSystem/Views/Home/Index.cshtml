@@ -13,19 +13,19 @@
         <div class="listening-intro">
             <p class="listening-label">English Listening Practice</p>
             <h1 id="listening-title">Listen every day.<br /><span>Understand a little more.</span></h1>
-            <p class="listening-description">Practice listening by topic with English conversations from everyday life.</p>
+            <p class="listening-description">On Listenly, practice English listening by topic with everyday conversations.</p>
             <div class="listening-actions">
                 @if (signedIn && User.IsInRole("Student"))
                 {
-                    <a class="listening-primary" asp-controller="Student" asp-action="Index">Browse Topics <span aria-hidden="true">↗</span></a>
+                    <a class="btn listening-primary" asp-controller="Student" asp-action="Index">Browse Topics <span aria-hidden="true">↗</span></a>
                 }
                 else if (signedIn && User.IsInRole("Admin"))
                 {
-                    <a class="listening-primary" asp-controller="Admin" asp-action="Index">Admin Dashboard <span aria-hidden="true">↗</span></a>
+                    <a class="btn listening-primary" asp-controller="Admin" asp-action="Index">Admin Dashboard <span aria-hidden="true">↗</span></a>
                 }
                 else if (!signedIn)
                 {
-                    <button class="listening-primary" type="button" data-bs-toggle="modal" data-bs-target="#registerModal">
+                    <button class="btn listening-primary" type="button" data-bs-toggle="modal" data-bs-target="#registerModal">
                         Start Listening <span aria-hidden="true">↗</span>
                     </button>
                 }

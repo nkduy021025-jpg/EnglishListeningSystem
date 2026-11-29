@@ -7,7 +7,7 @@
 
 <partial name="_LessonMessages" />
 
-<div class="card border-0 shadow-sm">
+<div class="card shadow-sm">
     <div class="card-body p-4">
         <h1 class="h4 mb-3">Discard Lesson Draft?</h1>
         <p class="text-body-secondary">Discard the draft to remove the uploaded audio and subtitles.</p>
@@ -15,7 +15,7 @@
             <input type="hidden" name="maDM" value="@maDM" />
             <input type="hidden" name="audioUrl" value="@Model" />
             <button class="btn btn-danger" type="submit">Discard Draft</button>
-            <a class="btn btn-outline-secondary" asp-action="Topic" asp-route-maDM="@maDM">Back to Topic</a>
+            <a class="btn btn-outline-primary" asp-action="Topic" asp-route-maDM="@maDM">Back to Topic</a>
         </form>
     </div>
 </div>

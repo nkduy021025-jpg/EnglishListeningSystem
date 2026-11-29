@@ -27,14 +27,14 @@
     <div class="alert alert-danger" role="alert">@thongBaoLoi</div>
 }
 
-<section class="card shadow-sm mb-4" aria-labelledby="tieuDeThongBaoPheDuyet">
+<section class="card approval-notifications shadow-sm mb-4" aria-labelledby="tieuDeThongBaoPheDuyet">
     <h2 class="h6 mb-0" id="tieuDeThongBaoPheDuyet">
-        <button class="btn btn-light d-flex align-items-center gap-2 w-100 p-3 text-start fw-semibold" type="button"
+        <button class="btn approval-toggle d-flex align-items-center gap-2 w-100 p-3 text-start" type="button"
                 data-bs-toggle="collapse" data-bs-target="#thongBaoPheDuyet"
                 aria-expanded="false" aria-controls="thongBaoPheDuyet">
-            <i class="bi bi-bell-fill text-primary" aria-hidden="true"></i>
+            <i class="bi bi-bell-fill approval-icon" aria-hidden="true"></i>
             <span>Pending Instructor Requests</span>
-            <span class="badge rounded-pill text-bg-danger" aria-label="Pending requests: @soLuongChoDuyet">@soLuongChoDuyet</span>
+            <span class="badge rounded-pill approval-count" aria-label="Pending requests: @soLuongChoDuyet">@soLuongChoDuyet</span>
             <i class="bi bi-chevron-down ms-auto" aria-hidden="true"></i>
         </button>
     </h2>
@@ -53,7 +53,7 @@
                             data-bs-toggle="modal" data-bs-target="#modalChiTietGiangVien" data-yeu-cau-id="@gv.Id"
                             data-ho-ten="@gv.HoTen" data-ten-dang-nhap="@gv.TenDangNhap" data-email="@gv.Email"
                             data-ngay-gui="@ngayGui">
-                        <i class="bi bi-person-vcard fs-5 text-primary" aria-hidden="true"></i>
+                        <i class="bi bi-person-vcard fs-5 approval-icon" aria-hidden="true"></i>
                         <span class="flex-grow-1 text-break">
                             <strong class="d-block">@gv.HoTen</strong>
                             <span class="d-block small text-body-secondary">@gv.TenDangNhap · @gv.Email</span>
@@ -129,11 +129,11 @@
                                     <td>
                                         @if (item.TrangThaiTK)
                                         {
-                                            <span class="badge text-bg-success">Active</span>
+                                            <span class="badge bg-success-subtle text-success-emphasis">Active</span>
                                         }
                                         else
                                         {
-                                            <span class="badge text-bg-danger">Locked</span>
+                                            <span class="badge bg-danger-subtle text-danger-emphasis">Locked</span>
                                         }
                                     </td>
                                     <td>
@@ -256,7 +256,7 @@
             </div>
             <div class="modal-footer">
                 <button class="btn btn-secondary" type="button" data-bs-dismiss="modal">Cancel</button>
-                <button class="btn btn-danger" type="submit">OK</button>
+                <button class="btn btn-warning" type="submit">OK</button>
             </div>
         </form>
     </div>
@@ -264,7 +264,7 @@
 
 <div class="modal fade" id="modalChiTietGiangVien" tabindex="-1" aria-labelledby="tieuDeModalDuyet" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content bg-white text-dark">
+        <div class="modal-content">
             <div class="modal-header">
                 <h2 class="modal-title fs-5" id="tieuDeModalDuyet">Instructor Registration Request</h2>
                 <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -282,7 +282,7 @@
                 </dl>
             </div>
             <div class="modal-footer">
-                <button class="btn btn-outline-danger" id="nutKhongDuyetGiangVien" type="button"
+                <button class="btn btn-danger" id="nutKhongDuyetGiangVien" type="button"
                         data-bs-toggle="modal" data-bs-target="#modalXacNhanHuyYeuCau">
                     <i class="bi bi-x-circle me-1" aria-hidden="true"></i>Reject
                 </button>
@@ -300,7 +300,7 @@
 <div class="modal fade" id="modalXacNhanHuyYeuCau" tabindex="-1" aria-labelledby="tieuDeModalHuyYeuCau"
      aria-describedby="noiDungModalHuyYeuCau" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <form class="modal-content bg-white text-dark" asp-action="HuyYeuCauGiangVien" asp-controller="Admin" method="post">
+        <form class="modal-content" asp-action="HuyYeuCauGiangVien" asp-controller="Admin" method="post">
             <div class="modal-header">
                 <h2 class="modal-title fs-5" id="tieuDeModalHuyYeuCau">Confirm Rejection</h2>
             </div>

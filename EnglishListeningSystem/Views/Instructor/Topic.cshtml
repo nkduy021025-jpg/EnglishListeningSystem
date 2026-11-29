@@ -26,11 +26,11 @@
 
 @if (Model.BaiHocs.Count == 0)
 {
-    <p class="card border-0 shadow-sm text-body-secondary text-center mb-0 p-5">This topic has no lessons yet.</p>
+    <p class="card shadow-sm text-body-secondary text-center mb-0 p-5">This topic has no lessons yet.</p>
 }
 else
 {
-    <ul class="card list-group list-group-flush border-0 shadow-sm overflow-hidden" aria-label="Lessons">
+    <ul class="card list-group list-group-flush shadow-sm overflow-hidden" aria-label="Lessons">
         @foreach (InstructorLessonSummary item in Model.BaiHocs)
         {
             string lopCapDo = "text-bg-secondary";
@@ -49,7 +49,7 @@ else
 
             <li class="list-group-item d-flex flex-wrap align-items-center justify-content-between gap-3 px-3 px-lg-4 py-3">
                 <div class="d-flex align-items-start gap-3">
-                    <span class="instructor-stat-icon bg-primary-subtle text-primary-emphasis">
+                    <span class="instructor-stat-icon">
                         <i class="bi bi-headphones" aria-hidden="true"></i>
                     </span>
                     <div class="text-break">
@@ -64,7 +64,7 @@ else
                     <a class="btn btn-sm btn-outline-primary text-nowrap" asp-action="DanhSachCauHoi" asp-route-maBH="@item.MaBH">
                         <i class="bi bi-list-ol me-1" aria-hidden="true"></i>View Questions
                     </a>
-                    <button class="btn btn-sm btn-outline-danger text-nowrap" type="button"
+                    <button class="btn btn-sm btn-danger text-nowrap" type="button"
                             data-bs-toggle="modal" data-bs-target="#modalXoaBaiHoc" data-ma-bai="@item.MaBH" data-ten="@item.TenBH">
                         <i class="bi bi-trash3 me-1" aria-hidden="true"></i>Delete
                     </button>
@@ -116,7 +116,7 @@ else
                 </div>
             </div>
             <div class="modal-footer">
-                <button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">Cancel</button>
+                <button class="btn btn-secondary" type="button" data-bs-dismiss="modal">Cancel</button>
                 <button class="btn btn-primary" type="submit">OK</button>
             </div>
         </form>
@@ -139,7 +139,7 @@ else
                 <p class="small text-body-secondary mb-0">Lessons with student activity are protected.</p>
             </div>
             <div class="modal-footer">
-                <button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">Cancel</button>
+                <button class="btn btn-secondary" type="button" data-bs-dismiss="modal">Cancel</button>
                 <button class="btn btn-danger" type="submit">Delete</button>
             </div>
         </form>

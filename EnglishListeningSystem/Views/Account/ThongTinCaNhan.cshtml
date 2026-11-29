@@ -54,11 +54,11 @@
                 <div class="profile-details rounded-3 p-3 mb-4">
                     <div class="d-flex flex-wrap align-items-center gap-2">
                         <span class="small">Role</span>
-                        <span class="badge text-bg-primary">@Model.VaiTro</span>
+                    <span class="badge bg-primary-subtle text-primary-emphasis">@Model.VaiTro</span>
                         @if (User.IsInRole("Student") || User.IsInRole("student"))
                         {
                             <span class="small ms-sm-2">Total Points</span>
-                            <span class="badge text-bg-warning">@Model.DiemTichLuy</span>
+                        <span class="badge bg-warning-subtle text-warning-emphasis">@Model.DiemTichLuy</span>
                         }
                     </div>
                 </div>
@@ -96,7 +96,7 @@
 <div class="modal fade account-password-modal" id="modalDoiMatKhau" tabindex="-1" data-bs-theme="light"
      aria-labelledby="profilePasswordTitle" aria-describedby="@(passwordError != null ? "profilePasswordError" : null)" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-        <form class="modal-content rounded-4 shadow-sm" asp-controller="Account" asp-action="DoiMatKhau" method="post">
+        <form class="modal-content" asp-controller="Account" asp-action="DoiMatKhau" method="post">
             <div class="modal-header px-3 px-sm-4">
                 <div class="d-flex align-items-center gap-3">
                     <span class="profile-icon rounded-3"><i class="bi bi-shield-lock" aria-hidden="true"></i></span>
@@ -115,7 +115,7 @@
                     <div class="input-group">
                         <input type="password" class="form-control" id="profileCurrentPassword" name="matKhauCu"
                                autocomplete="current-password" required />
-                        <button type="button" class="btn btn-outline-secondary" data-password-toggle
+                        <button type="button" class="btn btn-outline-primary" data-password-toggle
                                 aria-controls="profileCurrentPassword" aria-label="Show current password" aria-pressed="false">
                             <i class="bi bi-eye" aria-hidden="true"></i>
                         </button>
@@ -126,7 +126,7 @@
                     <div class="input-group">
                         <input type="password" class="form-control" id="profileNewPassword" name="matKhauMoi"
                                autocomplete="new-password" minlength="6" aria-describedby="profilePasswordHelp" required />
-                        <button type="button" class="btn btn-outline-secondary" data-password-toggle
+                        <button type="button" class="btn btn-outline-primary" data-password-toggle
                                 aria-controls="profileNewPassword" aria-label="Show new password" aria-pressed="false">
                             <i class="bi bi-eye" aria-hidden="true"></i>
                         </button>
@@ -138,7 +138,7 @@
                     <div class="input-group">
                         <input type="password" class="form-control" id="profileConfirmPassword" name="xacNhanMatKhau"
                                autocomplete="new-password" required />
-                        <button type="button" class="btn btn-outline-secondary" data-password-toggle
+                        <button type="button" class="btn btn-outline-primary" data-password-toggle
                                 aria-controls="profileConfirmPassword" aria-label="Show password confirmation" aria-pressed="false">
                             <i class="bi bi-eye" aria-hidden="true"></i>
                         </button>
