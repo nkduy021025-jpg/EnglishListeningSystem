@@ -4,7 +4,7 @@
     <TargetFramework>net9.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <DefaultItemExcludes>$(DefaultItemExcludes);Audio/**</DefaultItemExcludes>
+    <DefaultItemExcludes>$(DefaultItemExcludes);Audio/**;AudioFiles/**</DefaultItemExcludes>
   </PropertyGroup>
 
   <ItemGroup>

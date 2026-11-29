@@ -1,6 +1,8 @@
 using System.Data;
 using System.Data.Common;
+using System.Globalization;
 using System.Security.Claims;
+using System.Text.Json;
 using EnglishListeningSystem.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -22,83 +24,94 @@ namespace EnglishListeningSystem.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Index(int? maDM, string? search)
+        public async Task<IActionResult> Index()
         {
-            string tuKhoa = (search ?? string.Empty).Trim();
-            IQueryable<BaiHoc> truyVanBaiHoc = _context.BaiHocs.AsNoTracking();
-            if (maDM.HasValue)
+            List<InstructorTopicSummary> dsDanhMuc = await _context.DanhMucs.AsNoTracking()
+                .OrderBy(dm => dm.MaDM)
+                .Select(dm => new InstructorTopicSummary
+                {
+                    MaDM = dm.MaDM,
+                    TenDM = dm.TenDM,
+                    SoBaiHoc = dm.BaiHocs.Count
+                })
+                .ToListAsync();
+
+            return View(dsDanhMuc);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Topic(int maDM)
+        {
+            DanhMuc? danhMuc = await _context.DanhMucs.AsNoTracking()
+                .SingleOrDefaultAsync(dm => dm.MaDM == maDM);
+            if (danhMuc == null)
             {
-                truyVanBaiHoc = truyVanBaiHoc.Where(bh => bh.MaDM == maDM.Value);
+                return NotFound();
             }
 
-            if (tuKhoa.Length > 0)
-            {
-                truyVanBaiHoc = truyVanBaiHoc.Where(bh => bh.TenBH.Contains(tuKhoa));
-            }
-
-            List<BaiHoc> dsBaiHoc = await truyVanBaiHoc
-                .Include(bh => bh.MaDMNavigation)
-                .Include(bh => bh.CauCheps)
+            List<InstructorLessonSummary> dsBaiHoc = await _context.BaiHocs.AsNoTracking()
+                .Where(bh => bh.MaDM == maDM)
                 .OrderByDescending(bh => bh.MaBH)
-                .ToListAsync();
-            List<DanhMuc> dsDanhMuc = await _context.DanhMucs.AsNoTracking()
-                .OrderBy(dm => dm.TenDM)
-                .ThenBy(dm => dm.MaDM)
+                .Select(bh => new InstructorLessonSummary
+                {
+                    MaBH = bh.MaBH,
+                    TenBH = bh.TenBH,
+                    CapDo = bh.CapDo,
+                    SoCauHoi = bh.CauCheps.Count
+                })
                 .ToListAsync();
 
-            // Thẻ thống kê đếm toàn bộ dữ liệu, còn bộ lọc chỉ áp dụng cho bảng.
-            ViewBag.TongBaiHoc = await _context.BaiHocs.CountAsync();
-            ViewBag.TongCauHoi = await _context.CauCheps.CountAsync();
-            ViewBag.DanhMucs = dsDanhMuc;
-            ViewBag.MaDM = maDM;
-            ViewBag.Search = tuKhoa;
-            return View(dsBaiHoc);
+            return View(new InstructorTopicViewModel(maDM, danhMuc.TenDM, dsBaiHoc));
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
         [RequestSizeLimit(KhoAmThanhBaiHoc.GioiHanYeuCau)]
-        public async Task<IActionResult> ThemBaiHoc([Bind("TenBH,MaDM,CapDo")] BaiHoc model,
+        [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+        public Task<IActionResult> ThemBaiHoc([Bind("TenBH,MaDM,CapDo")] BaiHoc model,
             IFormFile? audioFile, IFormFile? srtFile)
         {
+            return PrepareAddLesson(model.MaDM, model.TenBH, model.CapDo, audioFile, srtFile);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequestSizeLimit(KhoAmThanhBaiHoc.GioiHanYeuCau)]
+        [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+        public async Task<IActionResult> PrepareAddLesson(int maDM, string? tenBH, string? capDo,
+            IFormFile? audioFile, IFormFile? srtFile)
+        {
+            DanhMuc? danhMuc = await _context.DanhMucs.AsNoTracking()
+                .SingleOrDefaultAsync(dm => dm.MaDM == maDM);
+            if (danhMuc == null)
+            {
+                return NotFound();
+            }
+
+            if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out int maTK) || maTK < 1)
+            {
+                return Forbid();
+            }
+
+            if (!ModelState.IsValid || string.IsNullOrWhiteSpace(tenBH) || tenBH.Trim().Length > 200
+                || (capDo != "Beginner" && capDo != "Intermediate" && capDo != "Advanced"))
+            {
+                TempData["ErrorMessage"] = "Enter a lesson title of up to 200 characters and select a level.";
+                return RedirectToAction(nameof(Topic), new { maDM });
+            }
+
             if (audioFile == null || srtFile == null)
             {
                 TempData["ErrorMessage"] = "Choose both an MP3 audio file and an SRT subtitle file.";
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction(nameof(Topic), new { maDM });
             }
 
-            string? loi = await KiemTraBaiHoc(model);
-            if (loi != null)
-            {
-                TempData["ErrorMessage"] = loi;
-                return RedirectToAction(nameof(Index));
-            }
-
-            BaiHoc baiHoc = new BaiHoc();
-            baiHoc.TenBH = model.TenBH.Trim();
-            baiHoc.MaDM = model.MaDM;
-            baiHoc.CapDo = model.CapDo.Trim();
-            if (int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out int maTK) && maTK > 0)
-            {
-                baiHoc.MaTK = maTK;
-            }
-
-            string? fileDaTai = null;
-            bool dangCommit = false;
+            InstructorLessonDraft banNhap = new InstructorLessonDraft(maTK, maDM, tenBH.Trim(), capDo);
             try
             {
-                (fileDaTai, List<CauChep> cacCau) = await _khoAmThanh.LuuTepAsync(
-                    audioFile, srtFile, null, HttpContext.RequestAborted);
-                baiHoc.AudioUrl = fileDaTai;
-                baiHoc.CauCheps = cacCau;
-
-                // Lưu bài học cùng các câu chép đọc từ phụ đề.
-                await using IDbContextTransaction giaoDich = await _context.Database.BeginTransactionAsync();
-                _context.BaiHocs.Add(baiHoc);
-                await _context.SaveChangesAsync();
-                dangCommit = true;
-                await giaoDich.CommitAsync();
-                TempData["SuccessMessage"] = "The lesson has been added.";
+                (string tenFile, List<CauChep> cacCau) = await _khoAmThanh.LuuBanNhapAsync(
+                    banNhap, audioFile, srtFile, HttpContext.RequestAborted);
+                return View("AddLesson", new InstructorLessonReview(banNhap, danhMuc.TenDM, tenFile, cacCau));
             }
             catch (InvalidDataException loiTep)
             {
@@ -108,19 +121,189 @@ namespace EnglishListeningSystem.Controllers
             {
                 TempData["ErrorMessage"] = "We couldn't save the lesson files. Please try again.";
             }
-            catch (Exception loiLuu) when (loiLuu is DbUpdateException || loiLuu is DbException)
+
+            return RedirectToAction(nameof(Topic), new { maDM });
+        }
+
+        [HttpGet]
+        [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+        public async Task<IActionResult> PhatAudioTam(string fileName)
+        {
+            try
             {
-                TempData["ErrorMessage"] = "We couldn't add the lesson. Check the selected topic and try again.";
-            }
-            finally
-            {
-                if (!dangCommit && fileDaTai != null)
+                using FileStream? tepBanNhap = _khoAmThanh.MoBanNhap(fileName, chiDoc: true);
+                if (await DocBanNhapCuaGiangVien(tepBanNhap) == null)
                 {
-                    _khoAmThanh.XoaTepDaTaiLen(fileDaTai);
+                    return NotFound();
                 }
+
+                string? duongDanFile = _khoAmThanh.TimFileMp3(fileName);
+                if (duongDanFile == null)
+                {
+                    return NotFound();
+                }
+
+                return PhysicalFile(duongDanFile, "audio/mpeg", enableRangeProcessing: true);
+            }
+            catch (Exception loi) when (loi is IOException || loi is UnauthorizedAccessException)
+            {
+                return StatusCode(StatusCodes.Status409Conflict);
+            }
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequestFormLimits(ValueCountLimit = KhoAmThanhBaiHoc.GioiHanTruongXacNhan)]
+        [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+        public async Task<IActionResult> ConfirmAddLesson(int maDM, string tenBH, string capDo, string audioUrl,
+            IFormCollection form)
+        {
+            try
+            {
+                using (FileStream? tepBanNhap = _khoAmThanh.MoBanNhap(audioUrl))
+                {
+                    if (tepBanNhap == null || tepBanNhap.Length == 0)
+                    {
+                        bool coMaTaiKhoan = int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out int maTK);
+                        if (coMaTaiKhoan && await _context.BaiHocs.AnyAsync(bh =>
+                            bh.AudioUrl == audioUrl && bh.MaDM == maDM && bh.MaTK == maTK))
+                        {
+                            TempData["SuccessMessage"] = "The lesson has been added.";
+                            return RedirectToAction(nameof(Topic), new { maDM });
+                        }
+
+                        return NotFound();
+                    }
+
+                    InstructorLessonDraft? banNhap = await DocBanNhapCuaGiangVien(tepBanNhap);
+                    if (banNhap == null)
+                    {
+                        return NotFound();
+                    }
+
+                    if (banNhap.MaDM != maDM || banNhap.TenBH != tenBH || banNhap.CapDo != capDo)
+                    {
+                        return BadRequest();
+                    }
+
+                    // Nếu yêu cầu trước đã ghi MySQL, không tạo bài học lần nữa.
+                    if (!await _context.BaiHocs.AnyAsync(bh => bh.AudioUrl == audioUrl))
+                    {
+                        DanhMuc? danhMuc = await _context.DanhMucs.AsNoTracking()
+                            .SingleOrDefaultAsync(dm => dm.MaDM == maDM);
+                        if (danhMuc == null)
+                        {
+                            return NotFound();
+                        }
+
+                        string? duongDanSrt = _khoAmThanh.TimFileSrt(audioUrl);
+                        if (duongDanSrt == null)
+                        {
+                            TempData["ErrorMessage"] = "The uploaded files are missing. Please upload them again.";
+                            return RedirectToAction(nameof(Topic), new { maDM });
+                        }
+
+                        List<CauChep> cacCau = KhoAmThanhBaiHoc.DocFileSrt(duongDanSrt);
+                        InstructorLessonReview model = new InstructorLessonReview(banNhap, danhMuc.TenDM, audioUrl, cacCau);
+                        if (!DungMocTranscript(cacCau, form))
+                        {
+                            ViewData["ReviewError"] = "The subtitle segments have changed. Review the clips below before confirming again.";
+                            return View("AddLesson", model);
+                        }
+
+                        if (!CapNhatTranscript(cacCau, form))
+                        {
+                            ViewData["ReviewError"] = "Enter a transcript of up to 2,000 characters, including the final period, for every question.";
+                            return View("AddLesson", model);
+                        }
+
+                        BaiHoc baiHoc = new BaiHoc();
+                        baiHoc.MaDM = banNhap.MaDM;
+                        baiHoc.MaTK = banNhap.MaTK;
+                        baiHoc.TenBH = banNhap.TenBH;
+                        baiHoc.CapDo = banNhap.CapDo;
+                        baiHoc.AudioUrl = audioUrl;
+                        baiHoc.CauCheps = cacCau;
+
+                        // EF lưu bài học và các câu nghe trong cùng một giao dịch.
+                        _context.BaiHocs.Add(baiHoc);
+                        try
+                        {
+                            await _context.SaveChangesAsync();
+                        }
+                        catch (Exception loi) when (loi is DbUpdateException || loi is DbException)
+                        {
+                            ViewData["ReviewError"] = "We couldn't add the lesson. Please try confirming again.";
+                            return View("AddLesson", model);
+                        }
+                    }
+
+                    tepBanNhap.SetLength(0);
+                }
+
+                _khoAmThanh.XoaBanNhap(audioUrl);
+                TempData["SuccessMessage"] = "The lesson has been added.";
+                return RedirectToAction(nameof(Topic), new { maDM });
+            }
+            catch (InvalidDataException loi)
+            {
+                TempData["ErrorMessage"] = loi.Message;
+            }
+            catch (Exception loi) when (loi is IOException || loi is UnauthorizedAccessException || loi is DbException)
+            {
+                TempData["ErrorMessage"] = "We couldn't confirm the lesson. Go back to the review and try again.";
             }
 
-            return RedirectToAction(nameof(Index));
+            return RedirectToAction(nameof(Topic), new { maDM });
+        }
+
+        [HttpGet]
+        [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+        public IActionResult CancelAddLesson(int maDM, string audioUrl)
+        {
+            ViewData["MaDM"] = maDM;
+            return View(model: audioUrl);
+        }
+
+        [HttpPost]
+        [ActionName(nameof(CancelAddLesson))]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> HuyBanNhap(int maDM, string audioUrl)
+        {
+            try
+            {
+                using (FileStream? tepBanNhap = _khoAmThanh.MoBanNhap(audioUrl))
+                {
+                    if (tepBanNhap == null || tepBanNhap.Length == 0)
+                    {
+                        return RedirectToAction(nameof(Topic), new { maDM });
+                    }
+
+                    InstructorLessonDraft? banNhap = await DocBanNhapCuaGiangVien(tepBanNhap);
+                    if (banNhap == null || banNhap.MaDM != maDM)
+                    {
+                        return NotFound();
+                    }
+
+                    bool daLuu = await _context.BaiHocs.AnyAsync(bh => bh.AudioUrl == audioUrl);
+                    if (!daLuu && !_khoAmThanh.XoaTepDaTaiLen(audioUrl))
+                    {
+                        TempData["ErrorMessage"] = "We couldn't remove the uploaded files. Please try again.";
+                        return RedirectToAction(nameof(CancelAddLesson), new { maDM, audioUrl });
+                    }
+
+                    tepBanNhap.SetLength(0);
+                }
+
+                _khoAmThanh.XoaBanNhap(audioUrl);
+            }
+            catch (Exception loi) when (loi is IOException || loi is UnauthorizedAccessException || loi is DbException)
+            {
+                TempData["ErrorMessage"] = "We couldn't discard the draft. Please try again.";
+                return RedirectToAction(nameof(CancelAddLesson), new { maDM, audioUrl });
+            }
+
+            return RedirectToAction(nameof(Topic), new { maDM });
         }
 
         [HttpPost]
@@ -129,11 +312,12 @@ namespace EnglishListeningSystem.Controllers
         public async Task<IActionResult> SuaBaiHoc([Bind("MaBH,TenBH,MaDM,CapDo")] BaiHoc model,
             IFormFile? audioFile, IFormFile? srtFile)
         {
+            int maBH = model.MaBH;
             string? loi = await KiemTraBaiHoc(model);
             if (loi != null)
             {
                 TempData["ErrorMessage"] = loi;
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction(nameof(DanhSachCauHoi), new { maBH });
             }
 
             BaiHoc? baiHocHienTai = await _context.BaiHocs.AsNoTracking()
@@ -164,7 +348,7 @@ namespace EnglishListeningSystem.Controllers
                 if (baiHoc == null || (dungAudioHienTai && baiHoc.AudioUrl != baiHocHienTai.AudioUrl))
                 {
                     TempData["ErrorMessage"] = "The lesson or its audio has changed. Reload the page and try again.";
-                    return RedirectToAction(nameof(Index));
+                    return RedirectToAction(nameof(DanhSachCauHoi), new { maBH });
                 }
 
                 if (cacCau.Count > 0)
@@ -177,7 +361,7 @@ namespace EnglishListeningSystem.Controllers
                     if (coLuotLam || coTienDo)
                     {
                         TempData["ErrorMessage"] = "The subtitles cannot be replaced after students have attempted this lesson.";
-                        return RedirectToAction(nameof(Index));
+                        return RedirectToAction(nameof(DanhSachCauHoi), new { maBH });
                     }
 
                     await cauHoiCu.ExecuteDeleteAsync();
@@ -220,39 +404,58 @@ namespace EnglishListeningSystem.Controllers
                 }
             }
 
-            return RedirectToAction(nameof(Index));
+            return RedirectToAction(nameof(DanhSachCauHoi), new { maBH });
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> XoaBaiHoc(int id)
+        public async Task<IActionResult> XoaBaiHoc(int id, int? maDM)
         {
             IQueryable<BaiHoc> baiHocTheoMa = _context.BaiHocs.Where(bh => bh.MaBH == id);
-
-            // Kiểm tra và xóa trong cùng một lệnh để tránh xóa dây chuyền dữ liệu học viên.
-            IQueryable<BaiHoc> baiHocChuaCoDuLieu = baiHocTheoMa.Where(bh =>
-                !bh.CauCheps.Any() && !bh.DanhGias.Any() && !bh.GhiChus.Any()
-                && !bh.TienDoBaiHocs.Any() && !bh.TuVungs.Any());
+            if (maDM.HasValue)
+            {
+                baiHocTheoMa = baiHocTheoMa.Where(bh => bh.MaDM == maDM.Value);
+            }
 
             try
             {
-                int soBaiDaXoa = await baiHocChuaCoDuLieu.ExecuteDeleteAsync();
-                if (soBaiDaXoa > 0)
+                await using IDbContextTransaction giaoDich =
+                    await _context.Database.BeginTransactionAsync(IsolationLevel.ReadCommitted);
+                // Khóa bài học như lúc nộp bài để bảo vệ dữ liệu học viên.
+                List<BaiHoc> dsBai = await _context.BaiHocs.FromSql(
+                    $"SELECT * FROM `BaiHoc` WHERE `MaBH` = {id} FOR UPDATE").AsNoTracking().ToListAsync();
+                BaiHoc? baiHoc = dsBai.SingleOrDefault();
+                if (baiHoc == null || (maDM.HasValue && baiHoc.MaDM != maDM.Value))
                 {
-                    TempData["SuccessMessage"] = "The lesson has been deleted.";
-                }
-                else if (await baiHocTheoMa.AnyAsync())
-                {
-                    TempData["ErrorMessage"] = "You can only delete lessons with no questions or student activity.";
+                    TempData["ErrorMessage"] = "The lesson you tried to delete could not be found in this topic.";
                 }
                 else
                 {
-                    TempData["ErrorMessage"] = "The lesson you tried to delete could not be found.";
+                    maDM = baiHoc.MaDM;
+                    IQueryable<BaiHoc> baiHocChuaCoDuLieu = baiHocTheoMa.Where(bh =>
+                        !bh.CauCheps.Any(cau => cau.LamBais.Any()) && !bh.DanhGias.Any()
+                        && !bh.GhiChus.Any() && !bh.TienDoBaiHocs.Any() && !bh.TuVungs.Any());
+
+                    int soBaiDaXoa = await baiHocChuaCoDuLieu.ExecuteDeleteAsync();
+                    await giaoDich.CommitAsync();
+                    if (soBaiDaXoa > 0)
+                    {
+                        TempData["SuccessMessage"] = "The lesson has been deleted.";
+                    }
+                    else
+                    {
+                        TempData["ErrorMessage"] = "Lessons with student activity cannot be deleted.";
+                    }
                 }
             }
             catch (DbException)
             {
                 TempData["ErrorMessage"] = "We couldn't delete the lesson. Check for related records and try again.";
+            }
+
+            if (maDM.HasValue)
+            {
+                return RedirectToAction(nameof(Topic), new { maDM });
             }
 
             return RedirectToAction(nameof(Index));
@@ -274,9 +477,11 @@ namespace EnglishListeningSystem.Controllers
                 .ThenBy(cau => cau.MaCau)
                 .ToListAsync();
 
-            ViewBag.BaiHocCauHoi = baiHoc;
             ViewBag.DanhSachCauHoi = dsCauHoi;
-            return View(nameof(Index), new BaiHoc[] { baiHoc });
+            ViewBag.DanhMucs = await _context.DanhMucs.AsNoTracking()
+                .OrderBy(dm => dm.MaDM)
+                .ToListAsync();
+            return View(baiHoc);
         }
 
         [HttpPost]
@@ -292,7 +497,8 @@ namespace EnglishListeningSystem.Controllers
             bool thoiGianHopLe = double.IsFinite(model.ThoiGianBatDau) && double.IsFinite(model.ThoiGianKetThuc)
                 && model.ThoiGianBatDau >= 0 && model.ThoiGianKetThuc > model.ThoiGianBatDau;
             bool goiYQuaDai = model.GoiY != null && model.GoiY.Trim().Length > 255;
-            if (!ModelState.IsValid || model.ThuTuCau < 1 || string.IsNullOrWhiteSpace(model.NoiDungChuan)
+            string noiDungChuan = KhoAmThanhBaiHoc.ThemDauChamCuoiCau(model.NoiDungChuan ?? string.Empty);
+            if (!ModelState.IsValid || model.ThuTuCau < 1 || !NoiDungCauHopLe(noiDungChuan)
                 || !thoiGianHopLe || goiYQuaDai)
             {
                 TempData["ErrorMessage"] = "Check the question's order, answer, hint, and time range.";
@@ -300,7 +506,7 @@ namespace EnglishListeningSystem.Controllers
             }
 
             cauHoi.ThuTuCau = model.ThuTuCau;
-            cauHoi.NoiDungChuan = model.NoiDungChuan.Trim();
+            cauHoi.NoiDungChuan = noiDungChuan;
             cauHoi.ThoiGianBatDau = model.ThoiGianBatDau;
             cauHoi.ThoiGianKetThuc = model.ThoiGianKetThuc;
             cauHoi.GoiY = model.GoiY?.Trim();
@@ -344,6 +550,78 @@ namespace EnglishListeningSystem.Controllers
             }
 
             return RedirectToAction(nameof(DanhSachCauHoi), new { maBH });
+        }
+
+        private async Task<InstructorLessonDraft?> DocBanNhapCuaGiangVien(FileStream? tepBanNhap)
+        {
+            if (tepBanNhap == null || tepBanNhap.Length == 0
+                || !int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out int maTK) || maTK < 1)
+            {
+                return null;
+            }
+
+            InstructorLessonDraft? banNhap = await JsonSerializer.DeserializeAsync<InstructorLessonDraft>(
+                tepBanNhap, cancellationToken: HttpContext.RequestAborted);
+            if (banNhap == null || banNhap.MaTK != maTK)
+            {
+                return null;
+            }
+
+            return banNhap;
+        }
+
+        private static bool DungMocTranscript(List<CauChep> cacCau, IFormCollection form)
+        {
+            // Chỉ ghép nội dung đã sửa với đúng đoạn mà giảng viên vừa nghe thử.
+            for (int i = 0; i < cacCau.Count; i++)
+            {
+                CauChep cau = cacCau[i];
+                string tenTruong = $"cauNghe[{i}]";
+                string thuTu = form[$"{tenTruong}.ThuTuCau"].ToString();
+                string batDau = form[$"{tenTruong}.ThoiGianBatDau"].ToString();
+                string ketThuc = form[$"{tenTruong}.ThoiGianKetThuc"].ToString();
+                if (!int.TryParse(thuTu, NumberStyles.None, CultureInfo.InvariantCulture, out int soThuTu)
+                    || soThuTu != cau.ThuTuCau
+                    || !double.TryParse(batDau, NumberStyles.Float, CultureInfo.InvariantCulture, out double giayBatDau)
+                    || giayBatDau != cau.ThoiGianBatDau
+                    || !double.TryParse(ketThuc, NumberStyles.Float, CultureInfo.InvariantCulture, out double giayKetThuc)
+                    || giayKetThuc != cau.ThoiGianKetThuc)
+                {
+                    return false;
+                }
+            }
+
+            return !form.ContainsKey($"cauNghe[{cacCau.Count}].NoiDungChuan");
+        }
+
+        private static bool CapNhatTranscript(List<CauChep> cacCau, IFormCollection form)
+        {
+            bool hopLe = true;
+            // Dùng số thứ tự và mốc thời gian gốc từ SRT, chỉ nhận nội dung đã sửa.
+            for (int i = 0; i < cacCau.Count; i++)
+            {
+                string tenTruong = $"cauNghe[{i}].NoiDungChuan";
+                string noiDung = form[tenTruong].ToString().Trim();
+                string noiDungChuan = KhoAmThanhBaiHoc.ThemDauChamCuoiCau(noiDung);
+                if (form[tenTruong].Count != 1 || !NoiDungCauHopLe(noiDungChuan))
+                {
+                    hopLe = false;
+                }
+                else
+                {
+                    noiDung = noiDungChuan;
+                }
+
+                cacCau[i].NoiDungChuan = noiDung;
+            }
+
+            return hopLe;
+        }
+
+        private static bool NoiDungCauHopLe(string noiDung)
+        {
+            return noiDung.Length > 0 && noiDung.Length <= KhoAmThanhBaiHoc.GioiHanTranscript
+                && !noiDung.Contains('\0') && !noiDung.Contains('\uFFFD');
         }
 
         private async Task<string?> KiemTraBaiHoc(BaiHoc model)

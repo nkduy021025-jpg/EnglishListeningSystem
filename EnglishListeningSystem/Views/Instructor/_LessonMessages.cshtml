@@ -1,0 +1,19 @@
+@{
+    string? thongBaoThanhCong = TempData["SuccessMessage"] as string;
+    string? thongBaoLoi = TempData["ErrorMessage"] as string;
+}
+
+@if (thongBaoThanhCong != null)
+{
+    <div class="alert alert-success d-flex align-items-start gap-2" role="status">
+        <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+        <span>@thongBaoThanhCong</span>
+    </div>
+}
+@if (thongBaoLoi != null)
+{
+    <div class="alert alert-danger d-flex align-items-start gap-2" role="alert">
+        <i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i>
+        <span>@thongBaoLoi</span>
+    </div>
+}

@@ -1,4 +1,6 @@
 using System.Globalization;
+using System.Text;
+using System.Text.Json;
 
 namespace EnglishListeningSystem.Models
 {
@@ -8,29 +10,36 @@ namespace EnglishListeningSystem.Models
         public const long GioiHanSrt = 1024 * 1024;
         public const long GioiHanYeuCau = GioiHanMp3 + GioiHanSrt + 64 * 1024;
         public const int GioiHanTranscript = 2000;
+        private const int GioiHanSoCau = 32_768;
+        // Trang xác nhận gửi bốn trường cho mỗi câu đã tách.
+        public const int GioiHanTruongXacNhan = GioiHanSoCau * 4 + 8;
 
         private readonly string _thuMucAudio;
+        private readonly string _thuMucAudioCu;
         private readonly ILogger<KhoAmThanhBaiHoc> _logger;
 
         public KhoAmThanhBaiHoc(IWebHostEnvironment moiTruong, ILogger<KhoAmThanhBaiHoc> logger)
         {
-            _thuMucAudio = Path.Combine(moiTruong.ContentRootPath, "Audio");
+            _thuMucAudio = Path.GetFullPath(Path.Combine(moiTruong.ContentRootPath, "AudioFiles"));
+            _thuMucAudioCu = Path.GetFullPath(Path.Combine(moiTruong.ContentRootPath, "Audio"));
             _logger = logger;
             Directory.CreateDirectory(_thuMucAudio);
         }
 
         public string? TimFileMp3(string? tenFile)
         {
-            if (string.IsNullOrWhiteSpace(tenFile) || tenFile.Length > 255
-                || tenFile.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0
-                || tenFile.Contains('/') || tenFile.Contains('\\') || tenFile.Contains(':')
-                || tenFile != Path.GetFileName(tenFile)
-                || !string.Equals(Path.GetExtension(tenFile), ".mp3", StringComparison.OrdinalIgnoreCase))
+            if (!TenMp3HopLe(tenFile))
             {
                 return null;
             }
 
-            string duongDan = Path.Combine(_thuMucAudio, tenFile); 
+            string duongDanAudioMoi = Path.Combine(_thuMucAudio, tenFile!);
+            if (LaFileThuong(duongDanAudioMoi))
+            {
+                return duongDanAudioMoi;
+            }
+
+            string duongDan = Path.Combine(_thuMucAudioCu, tenFile!);
             return LaFileThuong(duongDan) ? duongDan : null;
         }
 
@@ -44,6 +53,62 @@ namespace EnglishListeningSystem.Models
 
             string duongDan = Path.ChangeExtension(duongDanMp3, ".srt");
             return LaFileThuong(duongDan) ? duongDan : null;
+        }
+
+        public async Task<(string TenFile, List<CauChep> CacCau)> LuuBanNhapAsync(
+            InstructorLessonDraft banNhap, IFormFile audioFile, IFormFile srtFile, CancellationToken huy)
+        {
+            (string tenFile, List<CauChep> cacCau) = await LuuTepAsync(audioFile, srtFile, null, huy);
+            string duongDanBanNhap = Path.Combine(_thuMucAudio, Path.ChangeExtension(tenFile, ".draft"));
+            try
+            {
+                using FileStream tepBanNhap = new FileStream(duongDanBanNhap, FileMode.CreateNew);
+                await JsonSerializer.SerializeAsync(tepBanNhap, banNhap, cancellationToken: huy);
+                return (tenFile, cacCau);
+            }
+            catch
+            {
+                XoaTepDaTaiLen(tenFile);
+                XoaBanNhap(tenFile);
+                throw;
+            }
+        }
+
+        public FileStream? MoBanNhap(string? tenFile, bool chiDoc = false)
+        {
+            if (!TenMp3HopLe(tenFile))
+            {
+                return null;
+            }
+
+            string duongDan = Path.Combine(_thuMucAudio, Path.ChangeExtension(tenFile!, ".draft"));
+            if (!LaFileThuong(duongDan))
+            {
+                return null;
+            }
+
+            try
+            {
+                if (chiDoc)
+                {
+                    return new FileStream(duongDan, FileMode.Open, FileAccess.Read, FileShare.Read);
+                }
+
+                // Giữ khóa đến khi hoàn tất xác nhận hoặc hủy bản nháp.
+                return new FileStream(duongDan, FileMode.Open, FileAccess.ReadWrite, FileShare.None);
+            }
+            catch (FileNotFoundException)
+            {
+                return null;
+            }
+        }
+
+        public void XoaBanNhap(string tenFile)
+        {
+            if (TenMp3HopLe(tenFile))
+            {
+                XoaTep(Path.Combine(_thuMucAudio, Path.ChangeExtension(tenFile, ".draft")));
+            }
         }
 
         public async Task<(string TenFile, List<CauChep> CacCau)> LuuTepAsync(
@@ -71,20 +136,9 @@ namespace EnglishListeningSystem.Models
                 throw new IOException("The audio directory must be a regular directory.");
             }
 
-            // Thêm mã riêng để tránh ghi đè khi tải các tệp trùng tên.
-            string tenFile = Guid.NewGuid().ToString("N");
-            if (audioFile != null)
-            {
-                string tenGoc = Path.GetFileNameWithoutExtension(audioFile.FileName.Replace('\\', '/')).Trim();
-                if (tenGoc.Length > 0 && tenGoc.Length <= 60
-                    && tenGoc.IndexOfAny(Path.GetInvalidFileNameChars()) < 0
-                    && tenGoc.IndexOfAny(['<', '>', ':', '"', '|', '?', '*']) < 0
-                    && !tenGoc.Any(char.IsControl))
-                {
-                    tenFile += "-" + tenGoc;
-                }
-            }
-            tenFile += ".mp3";
+            // Dùng thời điểm tải lên và mã riêng để tránh trùng tên.
+            string mocThoiGian = DateTime.UtcNow.ToString("yyyyMMddHHmmssfff", CultureInfo.InvariantCulture);
+            string tenFile = $"{mocThoiGian}-{Guid.NewGuid():N}.mp3";
             string duongDanAudio = Path.Combine(_thuMucAudio, tenFile);
             // Lưu phụ đề cùng tên gốc với MP3 để trang Student tìm được theo cặp.
             string duongDanSrt = Path.ChangeExtension(duongDanAudio, ".srt");
@@ -128,17 +182,35 @@ namespace EnglishListeningSystem.Models
             }
         }
 
-        public void XoaTepDaTaiLen(string tenFile)
+        public bool XoaTepDaTaiLen(string tenFile)
         {
+            if (!TenMp3HopLe(tenFile))
+            {
+                return false;
+            }
+
             string duongDan = Path.Combine(_thuMucAudio, tenFile);
+            bool daXoaMp3 = XoaTep(duongDan);
+            bool daXoaSrt = XoaTep(Path.ChangeExtension(duongDan, ".srt"));
+            return daXoaMp3 && daXoaSrt;
+        }
+
+        private bool XoaTep(string duongDan)
+        {
             try
             {
+                if (LaLienKet(_thuMucAudio))
+                {
+                    return false;
+                }
+
                 File.Delete(duongDan);
-                File.Delete(Path.ChangeExtension(duongDan, ".srt"));
+                return true;
             }
             catch (Exception loi) when (loi is IOException || loi is UnauthorizedAccessException)
             {
-                _logger.LogWarning(loi, "Could not clean up the uploaded media for {AudioFile}.", tenFile);
+                _logger.LogWarning(loi, "Could not clean up the uploaded file {FileName}.", Path.GetFileName(duongDan));
+                return false;
             }
         }
 
@@ -149,8 +221,15 @@ namespace EnglishListeningSystem.Models
                 throw new InvalidDataException("Choose an SRT file up to 1 MB.");
             }
 
-            string[] cacDong = System.IO.File.ReadAllLines(duongDanFileSrt);
-            List<CauChep> cacCau = new List<CauChep>();
+            string[] cacDong = File.ReadAllLines(duongDanFileSrt);
+            List<(double BatDau, double KetThuc, string NoiDung)> cacKhoi = DocCacKhoiSrt(cacDong);
+            return TachCauSrt(cacKhoi);
+        }
+
+        private static List<(double BatDau, double KetThuc, string NoiDung)> DocCacKhoiSrt(string[] cacDong)
+        {
+            List<(double BatDau, double KetThuc, string NoiDung)> cacKhoi =
+                new List<(double BatDau, double KetThuc, string NoiDung)>();
             HashSet<int> cacSoThuTu = new HashSet<int>();
             int viTri = 0;
             // Mỗi khối gồm số thứ tự, mốc thời gian và các dòng nội dung.
@@ -183,27 +262,154 @@ namespace EnglishListeningSystem.Models
                 }
 
                 string noiDungChuan = string.Join(" ", noiDung);
-                if (noiDungChuan.Length == 0 || noiDungChuan.Length > GioiHanTranscript
-                    || noiDungChuan.Contains('\0') || noiDungChuan.Contains('\uFFFD'))
+                if (noiDungChuan.Length == 0 || noiDungChuan.Contains('\0') || noiDungChuan.Contains('\uFFFD'))
                 {
-                    throw new InvalidDataException($"Invalid subtitle text in entry {thuTu}. Use up to 2,000 characters per entry.");
+                    throw new InvalidDataException($"Invalid subtitle text in entry {thuTu}.");
                 }
 
-                CauChep cau = new CauChep();
-                cau.ThuTuCau = thuTu;
-                cau.ThoiGianBatDau = batDau;
-                cau.ThoiGianKetThuc = ketThuc;
-                cau.NoiDungChuan = noiDungChuan;
-                cau.TrangThaiDuyet = true;
-                cacCau.Add(cau);
+                cacKhoi.Add((batDau, ketThuc, noiDungChuan));
+            }
+
+            return cacKhoi;
+        }
+
+        private static List<CauChep> TachCauSrt(List<(double BatDau, double KetThuc, string NoiDung)> cacKhoi)
+        {
+            List<CauChep> cacCau = new List<CauChep>();
+            StringBuilder noiDungGop = new StringBuilder();
+            double batDauCau = 0;
+            double ketThucCau = 0;
+
+            foreach ((double batDauKhoi, double ketThucKhoi, string noiDungKhoi) in cacKhoi)
+            {
+                List<string> cacDoan = TachDoanTheoDauCham(noiDungKhoi);
+                int tongKyTu = 0;
+                foreach (string doan in cacDoan)
+                {
+                    tongKyTu += doan.Length;
+                }
+
+                // Chia thời gian của khối theo độ dài các đoạn, kể cả đoạn chưa hết câu.
+                double doDaiKhoi = ketThucKhoi - batDauKhoi;
+                double ketThucDoanTruoc = batDauKhoi;
+                int soKyTuDaDoc = 0;
+                foreach (string doan in cacDoan)
+                {
+                    double batDauDoan = ketThucDoanTruoc;
+                    soKyTuDaDoc += doan.Length;
+                    double ketThucDoan = ketThucKhoi;
+                    if (soKyTuDaDoc < tongKyTu)
+                    {
+                        ketThucDoan = batDauKhoi + doDaiKhoi * soKyTuDaDoc / tongKyTu;
+                    }
+                    ketThucDoanTruoc = ketThucDoan;
+
+                    bool chiCoDauCham = doan.AsSpan().Trim('.').IsEmpty;
+                    if (noiDungGop.Length == 0)
+                    {
+                        if (chiCoDauCham)
+                        {
+                            continue;
+                        }
+
+                        batDauCau = batDauDoan;
+                        ketThucCau = ketThucDoan;
+                    }
+                    else
+                    {
+                        if (!chiCoDauCham)
+                        {
+                            noiDungGop.Append(' ');
+                        }
+
+                        // Mốc cuối phải bao trọn câu nếu hai khối chồng thời gian.
+                        ketThucCau = Math.Max(ketThucCau, ketThucDoan);
+                    }
+
+                    noiDungGop.Append(doan);
+                    if (doan.EndsWith('.'))
+                    {
+                        ThemCauSrt(cacCau, noiDungGop.ToString(), batDauCau, ketThucCau);
+                        noiDungGop.Clear();
+                    }
+                }
+            }
+
+            // Giữ phần còn lại và mốc cuối nếu SRT kết thúc thiếu dấu chấm.
+            if (noiDungGop.Length > 0)
+            {
+                ThemCauSrt(cacCau, noiDungGop.ToString(), batDauCau, ketThucCau);
             }
 
             if (cacCau.Count == 0)
             {
-                throw new InvalidDataException("The SRT file does not contain any subtitles.");
+                throw new InvalidDataException("The SRT file does not contain any subtitle sentences.");
             }
 
             return cacCau;
+        }
+
+        private static List<string> TachDoanTheoDauCham(string noiDung)
+        {
+            List<string> cacDoan = new List<string>();
+            int dauDoan = 0;
+            for (int i = 0; i < noiDung.Length; i++)
+            {
+                if (noiDung[i] != '.')
+                {
+                    continue;
+                }
+
+                // Giữ dấu chấm liền nhau với đoạn trước để tránh tạo câu trống.
+                while (i + 1 < noiDung.Length && noiDung[i + 1] == '.')
+                {
+                    i++;
+                }
+
+                string doan = noiDung[dauDoan..(i + 1)].Trim();
+                cacDoan.Add(doan);
+                dauDoan = i + 1;
+            }
+
+            if (dauDoan < noiDung.Length)
+            {
+                cacDoan.Add(noiDung[dauDoan..].Trim());
+            }
+
+            return cacDoan;
+        }
+
+        private static void ThemCauSrt(List<CauChep> cacCau, string noiDung, double batDau, double ketThuc)
+        {
+            string noiDungChuan = ThemDauChamCuoiCau(noiDung);
+            if (noiDungChuan.Length > GioiHanTranscript)
+            {
+                throw new InvalidDataException($"Subtitle sentence {cacCau.Count + 1} exceeds the 2,000 character limit.");
+            }
+
+            if (cacCau.Count >= GioiHanSoCau)
+            {
+                throw new InvalidDataException($"The SRT file contains more than {GioiHanSoCau:N0} sentences.");
+            }
+
+            CauChep cau = new CauChep();
+            cau.ThuTuCau = cacCau.Count + 1;
+            cau.ThoiGianBatDau = batDau;
+            cau.ThoiGianKetThuc = ketThuc;
+            cau.NoiDungChuan = noiDungChuan;
+            cau.TrangThaiDuyet = true;
+            cacCau.Add(cau);
+        }
+
+        public static string ThemDauChamCuoiCau(string noiDung)
+        {
+            string noiDungCau = noiDung.Trim();
+            if (noiDungCau.Length > 0 && !noiDungCau.EndsWith('.'))
+            {
+                noiDungCau += ".";
+            }
+
+            return noiDungCau;
         }
 
         private static bool DocMocThoiGian(string moc, out double soGiay)
@@ -227,7 +433,16 @@ namespace EnglishListeningSystem.Models
 
         private bool LaFileThuong(string duongDan)
         {
-            return File.Exists(duongDan) && !LaLienKet(_thuMucAudio) && !LaLienKet(duongDan);
+            return File.Exists(duongDan) && !LaLienKet(Path.GetDirectoryName(duongDan)!) && !LaLienKet(duongDan);
+        }
+
+        private static bool TenMp3HopLe(string? tenFile)
+        {
+            return !string.IsNullOrWhiteSpace(tenFile) && tenFile.Length <= 255
+                && tenFile.IndexOfAny(Path.GetInvalidFileNameChars()) < 0
+                && !tenFile.Contains('/') && !tenFile.Contains('\\') && !tenFile.Contains(':')
+                && tenFile == Path.GetFileName(tenFile)
+                && string.Equals(Path.GetExtension(tenFile), ".mp3", StringComparison.OrdinalIgnoreCase);
         }
 
         private static bool LaLienKet(string duongDan)

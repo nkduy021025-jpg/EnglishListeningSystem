@@ -79,7 +79,7 @@
     function stopAtEnd() {
         // Dừng ở mốc cuối phụ đề, kể cả khi người học đổi tốc độ.
         var endTime = sentences[index].End;
-        if (!audioPlayer.paused && audioPlayer.currentTime >= endTime) {
+        if (!audioPlayer.paused && !audioPlayer.seeking && audioPlayer.currentTime >= endTime) {
             audioPlayer.pause();
             audioPlayer.currentTime = endTime;
         }
@@ -191,7 +191,7 @@
         check.disabled = true;
         updateNavigation();
 
-        // Gửi token chống giả mạo cùng transcript và cập nhật ngay trên trang.
+        // Gửi nguyên văn để máy chủ chuẩn hóa dấu câu và trả kết quả chấm.
         try {
             var response = await fetch(form.action, { method: "POST", body: body });
             if (response.redirected || response.status === 401 || response.status === 403) {
