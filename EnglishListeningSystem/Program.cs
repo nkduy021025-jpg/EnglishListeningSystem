@@ -17,16 +17,22 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
     options.Events.OnValidatePrincipal = async context =>
     {
         var principal = context.Principal;
-        if (principal == null || (!principal.IsInRole("Student") && !principal.IsInRole("student")))
+        if (principal == null)
         {
             return;
         }
 
-        // Kiểm tra cả phiên đăng nhập hiện có khi quản trị viên khóa học viên.
+        string vaiTro = (principal.FindFirstValue(ClaimTypes.Role) ?? string.Empty).ToLowerInvariant();
+        if (vaiTro != "student" && vaiTro != "instructor")
+        {
+            return;
+        }
+
+        // Kiểm tra trạng thái tài khoản cho cả phiên học viên và giảng viên đang đăng nhập.
         var db = context.HttpContext.RequestServices.GetRequiredService<ApplicationDbContext>();
         var dangHoatDong = int.TryParse(principal.FindFirstValue(ClaimTypes.NameIdentifier), out var maTK)
             && await db.TaiKhoans.AnyAsync(t => t.MaTK == maTK && t.TrangThaiTK
-                && (t.VaiTro == "Student" || t.VaiTro == "student"), context.HttpContext.RequestAborted);
+                && t.VaiTro.ToLower() == vaiTro, context.HttpContext.RequestAborted);
 
         if (!dangHoatDong)
         {

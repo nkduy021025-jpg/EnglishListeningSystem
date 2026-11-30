@@ -64,15 +64,7 @@ namespace EnglishListeningSystem.Controllers
             }
             if (tk.TrangThaiTK == false)
             {
-                if (tk.VaiTro == "Instructor")
-                {
-                    TempData["LoginError"] = "Your instructor account is awaiting approval from an administrator.";
-                }
-                else
-                {
-                    TempData["LoginError"] = "Your account is locked.";
-                }
-
+                TempData["LoginError"] = "Your account is locked.";
                 TempData["LastUsername"] = model.EmailOrUsername;
                 return RedirectToAction("Index", "Home");
             }

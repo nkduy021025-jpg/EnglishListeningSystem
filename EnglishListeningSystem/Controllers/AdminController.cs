@@ -23,7 +23,7 @@ namespace EnglishListeningSystem.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string roleFilter = "All", string searchTerm = "")
         {
             List<YeuCauGiangVien> dsChoDuyet = new List<YeuCauGiangVien>();
             try
@@ -40,14 +40,48 @@ namespace EnglishListeningSystem.Controllers
             ViewBag.DsChoDuyet = dsChoDuyet;
             ViewBag.SoLuongChoDuyet = dsChoDuyet.Count;
 
-            List<TaiKhoan> dsHocVien = await _context.TaiKhoans.AsNoTracking()
-                .Where(t => t.VaiTro == "Student" || t.VaiTro == "student")
-                .OrderBy(t => t.MaTK)
+            // Thống kê toàn bộ tài khoản trước khi lọc danh sách hiển thị.
+            IQueryable<TaiKhoan> dsTaiKhoan = _context.TaiKhoans.AsNoTracking()
+                .Where(t => t.VaiTro.ToLower() != "admin");
+            var thongKeTaiKhoan = await dsTaiKhoan
+                .GroupBy(t => new { VaiTro = t.VaiTro.ToLower(), t.TrangThaiTK })
+                .Select(nhom => new { nhom.Key.VaiTro, nhom.Key.TrangThaiTK, SoLuong = nhom.Count() })
                 .ToListAsync();
 
-            ViewBag.TongHocVien = dsHocVien.Count;
-            ViewBag.HocVienHoatDong = dsHocVien.Count(t => t.TrangThaiTK);
-            ViewBag.HocVienBiKhoa = dsHocVien.Count(t => !t.TrangThaiTK);
+            ViewBag.TongTaiKhoan = thongKeTaiKhoan.Sum(nhom => nhom.SoLuong);
+            ViewBag.TongHocVien = thongKeTaiKhoan.Where(nhom => nhom.VaiTro == "student").Sum(nhom => nhom.SoLuong);
+            ViewBag.TongGiangVien = thongKeTaiKhoan.Where(nhom => nhom.VaiTro == "instructor").Sum(nhom => nhom.SoLuong);
+            ViewBag.DangHoatDong = thongKeTaiKhoan.Where(nhom => nhom.TrangThaiTK).Sum(nhom => nhom.SoLuong);
+            ViewBag.DangBiKhoa = thongKeTaiKhoan.Where(nhom => !nhom.TrangThaiTK).Sum(nhom => nhom.SoLuong);
+
+            roleFilter = (roleFilter ?? string.Empty).Trim();
+            if (string.Equals(roleFilter, "Student", StringComparison.OrdinalIgnoreCase))
+            {
+                roleFilter = "Student";
+                dsTaiKhoan = dsTaiKhoan.Where(t => t.VaiTro.ToLower() == "student");
+            }
+            else if (string.Equals(roleFilter, "Instructor", StringComparison.OrdinalIgnoreCase))
+            {
+                roleFilter = "Instructor";
+                dsTaiKhoan = dsTaiKhoan.Where(t => t.VaiTro.ToLower() == "instructor");
+            }
+            else
+            {
+                roleFilter = "All";
+            }
+
+            searchTerm = (searchTerm ?? string.Empty).Trim();
+            if (searchTerm.Length > 0)
+            {
+                string tuKhoa = searchTerm.ToLowerInvariant();
+                dsTaiKhoan = dsTaiKhoan.Where(t => t.TenDangNhap.ToLower().Contains(tuKhoa)
+                    || t.HoTen.ToLower().Contains(tuKhoa)
+                    || (t.Email != null && t.Email.ToLower().Contains(tuKhoa)));
+            }
+
+            List<TaiKhoan> ketQuaTaiKhoan = await dsTaiKhoan.OrderBy(t => t.MaTK).ToListAsync();
+            ViewBag.CurrentRole = roleFilter;
+            ViewBag.SearchTerm = searchTerm;
 
             List<BaiHoc> dsBaiHoc = await _context.BaiHocs.AsNoTracking()
                 .Include(b => b.MaDMNavigation)
@@ -83,7 +117,7 @@ namespace EnglishListeningSystem.Controllers
             ViewBag.TongBaiHoc = thongKeBaiHoc.Count;
             ViewBag.TongLuotThamGia = thongKeBaiHoc.Sum(b => (long)b.SoHocVien);
 
-            return View(dsHocVien);
+            return View(ketQuaTaiKhoan);
         }
 
         [HttpPost]
@@ -203,7 +237,7 @@ namespace EnglishListeningSystem.Controllers
                 if (tk == null)
                 {
                     TempData["ErrorMessage"] = "Account not found!";
-                    return RedirectToAction(nameof(Index));
+                    return QuayLaiDanhSachTaiKhoan();
                 }
 
                 string? maTaiKhoanHienTai = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -211,12 +245,17 @@ namespace EnglishListeningSystem.Controllers
                 if (string.Equals(tk.VaiTro, "Admin", StringComparison.OrdinalIgnoreCase) || laTaiKhoanDangNhap)
                 {
                     TempData["ErrorMessage"] = "Cannot delete an Admin account!";
-                    return RedirectToAction(nameof(Index));
+                    return QuayLaiDanhSachTaiKhoan();
+                }
+                else if (!LaVaiTroDuocQuanLy(tk.VaiTro))
+                {
+                    TempData["ErrorMessage"] = "Only Student and Instructor accounts can be deleted.";
+                    return QuayLaiDanhSachTaiKhoan();
                 }
                 else if (tk.TrangThaiTK)
                 {
                     TempData["ErrorMessage"] = "Only locked accounts can be deleted. Please lock this account first!";
-                    return RedirectToAction(nameof(Index));
+                    return QuayLaiDanhSachTaiKhoan();
                 }
 
                 // Xóa dữ liệu học tập theo MaTK trước khi xóa tài khoản.
@@ -249,21 +288,28 @@ namespace EnglishListeningSystem.Controllers
                 await _context.SaveChangesAsync();
                 await giaoDich.CommitAsync();
 
-                TempData["SuccessMessage"] = "Locked account has been permanently deleted!";
+                if (string.Equals(tk.VaiTro, "Instructor", StringComparison.OrdinalIgnoreCase))
+                {
+                    TempData["SuccessMessage"] = "Instructor account has been permanently deleted!";
+                }
+                else
+                {
+                    TempData["SuccessMessage"] = "Student account has been permanently deleted!";
+                }
             }
             catch (Exception loi) when (loi is DbUpdateException || loi is DbException)
             {
                 TempData["ErrorMessage"] = "The account could not be deleted. Please try again.";
             }
 
-            return RedirectToAction(nameof(Index));
+            return QuayLaiDanhSachTaiKhoan();
         }
 
         private async Task<IActionResult> CapNhatTrangThai(int id, bool hoatDong)
         {
-            // Chỉ cho phép khóa hoặc mở khóa tài khoản học viên.
+            // Chỉ cho phép khóa hoặc mở khóa học viên và giảng viên.
             TaiKhoan? taiKhoan = await _context.TaiKhoans.FindAsync(id);
-            if (taiKhoan == null || !string.Equals(taiKhoan.VaiTro, "Student", StringComparison.OrdinalIgnoreCase))
+            if (taiKhoan == null || !LaVaiTroDuocQuanLy(taiKhoan.VaiTro))
             {
                 return NotFound();
             }
@@ -287,7 +333,22 @@ namespace EnglishListeningSystem.Controllers
                 TempData["SuccessMessage"] = "The account has been locked.";
             }
 
-            return RedirectToAction(nameof(Index));
+            return QuayLaiDanhSachTaiKhoan();
+        }
+
+        private static bool LaVaiTroDuocQuanLy(string vaiTro)
+        {
+            return string.Equals(vaiTro, "Student", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(vaiTro, "Instructor", StringComparison.OrdinalIgnoreCase);
+        }
+
+        private RedirectToActionResult QuayLaiDanhSachTaiKhoan()
+        {
+            return RedirectToAction(nameof(Index), new
+            {
+                roleFilter = Request.Query["roleFilter"].ToString(),
+                searchTerm = Request.Query["searchTerm"].ToString()
+            });
         }
     }
 }

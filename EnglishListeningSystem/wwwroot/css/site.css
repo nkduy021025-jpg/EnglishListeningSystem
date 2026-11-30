@@ -294,6 +294,11 @@ summary:focus-visible,
   color: var(--brand-forest) !important;
 }
 
+.badge.account-role-instructor {
+  background-color: var(--brand-forest);
+  color: var(--bg-card);
+}
+
 .table {
   --bs-table-bg: var(--bg-card);
   --bs-table-color: var(--brand-forest);
