@@ -1,0 +1,137 @@
+@model IReadOnlyList<DanhMuc>
+
+@{
+    ViewData["Title"] = "Manage Topics";
+    if (User.IsInRole("Admin"))
+    {
+        Layout = "~/Views/Shared/_Layout_Admin.cshtml";
+    }
+}
+
+<header class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+    <h1 class="h2 fw-semibold mb-0" id="manageTopicsTitle">Manage Topics</h1>
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalAddTopic">
+        <i class="bi bi-plus-circle me-1" aria-hidden="true"></i>Add Topic
+    </button>
+</header>
+
+<partial name="_LessonMessages" />
+
+<div class="card shadow-sm">
+    <div class="table-responsive rounded">
+        <table class="table table-hover align-middle mb-0" aria-labelledby="manageTopicsTitle">
+            <thead class="table-light">
+                <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col" class="text-nowrap">Topic Name</th>
+                    <th scope="col">Description</th>
+                    <th scope="col" class="text-end">Lessons</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Count == 0)
+                {
+                    <tr><td colspan="5" class="text-center text-body-secondary py-4">There are no topics yet.</td></tr>
+                }
+                @foreach (DanhMuc item in Model)
+                {
+                    <tr>
+                        <td>@item.MaDM</td>
+                        <th scope="row" class="fw-semibold text-break">@item.TenDM</th>
+                        <td class="text-break">@item.MoTa</td>
+                        <td class="text-end">@item.BaiHocs.Count</td>
+                        <td>
+                            <div class="d-inline-flex gap-2 text-nowrap">
+                                <a asp-controller="Instructor" asp-action="Topic" asp-route-maDM="@item.MaDM" asp-route-tuQuanLy="true"
+                                   class="btn btn-sm btn-outline-primary" aria-label="View topic @item.TenDM">
+                                    <i class="bi bi-eye me-1" aria-hidden="true"></i>View
+                                </a>
+                                <button type="button" class="btn btn-sm btn-warning" data-sua-topic data-ma-dm="@item.MaDM"
+                                        data-ten-dm="@item.TenDM" data-mo-ta="@item.MoTa" aria-label="Edit topic @item.TenDM"
+                                        aria-haspopup="dialog" aria-controls="modalEditTopic">
+                                    <i class="bi bi-pencil me-1" aria-hidden="true"></i>Edit
+                                </button>
+                                <button type="button" class="btn btn-sm btn-danger" data-xoa-topic data-ma-dm="@item.MaDM"
+                                        data-ten-dm="@item.TenDM" aria-label="Delete topic @item.TenDM"
+                                        aria-haspopup="dialog" aria-controls="modalDeleteTopic">
+                                    <i class="bi bi-trash me-1" aria-hidden="true"></i>Delete
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="modal fade" id="modalAddTopic" tabindex="-1" aria-labelledby="addTopicTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" asp-controller="Instructor" asp-action="AddTopic" method="post">
+            <div class="modal-header">
+                <h2 class="modal-title fs-5" id="addTopicTitle">Add Topic</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="form-label" for="addTenDM">Topic Name</label>
+                    <input type="text" class="form-control" name="tenDM" id="addTenDM" maxlength="100" required />
+                </div>
+                <label class="form-label" for="addMoTa">Description</label>
+                <textarea class="form-control" name="moTa" id="addMoTa" rows="3"></textarea>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="btn btn-primary">Add Topic</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="modal fade" id="modalEditTopic" tabindex="-1" aria-labelledby="editTopicTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" asp-controller="Instructor" asp-action="EditTopic" method="post">
+            <div class="modal-header">
+                <h2 class="modal-title fs-5" id="editTopicTitle">Edit Topic</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" name="maDM" id="editMaDM" />
+                <div class="mb-3">
+                    <label class="form-label" for="editTenDM">Topic Name</label>
+                    <input type="text" class="form-control" name="tenDM" id="editTenDM" maxlength="100" required />
+                </div>
+                <label class="form-label" for="editMoTa">Description</label>
+                <textarea class="form-control" name="moTa" id="editMoTa" rows="3"></textarea>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="modal fade" id="modalDeleteTopic" tabindex="-1" aria-labelledby="deleteTopicTitle"
+     aria-describedby="deleteTopicMessage" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" asp-controller="Instructor" asp-action="DeleteTopic" method="post">
+            <div class="modal-header">
+                <h2 class="modal-title fs-5" id="deleteTopicTitle">Delete Topic</h2>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" name="maDM" id="deleteMaDM" />
+                <p class="mb-0" id="deleteTopicMessage">Are you sure you want to delete the topic "<span id="deleteTenDM" class="fw-bold text-break"></span>"?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="btn btn-danger">Delete</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/manage-topics.js" asp-append-version="true"></script>
+}

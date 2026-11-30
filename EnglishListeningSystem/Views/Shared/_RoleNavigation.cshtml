@@ -2,6 +2,13 @@
     var danhTinh = User.Identity;
     bool daDangNhap = danhTinh != null && danhTinh.IsAuthenticated;
     string? controllerHienTai = ViewContext.RouteData.Values["controller"]?.ToString();
+    string? actionHienTai = ViewContext.RouteData.Values["action"]?.ToString();
+    bool dangOInstructor = string.Equals(controllerHienTai, "Instructor", StringComparison.OrdinalIgnoreCase);
+    bool dangOQuanLyChuDe = dangOInstructor
+        && string.Equals(actionHienTai, "ManageTopics", StringComparison.OrdinalIgnoreCase);
+    bool dangOXemChuDeTuQuanLy = dangOInstructor
+        && string.Equals(actionHienTai, "Topic", StringComparison.OrdinalIgnoreCase)
+        && ViewData["TuQuanLyChuDe"] is true;
 }
 
 @if (daDangNhap && User.IsInRole("Student"))
@@ -27,9 +34,9 @@ else if (daDangNhap && User.IsInRole("Admin"))
 }
 else if (daDangNhap && User.IsInRole("Instructor"))
 {
-    bool dangOInstructor = string.Equals(controllerHienTai, "Instructor", StringComparison.OrdinalIgnoreCase);
-    string? lopActive = dangOInstructor ? "active" : null;
-    string? viTriHienTai = dangOInstructor ? "location" : null;
+    bool dangOQuanLyBaiHoc = dangOInstructor && !dangOQuanLyChuDe && !dangOXemChuDeTuQuanLy;
+    string? lopActive = dangOQuanLyBaiHoc ? "active" : null;
+    string? viTriHienTai = dangOQuanLyBaiHoc ? "location" : null;
     string tenMucGiangVien = dangOInstructor ? "Lesson Management" : "Instructor Portal";
 
     <a class="role-nav-link @lopActive" aria-current="@viTriHienTai" asp-controller="Instructor" asp-action="Index">
@@ -37,9 +44,28 @@ else if (daDangNhap && User.IsInRole("Instructor"))
     </a>
 }
 
+@if (daDangNhap && (User.IsInRole("Instructor") || User.IsInRole("Admin")))
+{
+    string? lopActive = null;
+    string? viTriHienTai = null;
+    if (dangOQuanLyChuDe)
+    {
+        lopActive = "active";
+        viTriHienTai = "page";
+    }
+    else if (dangOXemChuDeTuQuanLy)
+    {
+        lopActive = "active";
+        viTriHienTai = "location";
+    }
+
+    <a class="role-nav-link @lopActive" aria-current="@viTriHienTai" asp-controller="Instructor" asp-action="ManageTopics">
+        <i class="bi bi-folder2-open me-1" aria-hidden="true"></i>Manage Topics
+    </a>
+}
+
 @if (daDangNhap)
 {
-    string? actionHienTai = ViewContext.RouteData.Values["action"]?.ToString();
     bool dangOHoSo = string.Equals(controllerHienTai, "Account", StringComparison.OrdinalIgnoreCase)
         && string.Equals(actionHienTai, "ThongTinCaNhan", StringComparison.OrdinalIgnoreCase);
     string? lopActive = dangOHoSo ? "active" : null;

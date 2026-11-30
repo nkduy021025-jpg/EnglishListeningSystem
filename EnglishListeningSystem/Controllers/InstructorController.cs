@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore.Storage;
 
 namespace EnglishListeningSystem.Controllers
 {
-    [Authorize(Roles = "Instructor")]
+    [Authorize(Roles = "Instructor,Admin")]
     public class InstructorController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -23,6 +23,7 @@ namespace EnglishListeningSystem.Controllers
             _khoAmThanh = khoAmThanh;
         }
 
+        [Authorize(Roles = "Instructor")]
         [HttpGet]
         public async Task<IActionResult> Index()
         {
@@ -39,8 +40,76 @@ namespace EnglishListeningSystem.Controllers
             return View(dsDanhMuc);
         }
 
+        [Authorize(Roles = "Instructor,Admin")]
         [HttpGet]
-        public async Task<IActionResult> Topic(int maDM)
+        public async Task<IActionResult> ManageTopics()
+        {
+            List<DanhMuc> dsChuDe = await _context.DanhMucs.AsNoTracking()
+                .Include(dm => dm.BaiHocs)
+                .OrderBy(dm => dm.MaDM)
+                .ToListAsync();
+
+            return View(dsChuDe);
+        }
+
+        [Authorize(Roles = "Instructor,Admin")]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public Task<IActionResult> AddTopic(string? tenDM, string? moTa)
+        {
+            return LuuChuDe(null, tenDM, moTa);
+        }
+
+        [Authorize(Roles = "Instructor,Admin")]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public Task<IActionResult> EditTopic(int maDM, string? tenDM, string? moTa)
+        {
+            return LuuChuDe(maDM, tenDM, moTa);
+        }
+
+        [Authorize(Roles = "Instructor,Admin")]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteTopic(int maDM)
+        {
+            try
+            {
+                await using IDbContextTransaction giaoDich =
+                    await _context.Database.BeginTransactionAsync(IsolationLevel.ReadCommitted);
+
+                // Giữ khóa trên chủ đề để không thể thêm bài học trong lúc kiểm tra và xóa.
+                List<DanhMuc> dsChuDe = await _context.DanhMucs.FromSql(
+                    $"SELECT * FROM `DanhMuc` WHERE `MaDM` = {maDM} FOR UPDATE").ToListAsync();
+                DanhMuc? dm = dsChuDe.SingleOrDefault();
+                if (dm == null)
+                {
+                    TempData["ErrorMessage"] = "Topic not found!";
+                    return RedirectToAction(nameof(ManageTopics));
+                }
+
+                int soBaiHoc = await _context.BaiHocs.CountAsync(bh => bh.MaDM == maDM);
+                if (soBaiHoc > 0)
+                {
+                    TempData["ErrorMessage"] = "Cannot delete this topic because it still contains lessons. Please delete all lessons in this topic first!";
+                    return RedirectToAction(nameof(ManageTopics));
+                }
+
+                _context.DanhMucs.Remove(dm);
+                await _context.SaveChangesAsync();
+                await giaoDich.CommitAsync();
+                TempData["SuccessMessage"] = "Topic deleted successfully!";
+            }
+            catch (Exception loi) when (loi is DbUpdateException || loi is DbException)
+            {
+                TempData["ErrorMessage"] = "The topic could not be deleted. Please try again.";
+            }
+
+            return RedirectToAction(nameof(ManageTopics));
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Topic(int maDM, bool tuQuanLy = false)
         {
             DanhMuc? danhMuc = await _context.DanhMucs.AsNoTracking()
                 .SingleOrDefaultAsync(dm => dm.MaDM == maDM);
@@ -61,9 +130,11 @@ namespace EnglishListeningSystem.Controllers
                 })
                 .ToListAsync();
 
+            ViewData["TuQuanLyChuDe"] = tuQuanLy || !User.IsInRole("Instructor");
             return View(new InstructorTopicViewModel(maDM, danhMuc.TenDM, dsBaiHoc));
         }
 
+        [Authorize(Roles = "Instructor")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         [RequestSizeLimit(KhoAmThanhBaiHoc.GioiHanYeuCau)]
@@ -74,6 +145,7 @@ namespace EnglishListeningSystem.Controllers
             return PrepareAddLesson(model.MaDM, model.TenBH, model.CapDo, audioFile, srtFile);
         }
 
+        [Authorize(Roles = "Instructor")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         [RequestSizeLimit(KhoAmThanhBaiHoc.GioiHanYeuCau)]
@@ -125,6 +197,7 @@ namespace EnglishListeningSystem.Controllers
             return RedirectToAction(nameof(Topic), new { maDM });
         }
 
+        [Authorize(Roles = "Instructor")]
         [HttpGet]
         [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
         public async Task<IActionResult> PhatAudioTam(string fileName)
@@ -151,6 +224,7 @@ namespace EnglishListeningSystem.Controllers
             }
         }
 
+        [Authorize(Roles = "Instructor")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         [RequestFormLimits(ValueCountLimit = KhoAmThanhBaiHoc.GioiHanTruongXacNhan)]
@@ -257,6 +331,7 @@ namespace EnglishListeningSystem.Controllers
             return RedirectToAction(nameof(Topic), new { maDM });
         }
 
+        [Authorize(Roles = "Instructor")]
         [HttpGet]
         [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
         public IActionResult CancelAddLesson(int maDM, string audioUrl)
@@ -265,6 +340,7 @@ namespace EnglishListeningSystem.Controllers
             return View(model: audioUrl);
         }
 
+        [Authorize(Roles = "Instructor")]
         [HttpPost]
         [ActionName(nameof(CancelAddLesson))]
         [ValidateAntiForgeryToken]
@@ -306,6 +382,7 @@ namespace EnglishListeningSystem.Controllers
             return RedirectToAction(nameof(Topic), new { maDM });
         }
 
+        [Authorize(Roles = "Instructor")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         [RequestSizeLimit(KhoAmThanhBaiHoc.GioiHanYeuCau)]
@@ -407,6 +484,7 @@ namespace EnglishListeningSystem.Controllers
             return RedirectToAction(nameof(DanhSachCauHoi), new { maBH });
         }
 
+        [Authorize(Roles = "Instructor")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> XoaBaiHoc(int id, int? maDM)
@@ -461,6 +539,7 @@ namespace EnglishListeningSystem.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Roles = "Instructor")]
         [HttpGet]
         public async Task<IActionResult> DanhSachCauHoi(int maBH)
         {
@@ -484,6 +563,7 @@ namespace EnglishListeningSystem.Controllers
             return View(baiHoc);
         }
 
+        [Authorize(Roles = "Instructor")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> SuaCauHoi([Bind("MaCau,MaBH,ThuTuCau,NoiDungChuan,ThoiGianBatDau,ThoiGianKetThuc,GoiY")] CauChep model)
@@ -523,6 +603,7 @@ namespace EnglishListeningSystem.Controllers
             return RedirectToAction(nameof(DanhSachCauHoi), new { maBH = model.MaBH });
         }
 
+        [Authorize(Roles = "Instructor")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> XoaCauHoi(int id, int maBH)
@@ -550,6 +631,81 @@ namespace EnglishListeningSystem.Controllers
             }
 
             return RedirectToAction(nameof(DanhSachCauHoi), new { maBH });
+        }
+
+        private async Task<IActionResult> LuuChuDe(int? maDM, string? tenDM, string? moTa)
+        {
+            try
+            {
+                // Kiểm tra trùng tên và lưu trong cùng giao dịch để tránh hai lượt ghi trùng.
+                await using IDbContextTransaction giaoDich =
+                    await _context.Database.BeginTransactionAsync(IsolationLevel.Serializable);
+                DanhMuc dm = new DanhMuc();
+                if (maDM.HasValue)
+                {
+                    DanhMuc? dmHienTai = await _context.DanhMucs.FindAsync(maDM.Value);
+                    if (dmHienTai == null)
+                    {
+                        TempData["ErrorMessage"] = "Topic not found!";
+                        return RedirectToAction(nameof(ManageTopics));
+                    }
+
+                    dm = dmHienTai;
+                }
+
+                string tenDaChuanHoa = (tenDM ?? string.Empty).Trim();
+                if (string.IsNullOrWhiteSpace(tenDaChuanHoa))
+                {
+                    TempData["ErrorMessage"] = "Topic name cannot be empty!";
+                    return RedirectToAction(nameof(ManageTopics));
+                }
+                else if (tenDaChuanHoa.Length > 100)
+                {
+                    TempData["ErrorMessage"] = "Topic name cannot exceed 100 characters.";
+                    return RedirectToAction(nameof(ManageTopics));
+                }
+
+                IQueryable<DanhMuc> dsChuDeKhac = _context.DanhMucs.AsNoTracking();
+                if (maDM.HasValue)
+                {
+                    dsChuDeKhac = dsChuDeKhac.Where(item => item.MaDM != maDM.Value);
+                }
+
+                List<string> dsTenChuDe = await dsChuDeKhac.Select(item => item.TenDM).ToListAsync();
+                foreach (string tenHienTai in dsTenChuDe)
+                {
+                    if (string.Equals(tenHienTai.Trim(), tenDaChuanHoa, StringComparison.OrdinalIgnoreCase))
+                    {
+                        TempData["ErrorMessage"] = "This topic name already exists!";
+                        return RedirectToAction(nameof(ManageTopics));
+                    }
+                }
+
+                dm.TenDM = tenDaChuanHoa;
+                dm.MoTa = (moTa ?? string.Empty).Trim();
+                if (!maDM.HasValue)
+                {
+                    dm.TrangThaiHienThi = true;
+                    _context.DanhMucs.Add(dm);
+                }
+
+                await _context.SaveChangesAsync();
+                await giaoDich.CommitAsync();
+                if (maDM.HasValue)
+                {
+                    TempData["SuccessMessage"] = "Topic updated successfully!";
+                }
+                else
+                {
+                    TempData["SuccessMessage"] = "New topic added successfully!";
+                }
+            }
+            catch (Exception loi) when (loi is DbUpdateException || loi is DbException)
+            {
+                TempData["ErrorMessage"] = "The topic could not be saved. Please try again.";
+            }
+
+            return RedirectToAction(nameof(ManageTopics));
         }
 
         private async Task<InstructorLessonDraft?> DocBanNhapCuaGiangVien(FileStream? tepBanNhap)
