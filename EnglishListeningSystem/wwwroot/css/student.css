@@ -274,6 +274,27 @@
     margin-top: .6rem;
 }
 
+.history-points-icon {
+    color: var(--brand-amber);
+}
+
+.history-progress {
+    --bs-progress-height: .5rem;
+    --bs-progress-bg: var(--surface-neutral);
+}
+
+.history-progress-completed,
+.history-status-completed {
+    background-color: var(--action-success);
+    color: var(--bg-card);
+}
+
+.history-progress-in-progress,
+.history-status-in-progress {
+    background-color: var(--action-warning);
+    color: var(--brand-forest);
+}
+
 .lesson-rating-card {
     --bs-card-bg: var(--eval-dark);
     --bs-card-color: var(--ink-light);

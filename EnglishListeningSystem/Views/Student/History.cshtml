@@ -1,0 +1,164 @@
+@using System.Globalization
+@model IReadOnlyList<BaiHoc>
+
+@{
+    ViewData["Title"] = "Learning History";
+    var tongSoCauTheoBai = (IReadOnlyDictionary<int, int>)ViewBag.TongSoCau;
+    var soCauHoanThanhTheoBai = (IReadOnlyDictionary<int, int>)ViewBag.SoCauHoanThanh;
+    var tyLeTheoBai = (IReadOnlyDictionary<int, decimal>)ViewBag.TyLeHoanThanh;
+    var diemTheoBai = (IReadOnlyDictionary<int, int>)ViewBag.DiemBaiHoc;
+    var trangThaiTheoBai = (IReadOnlyDictionary<int, string>)ViewBag.TrangThai;
+    var ngayLamGanNhat = (IReadOnlyDictionary<int, DateTime>)ViewBag.NgayLamGanNhat;
+    CultureInfo vanHoaTiengAnh = CultureInfo.GetCultureInfo("en-US");
+    string tyLeChung = ((decimal)ViewBag.TyLeHoanThanhChung).ToString("0.#", CultureInfo.InvariantCulture);
+}
+
+<h1 class="student-title mb-4">Learning History</h1>
+
+<div class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-3 mb-4">
+    <div class="col">
+        <section class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h2 class="h6"><i class="bi bi-trophy-fill history-points-icon me-2" aria-hidden="true"></i>Total Points</h2>
+                <p class="fs-3 fw-bold mb-0">@(((int)ViewBag.TongDiemTichLuy).ToString("N0", vanHoaTiengAnh))</p>
+            </div>
+        </section>
+    </div>
+    <div class="col">
+        <section class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h2 class="h6">Overall Course Completion</h2>
+                <p class="fs-3 fw-bold mb-2">@tyLeChung%</p>
+                <div class="progress history-progress" role="progressbar" aria-label="Overall course completion"
+                     aria-valuenow="@tyLeChung" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar history-progress-completed" style="width: @(tyLeChung)%"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <div class="col">
+        <section class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h2 class="h6">Completed Lessons</h2>
+                <p class="fs-3 fw-bold mb-0">@ViewBag.SoBaiDaHoanThanh <span class="fs-5 text-body-secondary">/ @ViewBag.TongSoBaiHeThong</span></p>
+            </div>
+        </section>
+    </div>
+    <div class="col">
+        <section class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h2 class="h6">Practiced Lessons</h2>
+                <p class="fs-3 fw-bold mb-0">@Model.Count</p>
+            </div>
+        </section>
+    </div>
+</div>
+
+@if (Model.Count == 0)
+{
+    <section class="student-empty text-center p-4">
+        <p>You haven't practiced any lessons yet. Start listening to build your progress!</p>
+        <a class="btn btn-primary" asp-controller="Student" asp-action="Index">
+            <i class="bi bi-headphones me-1" aria-hidden="true"></i>Start Learning
+        </a>
+    </section>
+}
+else
+{
+    <section class="card shadow-sm" aria-labelledby="learning-history-results">
+        <div class="card-body">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+                <h2 class="h5 mb-0" id="learning-history-results">Lesson Results</h2>
+                <div class="d-none flex-wrap gap-2" id="history-filters" role="group" aria-label="Filter lesson results">
+                    <button type="button" class="btn btn-sm btn-outline-primary active" data-history-filter="all" aria-pressed="true">All</button>
+                    <button type="button" class="btn btn-sm btn-outline-primary" data-history-filter="completed" aria-pressed="false">Completed</button>
+                    <button type="button" class="btn btn-sm btn-outline-primary" data-history-filter="in-progress" aria-pressed="false">In Progress</button>
+                </div>
+                <p class="visually-hidden mb-0" id="history-filter-result" role="status"></p>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0" aria-labelledby="learning-history-results">
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Lesson Title</th>
+                            <th scope="col">Topic</th>
+                            <th scope="col">Level</th>
+                            <th scope="col" class="text-nowrap">Completion Rate</th>
+                            <th scope="col" class="text-end">Score</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (int i = 0; i < Model.Count; i++)
+                        {
+                            BaiHoc item = Model[i];
+                            int maBH = item.MaBH;
+                            int tongSoCau = tongSoCauTheoBai[maBH];
+                            int soCauHoanThanh = soCauHoanThanhTheoBai[maBH];
+                            string tyLe = tyLeTheoBai[maBH].ToString("0.#", CultureInfo.InvariantCulture);
+                            string trangThai = trangThaiTheoBai[maBH];
+                            bool daHoanThanh = trangThai == "Completed";
+                            string trangThaiLoc = daHoanThanh ? "completed" : "in-progress";
+                            string mauHuyHieu = daHoanThanh ? "history-status-completed" : "history-status-in-progress";
+                            string mauTienDo = daHoanThanh ? "history-progress-completed" : "history-progress-in-progress";
+                            string nhanHanhDong = daHoanThanh ? "Review" : "Continue";
+                            DateTime ngayLam = ngayLamGanNhat[maBH];
+
+                            // Trang Lesson giới hạn vị trí đến câu đầu tiên chưa hoàn thành.
+                            int viTriYeuCau = daHoanThanh ? 1 : Math.Max(1, tongSoCau);
+
+                            <tr data-history-status="@trangThaiLoc">
+                                <td data-history-row-number>@(i + 1)</td>
+                                <th scope="row" class="text-break">
+                                    @item.TenBH
+                                    <time class="d-block small fw-normal text-body-secondary" datetime="@ngayLam.ToString("s", CultureInfo.InvariantCulture)">
+                                        @ngayLam.ToString("MMM d, yyyy, HH:mm", vanHoaTiengAnh)
+                                    </time>
+                                </th>
+                                <td class="text-break">@item.MaDMNavigation.TenDM</td>
+                                <td>@item.CapDo</td>
+                                <td>
+                                    <div class="d-flex justify-content-between gap-2 small text-nowrap mb-1">
+                                        <span>@soCauHoanThanh / @tongSoCau sentences</span>
+                                        <strong>@tyLe%</strong>
+                                    </div>
+                                    <div class="progress history-progress" role="progressbar" aria-label="Completion for @item.TenBH"
+                                         aria-valuenow="@tyLe" aria-valuemin="0" aria-valuemax="100">
+                                        <div class="progress-bar @mauTienDo" style="width: @(tyLe)%"></div>
+                                    </div>
+                                </td>
+                                <td class="text-end fw-bold">@diemTheoBai[maBH]</td>
+                                <td><span class="badge @mauHuyHieu">@trangThai</span></td>
+                                <td>
+                                    @if (item.MaDMNavigation.TrangThaiHienThi)
+                                    {
+                                        <a class="btn btn-sm btn-outline-primary text-nowrap" asp-controller="Student"
+                                           asp-action="Lesson" asp-route-id="@maBH" asp-route-thuTu="@viTriYeuCau"
+                                           aria-label="@nhanHanhDong @item.TenBH">@nhanHanhDong</a>
+                                    }
+                                    else
+                                    {
+                                        <span class="small text-body-secondary">Unavailable</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                        <tr id="history-no-matches" hidden>
+                            <td colspan="8" class="text-center text-body-secondary py-4">No lessons match this filter.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+}
+
+@section Scripts {
+    @if (Model.Count > 0)
+    {
+        <script src="~/js/student-history.js" asp-append-version="true"></script>
+    }
+}

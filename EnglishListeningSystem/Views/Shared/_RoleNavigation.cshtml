@@ -14,11 +14,18 @@
 @if (daDangNhap && User.IsInRole("Student"))
 {
     bool dangOStudent = string.Equals(controllerHienTai, "Student", StringComparison.OrdinalIgnoreCase);
-    string? lopActive = dangOStudent ? "active" : null;
-    string? viTriHienTai = dangOStudent ? "location" : null;
+    bool dangOLichSu = dangOStudent && string.Equals(actionHienTai, "History", StringComparison.OrdinalIgnoreCase);
+    bool dangOLearningHub = dangOStudent && !dangOLichSu;
+    string? lopActive = dangOLearningHub ? "active" : null;
+    string? viTriHienTai = dangOLearningHub ? "location" : null;
+    string? lopLichSuActive = dangOLichSu ? "active" : null;
+    string? viTriLichSu = dangOLichSu ? "page" : null;
 
     <a class="role-nav-link @lopActive" aria-current="@viTriHienTai" asp-controller="Student" asp-action="Index">
         <i class="bi bi-headphones me-1" aria-hidden="true"></i>Learning Hub
+    </a>
+    <a class="role-nav-link @lopLichSuActive" aria-current="@viTriLichSu" asp-controller="Student" asp-action="History">
+        <i class="bi bi-clock-history me-1" aria-hidden="true"></i>Learning History
     </a>
 }
 else if (daDangNhap && User.IsInRole("Admin"))

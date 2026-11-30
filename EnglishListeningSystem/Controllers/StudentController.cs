@@ -30,6 +30,120 @@ namespace EnglishListeningSystem.Controllers
             return View(dsDanhMuc);
         }
 
+        [Authorize(Roles = "Student")]
+        [HttpGet]
+        [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+        public async Task<IActionResult> History()
+        {
+            if (!ThuLayMaTaiKhoan(out int maTK))
+            {
+                return Forbid();
+            }
+
+            // Đọc điểm, lượt làm và danh sách bài trong cùng một ảnh chụp dữ liệu.
+            await using IDbContextTransaction giaoDich =
+                await _context.Database.BeginTransactionAsync(IsolationLevel.RepeatableRead);
+
+            int? tongDiemTichLuy = await _context.TaiKhoans.AsNoTracking()
+                .Where(tk => tk.MaTK == maTK && tk.TrangThaiTK)
+                .Select(tk => (int?)tk.DiemTichLuy)
+                .SingleOrDefaultAsync();
+            if (!tongDiemTichLuy.HasValue)
+            {
+                return Forbid();
+            }
+
+            Dictionary<int, DateTime> ngayLamGanNhat = await _context.TienDoBaiHocs.AsNoTracking()
+                .Where(tienDo => tienDo.MaTK == maTK)
+                .Select(tienDo => new { tienDo.MaBH, tienDo.NgayCapNhat })
+                .ToDictionaryAsync(tienDo => tienDo.MaBH, tienDo => tienDo.NgayCapNhat);
+
+            IQueryable<LamBai> dsLanLam = _context.LamBais.AsNoTracking().Where(lan => lan.MaTK == maTK);
+            var nhomLanLamTheoCau = dsLanLam.GroupBy(lan => new { lan.MaCau, lan.MaCauNavigation.MaBH });
+            var dsKetQuaTheoCau = await nhomLanLamTheoCau.Select(nhom => new
+            {
+                nhom.Key.MaCau,
+                nhom.Key.MaBH,
+                NgayLam = nhom.Max(lan => lan.NgayLam),
+                SoLanDung = nhom.Count(lan => lan.SoLanSai == 0)
+            }).ToListAsync();
+
+            HashSet<int> dsMaCauDung = new HashSet<int>();
+            foreach (var ketQua in dsKetQuaTheoCau)
+            {
+                if (ketQua.SoLanDung > 0)
+                {
+                    dsMaCauDung.Add(ketQua.MaCau);
+                }
+
+                if (!ngayLamGanNhat.TryGetValue(ketQua.MaBH, out DateTime ngayDaLuu) || ketQua.NgayLam > ngayDaLuu)
+                {
+                    ngayLamGanNhat[ketQua.MaBH] = ketQua.NgayLam;
+                }
+            }
+
+            List<BaiHoc> dsBaiHoc = new List<BaiHoc>();
+            if (ngayLamGanNhat.Count > 0)
+            {
+                int[] dsMaBaiDaLam = ngayLamGanNhat.Keys.ToArray();
+                dsBaiHoc = await _context.BaiHocs.AsNoTracking()
+                    .Where(bh => dsMaBaiDaLam.Contains(bh.MaBH))
+                    .Include(bh => bh.MaDMNavigation)
+                    .Include(bh => bh.CauCheps)
+                    .AsSplitQuery()
+                    .ToListAsync();
+            }
+
+            int tongSoBaiHeThong = await _context.BaiHocs.CountAsync();
+            await giaoDich.CommitAsync();
+
+            Dictionary<int, int> tongSoCauTheoBai = new Dictionary<int, int>();
+            Dictionary<int, int> soCauHoanThanhTheoBai = new Dictionary<int, int>();
+            Dictionary<int, decimal> tyLeTheoBai = new Dictionary<int, decimal>();
+            Dictionary<int, string> trangThaiTheoBai = new Dictionary<int, string>();
+            int soBaiDaHoanThanh = 0;
+
+            foreach (BaiHoc baiHoc in dsBaiHoc)
+            {
+                int tongSoCau = baiHoc.CauCheps.Count;
+                int soCauHoanThanh = 0;
+                foreach (CauChep cau in baiHoc.CauCheps)
+                {
+                    if (dsMaCauDung.Contains(cau.MaCau))
+                    {
+                        soCauHoanThanh++;
+                    }
+                }
+
+                tongSoCauTheoBai[baiHoc.MaBH] = tongSoCau;
+                soCauHoanThanhTheoBai[baiHoc.MaBH] = soCauHoanThanh;
+                tyLeTheoBai[baiHoc.MaBH] = TinhTyLeLichSu(soCauHoanThanh, tongSoCau);
+                if (tongSoCau > 0 && soCauHoanThanh >= tongSoCau)
+                {
+                    trangThaiTheoBai[baiHoc.MaBH] = "Completed";
+                    soBaiDaHoanThanh++;
+                }
+                else
+                {
+                    trangThaiTheoBai[baiHoc.MaBH] = "In Progress";
+                }
+            }
+
+            ViewBag.TongSoCau = tongSoCauTheoBai;
+            ViewBag.SoCauHoanThanh = soCauHoanThanhTheoBai;
+            ViewBag.TyLeHoanThanh = tyLeTheoBai;
+            // Mỗi câu đúng lần đầu đóng góp một điểm cho bài học.
+            ViewBag.DiemBaiHoc = soCauHoanThanhTheoBai;
+            ViewBag.TrangThai = trangThaiTheoBai;
+            ViewBag.NgayLamGanNhat = ngayLamGanNhat;
+            ViewBag.TongDiemTichLuy = tongDiemTichLuy.Value;
+            ViewBag.SoBaiDaHoanThanh = soBaiDaHoanThanh;
+            ViewBag.TongSoBaiHeThong = tongSoBaiHeThong;
+            ViewBag.TyLeHoanThanhChung = TinhTyLeLichSu(soBaiDaHoanThanh, tongSoBaiHeThong);
+
+            return View(dsBaiHoc.OrderByDescending(bh => ngayLamGanNhat[bh.MaBH]).ThenBy(bh => bh.MaBH).ToList());
+        }
+
         public Task<IActionResult> Baihoc(int id, string? search, string? level)
         {
             return DanhSachBaiHoc(id, search, level);
@@ -394,6 +508,22 @@ namespace EnglishListeningSystem.Controllers
                 return 0m;
             }
             return Math.Round(100m * soCauDaXong / soCau, 2, MidpointRounding.AwayFromZero);
+        }
+
+        private static decimal TinhTyLeLichSu(int soDaHoanThanh, int tongSo)
+        {
+            if (tongSo == 0)
+            {
+                return 0m;
+            }
+            else if (soDaHoanThanh >= tongSo)
+            {
+                return 100m;
+            }
+
+            // Giữ mốc 100% cho bài hoặc khóa học thực sự đã hoàn thành.
+            decimal tyLe = Math.Round(100m * soDaHoanThanh / tongSo, 1, MidpointRounding.AwayFromZero);
+            return Math.Min(tyLe, 99.9m);
         }
 
         [HttpPost]
