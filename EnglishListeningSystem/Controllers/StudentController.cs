@@ -143,12 +143,30 @@ namespace EnglishListeningSystem.Controllers
                 .ToListAsync();
 
             DanhGia? danhGiaHienTai = null;
-            List<int> cacCauDaXong = new List<int>();
-            string? maTaiKhoan = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            if (int.TryParse(maTaiKhoan, out int maTK))
+            List<int> dsCauDaHoanThanh = new List<int>();
+            if (ThuLayMaTaiKhoan(out int maTK))
             {
                 danhGiaHienTai = dsDanhGia.Find(item => item.MaTK == maTK);
-                cacCauDaXong = await TruyVanCauDaXong(maTK, id).ToListAsync();
+                List<int> dsMaCauDaXong = await TruyVanCauDaXong(maTK, id).ToListAsync();
+                HashSet<int> maCauDaXong = new HashSet<int>(dsMaCauDaXong);
+                foreach (CauChep cau in dsCau)
+                {
+                    if (maCauDaXong.Contains(cau.MaCau))
+                    {
+                        dsCauDaHoanThanh.Add(cau.MaCau);
+                    }
+                }
+            }
+
+            // Vị trí trong URL chỉ được mở đến câu chưa hoàn thành đầu tiên.
+            int viTriCauDaMo = 1;
+            for (int i = 0; i < dsCauDaHoanThanh.Count && i < dsCau.Count - 1; i++)
+            {
+                if (dsCau[i].MaCau != dsCauDaHoanThanh[i])
+                {
+                    break;
+                }
+                viTriCauDaMo++;
             }
 
             ViewBag.DiemDanhGiaTrungBinh = TinhDiemTrungBinh(dsDanhGia);
@@ -157,9 +175,9 @@ namespace EnglishListeningSystem.Controllers
             ViewBag.DanhGiaMoiNhat = dsDanhGia.Take(10).ToList();
 
             ViewBag.DanhSachCau = dsCau;
-            ViewBag.CacCauDaXong = cacCauDaXong;
-            ViewBag.ViTriCau = Math.Clamp(thuTu, 1, Math.Max(1, dsCau.Count));
-            ViewBag.DiemTienDo = TinhTienDo(cacCauDaXong.Count, dsCau.Count);
+            ViewBag.DsCauDaHoanThanh = dsCauDaHoanThanh;
+            ViewBag.ViTriCau = Math.Clamp(thuTu, 1, viTriCauDaMo);
+            ViewBag.DiemTienDo = TinhTienDo(dsCauDaHoanThanh.Count, dsCau.Count);
             ViewBag.CoAudio = _khoAmThanh.TimFileMp3(baiHoc.AudioUrl) != null;
             return View(nameof(Lesson), baiHoc);
         }
@@ -182,13 +200,34 @@ namespace EnglishListeningSystem.Controllers
             return PhysicalFile(duongDan, "audio/mpeg", enableRangeProcessing: true);
         }
 
+        [HttpGet]
+        [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+        public async Task<IActionResult> LayTranscriptCau(int maCau)
+        {
+            if (!ThuLayMaTaiKhoan(out int maTK))
+            {
+                return Forbid();
+            }
+
+            string? noiDung = await TruyVanCauDaMo(maTK)
+                .Where(cau => cau.MaCau == maCau)
+                .Select(cau => cau.NoiDungChuan)
+                .SingleOrDefaultAsync();
+            if (noiDung == null)
+            {
+                return NotFound(new { message = "This sentence is unavailable. Reload the lesson and try again." });
+            }
+
+            return Json(new { text = noiDung });
+        }
+
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
         [RequestSizeLimit(32 * 1024)]
         public async Task<IActionResult> KiemTraTranscript(int maCau, string noiDungNhap)
         {
-            if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out int maTK) || maTK <= 0)
+            if (!ThuLayMaTaiKhoan(out int maTK))
             {
                 return Forbid();
             }
@@ -227,6 +266,11 @@ namespace EnglishListeningSystem.Controllers
             {
                 return NotFound(new { message = "This sentence is no longer available. Reload the lesson." });
             }
+            bool cauDaMo = await TruyVanCauDaMo(maTK).AnyAsync(item => item.MaCau == maCau);
+            if (!cauDaMo)
+            {
+                return BadRequest(new { message = "Complete the previous sentences to unlock this one." });
+            }
             if (cau.NoiDungChuan.Length > KhoAmThanhBaiHoc.GioiHanTranscript)
             {
                 return UnprocessableEntity(new { message = "This transcript is too long to check." });
@@ -251,7 +295,9 @@ namespace EnglishListeningSystem.Controllers
             _context.LamBais.Add(lanNay);
 
             int soCauDaXong = await TruyVanCauDaXong(maTK, maBH.Value).CountAsync();
-            int soCau = await _context.CauCheps.CountAsync(item => item.MaBH == maBH.Value && item.TrangThaiDuyet);
+            IQueryable<CauChep> dsCauDaDuyet = _context.CauCheps.AsNoTracking()
+                .Where(item => item.MaBH == maBH.Value && item.TrangThaiDuyet);
+            int soCau = await dsCauDaDuyet.CountAsync();
             int diemCong = 0;
             if (chinhXac && !daDung)
             {
@@ -270,17 +316,27 @@ namespace EnglishListeningSystem.Controllers
             }
             tienDo.MucDoHoanThanh = TinhTienDo(soCauDaXong, soCau);
             tienDo.NgayCapNhat = lanNay.NgayLam;
+
+            // Chỉ gửi toàn văn khi tất cả câu đã được trả lời đúng.
+            Dictionary<int, string>? toanVan = null;
+            if (soCau > 0 && soCauDaXong == soCau)
+            {
+                toanVan = await dsCauDaDuyet.ToDictionaryAsync(item => item.MaCau, item => item.NoiDungChuan);
+            }
+
             await _context.SaveChangesAsync();
             await giaoDich.CommitAsync();
 
             return Json(new
             {
                 correct = chinhXac,
+                isCorrect = chinhXac,
                 sentenceCompleted = daDung || chinhXac,
                 completedCount = soCauDaXong,
                 progress = tienDo.MucDoHoanThanh,
                 pointsAwarded = diemCong,
-                words = cacTu
+                words = cacTu,
+                fullTranscript = toanVan
             });
         }
 
@@ -303,6 +359,25 @@ namespace EnglishListeningSystem.Controllers
                 await _context.SaveChangesAsync();
             }
             await giaoDich.CommitAsync();
+        }
+
+        private bool ThuLayMaTaiKhoan(out int maTK)
+        {
+            // Cookie cũ lưu MaTK trong NameIdentifier.
+            string? maTaiKhoan = User.FindFirst("MaTK")?.Value ?? User.FindFirstValue(ClaimTypes.NameIdentifier);
+            return int.TryParse(maTaiKhoan, out maTK) && maTK > 0;
+        }
+
+        private IQueryable<CauChep> TruyVanCauDaMo(int maTK)
+        {
+            IQueryable<CauChep> dsCauDaDuyet = _context.CauCheps.AsNoTracking().Where(cau => cau.TrangThaiDuyet);
+
+            // Câu được mở khi mọi câu đứng trước đã có lượt làm đúng.
+            return dsCauDaDuyet.Where(cau => cau.MaBHNavigation.MaDMNavigation.TrangThaiHienThi)
+                .Where(cau => !dsCauDaDuyet.Any(cauTruoc => cauTruoc.MaBH == cau.MaBH
+                    && (cauTruoc.ThuTuCau < cau.ThuTuCau
+                        || (cauTruoc.ThuTuCau == cau.ThuTuCau && cauTruoc.MaCau < cau.MaCau))
+                    && !cauTruoc.LamBais.Any(lan => lan.MaTK == maTK && lan.SoLanSai == 0)));
         }
 
         private IQueryable<int> TruyVanCauDaXong(int maTK, int maBH)

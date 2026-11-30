@@ -254,6 +254,7 @@ namespace EnglishListeningSystem.Controllers
         {
             List<Claim> dsClaim = new List<Claim>();
             dsClaim.Add(new Claim(ClaimTypes.NameIdentifier, tk.MaTK.ToString()));
+            dsClaim.Add(new Claim("MaTK", tk.MaTK.ToString()));
             dsClaim.Add(new Claim(ClaimTypes.Name, tk.HoTen));
             dsClaim.Add(new Claim("TenDangNhap", tk.TenDangNhap));
             dsClaim.Add(new Claim(ClaimTypes.Role, tk.VaiTro));

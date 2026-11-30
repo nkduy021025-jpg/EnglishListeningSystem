@@ -31,4 +31,31 @@
     ganDuLieuModal(document.getElementById("modalChiTietGiangVien"), "yeuCauId",
         document.getElementById("nutKhongDuyetGiangVien"));
     ganDuLieuModal(document.getElementById("modalXacNhanHuyYeuCau"), "yeuCauId");
+
+    var modalXoaTaiKhoan = document.getElementById("modalDeleteAccount");
+    var nutMoModalXoa = null;
+
+    function moModalXoaTaiKhoan(maTK, tenDangNhap) {
+        document.getElementById("deleteMaTK").value = maTK;
+        document.getElementById("deleteAccountName").textContent = tenDangNhap;
+        bootstrap.Modal.getOrCreateInstance(modalXoaTaiKhoan).show();
+    }
+
+    var cacNutXoa = document.querySelectorAll("[data-xoa-tai-khoan]");
+    for (var i = 0; i < cacNutXoa.length; i++) {
+        cacNutXoa[i].addEventListener("click", function () {
+            nutMoModalXoa = this;
+            moModalXoaTaiKhoan(this.dataset.maTk, this.dataset.tenDangNhap);
+        });
+    }
+
+    // Đặt focus vào Cancel và trả về đúng nút mở khi đóng hộp thoại.
+    modalXoaTaiKhoan.addEventListener("shown.bs.modal", function () {
+        modalXoaTaiKhoan.querySelector('[data-bs-dismiss="modal"]').focus();
+    });
+    modalXoaTaiKhoan.addEventListener("hidden.bs.modal", function () {
+        if (nutMoModalXoa) {
+            nutMoModalXoa.focus();
+        }
+    });
 })();

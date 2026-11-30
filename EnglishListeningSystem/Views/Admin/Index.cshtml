@@ -137,7 +137,7 @@
                                         }
                                     </td>
                                     <td>
-                                        <div class="d-flex gap-2">
+                                        <div class="d-flex gap-2 text-nowrap">
                                             @if (item.TrangThaiTK)
                                             {
                                                 <button class="btn btn-warning btn-sm" type="button" title="Lock account"
@@ -162,6 +162,15 @@
                                                         <i class="bi bi-unlock-fill" aria-hidden="true"></i>
                                                     </button>
                                                 </form>
+                                                @if (!string.Equals(item.VaiTro, "Admin", StringComparison.OrdinalIgnoreCase))
+                                                {
+                                                    <button type="button" class="btn btn-sm btn-danger" data-xoa-tai-khoan
+                                                            data-ma-tk="@item.MaTK" data-ten-dang-nhap="@item.TenDangNhap"
+                                                            aria-label="Delete account @item.TenDangNhap" aria-haspopup="dialog"
+                                                            aria-controls="modalDeleteAccount">
+                                                        <i class="bi bi-trash me-1" aria-hidden="true"></i>Delete
+                                                    </button>
+                                                }
                                             }
                                         </div>
                                     </td>
@@ -257,6 +266,27 @@
             <div class="modal-footer">
                 <button class="btn btn-secondary" type="button" data-bs-dismiss="modal">Cancel</button>
                 <button class="btn btn-warning" type="submit">OK</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="modal fade" id="modalDeleteAccount" tabindex="-1" aria-labelledby="tieuDeModalXoaTaiKhoan"
+     aria-describedby="noiDungModalXoaTaiKhoan" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" asp-controller="Admin" asp-action="DeleteAccount" method="post">
+            <div class="modal-header">
+                <h2 class="modal-title fs-5" id="tieuDeModalXoaTaiKhoan">Confirm Account Deletion</h2>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" name="maTK" id="deleteMaTK" />
+                <p class="mb-0" id="noiDungModalXoaTaiKhoan">
+                    Are you sure you want to permanently delete the locked account "<span id="deleteAccountName" class="fw-bold text-break"></span>"? All related learning progress and records will also be removed. This action cannot be undone.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="btn btn-danger">Delete</button>
             </div>
         </form>
     </div>

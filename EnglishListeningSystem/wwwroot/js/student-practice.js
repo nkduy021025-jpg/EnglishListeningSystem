@@ -1,15 +1,17 @@
 (function () {
-    var form = document.getElementById("dictation-form");
-    if (!form) {
+    var panel = document.getElementById("dictation");
+    if (!panel) {
         return;
     }
 
-    var panel = document.getElementById("dictation");
+    var form = document.getElementById("dictation-form");
     var sentences = JSON.parse(panel.dataset.sentences);
-    var completed = new Set(JSON.parse(panel.dataset.completed));
+    var dsDaHoanThanh = JSON.parse(panel.dataset.completed);
+    var tongSoCau = sentences.length;
     var index = Number(panel.dataset.sentencePosition) - 1;
     var previous = document.getElementById("previous-sentence");
-    var next = document.getElementById("next-sentence");
+    var btnNext = document.getElementById("next-sentence");
+    var nextHint = document.getElementById("next-sentence-hint");
     var position = document.getElementById("sentence-position");
     var completionBadge = document.getElementById("sentence-completed");
     var progress = document.getElementById("lesson-progress");
@@ -20,7 +22,10 @@
     var words = document.getElementById("transcript-words");
     var reveal = document.getElementById("show-transcript");
     var transcript = document.getElementById("current-transcript");
-    var transcriptRows = document.querySelectorAll(".practice-transcript li");
+    var fullTranscriptTabItem = document.getElementById("transcript-tab-item");
+    var fullTranscriptTab = document.getElementById("transcript-tab");
+    var fullTranscriptPanel = document.getElementById("transcript");
+    var fullTranscriptList = document.getElementById("full-transcript-list");
     var ratingPosition = document.getElementById("rating-sentence-position");
     var audioPlayer = document.getElementById("audioPlayer");
     var play = document.getElementById("play-sentence");
@@ -30,15 +35,71 @@
     var frame = 0;
     var ctrlAlone = false;
     var pending = false;
+    var transcriptRequest = null;
+
+    function capNhatTrangThaiNutNext() {
+        var cauDaHoanThanh = dsDaHoanThanh.includes(sentences[index].Id);
+        btnNext.disabled = !cauDaHoanThanh || pending || index === tongSoCau - 1;
+        nextHint.hidden = cauDaHoanThanh;
+        if (cauDaHoanThanh) {
+            btnNext.removeAttribute("aria-describedby");
+        } else {
+            btnNext.setAttribute("aria-describedby", nextHint.id);
+        }
+    }
+
+    function capNhatTrangThaiFullTranscript() {
+        var baiDaHoanThanh = dsDaHoanThanh.length >= tongSoCau && tongSoCau > 0;
+        var daMo = baiDaHoanThanh && fullTranscriptList.children.length === tongSoCau;
+        fullTranscriptTabItem.classList.toggle("d-none", !daMo);
+        fullTranscriptTab.disabled = !daMo;
+        fullTranscriptPanel.classList.toggle("d-none", !daMo);
+    }
+
+    function hienThiToanVan(toanVan) {
+        if (Object.keys(toanVan).length !== tongSoCau) {
+            return;
+        }
+        var danhSach = document.createDocumentFragment();
+        var dsMaCau = [];
+        for (var i = 0; i < tongSoCau; i++) {
+            var maCau = sentences[i].Id;
+            if (typeof toanVan[maCau] !== "string") {
+                return;
+            }
+            var item = document.createElement("li");
+            item.textContent = toanVan[maCau];
+            danhSach.appendChild(item);
+            dsMaCau.push(maCau);
+        }
+
+        // Toàn văn từ máy chủ cũng xác nhận các câu đã làm đúng ở tab khác.
+        dsDaHoanThanh = dsMaCau;
+        fullTranscriptList.replaceChildren(danhSach);
+    }
 
     function updateNavigation() {
-        position.textContent = "Sentence " + (index + 1) + " / " + sentences.length;
-        completionBadge.hidden = !completed.has(sentences[index].Id);
+        position.textContent = "Sentence " + (index + 1) + " / " + tongSoCau;
+        completionBadge.hidden = !dsDaHoanThanh.includes(sentences[index].Id);
         previous.disabled = pending || index === 0;
-        next.disabled = pending || index === sentences.length - 1;
+        capNhatTrangThaiNutNext();
+    }
+
+    function nextSentence() {
+        if (!dsDaHoanThanh.includes(sentences[index].Id)) {
+            return;
+        }
+        if (!pending && index < tongSoCau - 1) {
+            showSentence(index + 1);
+        }
     }
 
     function hideTranscript() {
+        if (transcriptRequest) {
+            transcriptRequest.abort();
+            transcriptRequest = null;
+            reveal.disabled = false;
+        }
         reveal.textContent = "Show Transcript";
         reveal.setAttribute("aria-expanded", "false");
         transcript.hidden = true;
@@ -60,14 +121,42 @@
         answer.focus();
     }
 
-    function toggleTranscript() {
+    async function toggleTranscript() {
         if (!transcript.hidden) {
             hideTranscript();
-        } else {
-            transcript.textContent = transcriptRows[index].textContent;
+            return;
+        }
+        if (transcriptRequest) {
+            return;
+        }
+
+        var url = new URL(reveal.dataset.url, window.location.href);
+        url.searchParams.set("maCau", sentences[index].Id);
+        var request = new AbortController();
+        transcriptRequest = request;
+        reveal.disabled = true;
+        try {
+            var response = await fetch(url, { signal: request.signal });
+            if (!response.ok || response.redirected) {
+                throw new Error();
+            }
+            var data = await response.json();
+            if (transcriptRequest !== request) {
+                return;
+            }
+            transcript.textContent = data.text;
             transcript.hidden = false;
             reveal.textContent = "Hide Transcript";
             reveal.setAttribute("aria-expanded", "true");
+        } catch (error) {
+            if (transcriptRequest === request) {
+                paintResult("The transcript could not be loaded. Please try again.", false, []);
+            }
+        } finally {
+            if (transcriptRequest === request) {
+                transcriptRequest = null;
+                reveal.disabled = false;
+            }
         }
     }
 
@@ -207,16 +296,25 @@
                 return;
             }
 
-            if (data.sentenceCompleted) {
-                completed.add(sentences[index].Id);
+            var maCau = sentences[index].Id;
+            if ((data.isCorrect === true || data.sentenceCompleted === true) && !dsDaHoanThanh.includes(maCau)) {
+                dsDaHoanThanh.push(maCau);
             }
+            if (data.fullTranscript) {
+                hienThiToanVan(data.fullTranscript);
+            }
+            capNhatTrangThaiFullTranscript();
             var percent = data.progress.toLocaleString("en", { maximumFractionDigits: 2 });
-            progress.textContent = data.completedCount + " / " + sentences.length + " sentences completed (" + percent + "%)";
+            progress.textContent = data.completedCount + " / " + tongSoCau + " sentences completed (" + percent + "%)";
             var message = "Some words need another listen.";
-            if (data.correct) {
-                message = data.pointsAwarded > 0 ? "Correct! +1 point" : "Correct!";
+            if (data.isCorrect === true) {
+                if (data.pointsAwarded > 0) {
+                    message = "Correct! +1 point";
+                } else {
+                    message = "Correct!";
+                }
             }
-            paintResult(message, data.correct, data.words);
+            paintResult(message, data.isCorrect, data.words);
         } catch (error) {
             paintResult("Your answer could not be checked. Please try again.", false, []);
         } finally {
@@ -224,6 +322,11 @@
             check.disabled = false;
             updateNavigation();
         }
+    }
+
+    capNhatTrangThaiFullTranscript();
+    if (!form) {
+        return;
     }
 
     if (audioPlayer) {
@@ -249,8 +352,13 @@
         });
     }
 
-    previous.addEventListener("click", function () { showSentence(index - 1); });
-    next.addEventListener("click", function () { showSentence(index + 1); });
+    previous.addEventListener("click", function () {
+        if (!pending && index > 0) {
+            showSentence(index - 1);
+        }
+    });
+    btnNext.addEventListener("click", nextSentence);
     reveal.addEventListener("click", toggleTranscript);
     form.addEventListener("submit", checkTranscript);
+    updateNavigation();
 })();

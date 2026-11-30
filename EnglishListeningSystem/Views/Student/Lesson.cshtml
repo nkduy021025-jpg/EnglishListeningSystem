@@ -8,8 +8,10 @@
         && (video.Scheme == Uri.UriSchemeHttps || video.Scheme == Uri.UriSchemeHttp);
     bool coAudio = (bool)ViewBag.CoAudio;
     IReadOnlyList<CauChep> dsCau = (IReadOnlyList<CauChep>)ViewBag.DanhSachCau;
-    IReadOnlyList<int> cacCauDaXong = (IReadOnlyList<int>)ViewBag.CacCauDaXong;
+    List<int> dsCauDaHoanThanh = (List<int>)ViewBag.DsCauDaHoanThanh;
     int viTriCau = (int)ViewBag.ViTriCau;
+    bool cauHienTaiDaHoanThanh = dsCau.Count > 0 && dsCauDaHoanThanh.Contains(dsCau[viTriCau - 1].MaCau);
+    bool baiDaHoanThanh = dsCau.Count > 0 && dsCauDaHoanThanh.Count == dsCau.Count;
     decimal diemTienDo = (decimal)ViewBag.DiemTienDo;
     var mocCacCau = dsCau.Select(cau => new { Id = cau.MaCau, Start = cau.ThoiGianBatDau, End = cau.ThoiGianKetThuc });
     var diemTrungBinh = (double)ViewBag.DiemDanhGiaTrungBinh;
@@ -48,16 +50,17 @@
         <button class="nav-link active" id="dictation-tab" data-bs-toggle="tab" data-bs-target="#dictation"
                 type="button" role="tab" aria-controls="dictation" aria-selected="true">Dictation</button>
     </li>
-    <li class="nav-item" role="presentation">
+    <li class="nav-item @(!baiDaHoanThanh ? "d-none" : "")" id="transcript-tab-item" role="presentation">
         <button class="nav-link" id="transcript-tab" data-bs-toggle="tab" data-bs-target="#transcript"
-                type="button" role="tab" aria-controls="transcript" aria-selected="false">Full Transcript</button>
+                type="button" role="tab" aria-controls="transcript" aria-selected="false"
+                disabled="@(!baiDaHoanThanh)">Full Transcript</button>
     </li>
 </ul>
 
 <div class="tab-content practice-panel">
     <section class="tab-pane show active" id="dictation" role="tabpanel" aria-labelledby="dictation-tab"
              tabindex="0" data-sentences="@JsonSerializer.Serialize(mocCacCau)" data-sentence-position="@viTriCau"
-             data-completed="@JsonSerializer.Serialize(cacCauDaXong)">
+             data-completed="@JsonSerializer.Serialize(dsCauDaHoanThanh)">
         @if (ViewBag.LoiPhuDe is string loiPhuDe)
         {
             <p class="alert alert-warning" role="alert">@loiPhuDe</p>
@@ -69,12 +72,14 @@
                         disabled="@(viTriCau == 1)"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Previous</button>
                 <span id="sentence-position" class="fw-semibold" aria-live="polite">Sentence @viTriCau / @dsCau.Count</span>
                 <button type="button" class="btn btn-success" id="next-sentence" aria-label="Next sentence"
-                        disabled="@(viTriCau == dsCau.Count)">Next<i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></button>
+                        aria-describedby="@(!cauHienTaiDaHoanThanh ? "next-sentence-hint" : null)"
+                        disabled="@(!cauHienTaiDaHoanThanh || viTriCau == dsCau.Count)">Next<i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></button>
                 <span class="badge practice-completed" id="sentence-completed"
-                      hidden="@(!cacCauDaXong.Contains(dsCau[viTriCau - 1].MaCau))">Completed</span>
+                      hidden="@(!cauHienTaiDaHoanThanh)">Completed</span>
             </div>
+            <p class="small mb-2" id="next-sentence-hint" hidden="@cauHienTaiDaHoanThanh">Complete the current sentence to continue</p>
             <p class="small mb-3" id="lesson-progress" role="status">
-                @cacCauDaXong.Count / @dsCau.Count sentences completed (@diemTienDo.ToString("0.##", CultureInfo.InvariantCulture)%)
+                @dsCauDaHoanThanh.Count / @dsCau.Count sentences completed (@diemTienDo.ToString("0.##", CultureInfo.InvariantCulture)%)
             </p>
         }
 
@@ -120,6 +125,7 @@
                 <div class="d-flex flex-wrap gap-2">
                     <button class="btn btn-primary" type="submit" id="check-transcript">Check</button>
                     <button class="btn btn-outline-primary" id="show-transcript" type="button"
+                            data-url="@Url.Action("LayTranscriptCau", "Student")"
                             aria-controls="current-transcript" aria-expanded="false">Show Transcript</button>
                 </div>
                 <p id="current-transcript" class="practice-answer rounded-3 p-3 mt-3 mb-0" hidden></p>
@@ -139,20 +145,16 @@
         }
     </section>
 
-    <section class="tab-pane" id="transcript" role="tabpanel" aria-labelledby="transcript-tab" tabindex="0">
-        @if (dsCau.Count > 0)
-        {
-            <ol class="practice-transcript" lang="en">
+    <section class="tab-pane @(!baiDaHoanThanh ? "d-none" : "")" id="transcript" role="tabpanel" aria-labelledby="transcript-tab" tabindex="0">
+        <ol class="practice-transcript" id="full-transcript-list" lang="en">
+            @if (baiDaHoanThanh)
+            {
                 @foreach (CauChep sentence in dsCau)
                 {
                     <li>@sentence.NoiDungChuan</li>
                 }
-            </ol>
-        }
-        else
-        {
-            <p class="mb-0">There is no transcript for this lesson yet.</p>
-        }
+            }
+        </ol>
     </section>
 </div>
 

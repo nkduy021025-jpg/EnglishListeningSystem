@@ -3,6 +3,10 @@ using EnglishListeningSystem.Models.ViewModel;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage;
+using System.Data;
+using System.Data.Common;
+using System.Security.Claims;
 
 namespace EnglishListeningSystem.Controllers
 {
@@ -184,6 +188,77 @@ namespace EnglishListeningSystem.Controllers
             return CapNhatTrangThai(id, true);
         }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteAccount(int maTK)
+        {
+            try
+            {
+                await using IDbContextTransaction giaoDich = await _context.Database.BeginTransactionAsync(IsolationLevel.ReadCommitted);
+
+                // Giữ khóa trên tài khoản để trạng thái không đổi trong lúc xóa.
+                List<TaiKhoan> dsTaiKhoan = await _context.TaiKhoans.FromSql(
+                    $"SELECT * FROM `TaiKhoan` WHERE `MaTK` = {maTK} FOR UPDATE").ToListAsync();
+                TaiKhoan? tk = dsTaiKhoan.SingleOrDefault();
+                if (tk == null)
+                {
+                    TempData["ErrorMessage"] = "Account not found!";
+                    return RedirectToAction(nameof(Index));
+                }
+
+                string? maTaiKhoanHienTai = User.FindFirstValue(ClaimTypes.NameIdentifier);
+                bool laTaiKhoanDangNhap = int.TryParse(maTaiKhoanHienTai, out int maAdmin) && tk.MaTK == maAdmin;
+                if (string.Equals(tk.VaiTro, "Admin", StringComparison.OrdinalIgnoreCase) || laTaiKhoanDangNhap)
+                {
+                    TempData["ErrorMessage"] = "Cannot delete an Admin account!";
+                    return RedirectToAction(nameof(Index));
+                }
+                else if (tk.TrangThaiTK)
+                {
+                    TempData["ErrorMessage"] = "Only locked accounts can be deleted. Please lock this account first!";
+                    return RedirectToAction(nameof(Index));
+                }
+
+                // Xóa dữ liệu học tập theo MaTK trước khi xóa tài khoản.
+                List<LamBai> dsLuotLam = await _context.LamBais.Where(lan => lan.MaTK == maTK).ToListAsync();
+                _context.LamBais.RemoveRange(dsLuotLam);
+
+                List<TienDoBaiHoc> dsTienDo = await _context.TienDoBaiHocs.Where(tienDo => tienDo.MaTK == maTK).ToListAsync();
+                _context.TienDoBaiHocs.RemoveRange(dsTienDo);
+
+                List<DanhGia> dsDanhGia = await _context.DanhGias.Where(danhGia => danhGia.MaTK == maTK).ToListAsync();
+                _context.DanhGias.RemoveRange(dsDanhGia);
+
+                List<GhiChu> dsGhiChu = await _context.GhiChus.Where(ghiChu => ghiChu.MaTK == maTK).ToListAsync();
+                _context.GhiChus.RemoveRange(dsGhiChu);
+
+                List<LoTrinh> dsLoTrinh = await _context.LoTrinhs.Where(loTrinh => loTrinh.MaTK == maTK).ToListAsync();
+                _context.LoTrinhs.RemoveRange(dsLoTrinh);
+
+                List<TuVung> dsTuVung = await _context.TuVungs.Where(tuVung => tuVung.MaTK == maTK).ToListAsync();
+                _context.TuVungs.RemoveRange(dsTuVung);
+
+                // Bài học dùng chung được giữ lại theo quy tắc SET NULL của khóa ngoại.
+                List<BaiHoc> dsBaiHoc = await _context.BaiHocs.Where(baiHoc => baiHoc.MaTK == maTK).ToListAsync();
+                foreach (BaiHoc baiHoc in dsBaiHoc)
+                {
+                    baiHoc.MaTK = null;
+                }
+
+                _context.TaiKhoans.Remove(tk);
+                await _context.SaveChangesAsync();
+                await giaoDich.CommitAsync();
+
+                TempData["SuccessMessage"] = "Locked account has been permanently deleted!";
+            }
+            catch (Exception loi) when (loi is DbUpdateException || loi is DbException)
+            {
+                TempData["ErrorMessage"] = "The account could not be deleted. Please try again.";
+            }
+
+            return RedirectToAction(nameof(Index));
+        }
+
         private async Task<IActionResult> CapNhatTrangThai(int id, bool hoatDong)
         {
             // Chỉ cho phép khóa hoặc mở khóa tài khoản học viên.
@@ -194,7 +269,14 @@ namespace EnglishListeningSystem.Controllers
             }
 
             taiKhoan.TrangThaiTK = hoatDong;
-            await _context.SaveChangesAsync();
+            try
+            {
+                await _context.SaveChangesAsync();
+            }
+            catch (DbUpdateConcurrencyException)
+            {
+                return NotFound();
+            }
 
             if (hoatDong)
             {
