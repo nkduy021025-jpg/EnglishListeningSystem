@@ -8,23 +8,19 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/css/navigation.css" asp-append-version="true" />
     @await RenderSectionAsync("Styles", required: false)
 </head>
 <body>
     <header class="site-header border-bottom">
-        <nav class="container-xl navbar py-3 gap-2" aria-label="Admin navigation">
+        <nav class="container-xl navbar listenly-navbar py-3 gap-2" aria-label="Admin navigation">
             <a class="navbar-brand listenly-brand me-0 d-inline-flex align-items-center gap-2"
                asp-controller="Home" asp-action="Index">
                 <partial name="_SiteBrand" />
             </a>
-            <div class="d-flex flex-wrap align-items-center gap-3">
-                <partial name="_RoleNavigation" />
-                @if (User.Identity?.IsAuthenticated == true)
-                {
-                    <button class="btn btn-danger btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#logoutModal">Logout</button>
-                }
-            </div>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <partial name="_RoleNavigation" view-data='new ViewDataDictionary(ViewData) { ["NavigationArea"] = "Admin" }' />
+            }
         </nav>
     </header>
 

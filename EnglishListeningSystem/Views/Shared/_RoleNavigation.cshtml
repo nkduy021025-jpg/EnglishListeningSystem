@@ -1,6 +1,15 @@
+@using System.Globalization
+@using System.Security.Claims
+@using Microsoft.EntityFrameworkCore
+@inject ApplicationDbContext NavbarDb
+
 @{
     var danhTinh = User.Identity;
     bool daDangNhap = danhTinh != null && danhTinh.IsAuthenticated;
+    bool laHocVien = daDangNhap && User.IsInRole("Student");
+    bool laQuanTriVien = daDangNhap && User.IsInRole("Admin");
+    bool laGiangVien = daDangNhap && User.IsInRole("Instructor");
+    string? khuVucDieuHuong = ViewData["NavigationArea"] as string;
     string? controllerHienTai = ViewContext.RouteData.Values["controller"]?.ToString();
     string? actionHienTai = ViewContext.RouteData.Values["action"]?.ToString();
     bool dangOInstructor = string.Equals(controllerHienTai, "Instructor", StringComparison.OrdinalIgnoreCase);
@@ -9,78 +18,172 @@
     bool dangOXemChuDeTuQuanLy = dangOInstructor
         && string.Equals(actionHienTai, "Topic", StringComparison.OrdinalIgnoreCase)
         && ViewData["TuQuanLyChuDe"] is true;
-}
 
-@if (daDangNhap && User.IsInRole("Student"))
-{
-    bool dangOStudent = string.Equals(controllerHienTai, "Student", StringComparison.OrdinalIgnoreCase);
-    bool dangOLichSu = dangOStudent && string.Equals(actionHienTai, "History", StringComparison.OrdinalIgnoreCase);
-    bool dangOLearningHub = dangOStudent && !dangOLichSu;
-    string? lopActive = dangOLearningHub ? "active" : null;
-    string? viTriHienTai = dangOLearningHub ? "location" : null;
-    string? lopLichSuActive = dangOLichSu ? "active" : null;
-    string? viTriLichSu = dangOLichSu ? "page" : null;
-
-    <a class="role-nav-link @lopActive" aria-current="@viTriHienTai" asp-controller="Student" asp-action="Index">
-        <i class="bi bi-headphones me-1" aria-hidden="true"></i>Learning Hub
-    </a>
-    <a class="role-nav-link @lopLichSuActive" aria-current="@viTriLichSu" asp-controller="Student" asp-action="History">
-        <i class="bi bi-clock-history me-1" aria-hidden="true"></i>Learning History
-    </a>
-}
-else if (daDangNhap && User.IsInRole("Admin"))
-{
-    bool dangOAdmin = string.Equals(controllerHienTai, "Admin", StringComparison.OrdinalIgnoreCase);
-    string? lopActive = dangOAdmin ? "active" : null;
-    string? viTriHienTai = dangOAdmin ? "location" : null;
-    string tenMucQuanTri = dangOAdmin ? "Dashboard" : "Admin Dashboard";
-
-    <a class="role-nav-link @lopActive" aria-current="@viTriHienTai" asp-controller="Admin" asp-action="Index">
-        <i class="bi bi-speedometer2 me-1" aria-hidden="true"></i>@tenMucQuanTri
-    </a>
-}
-else if (daDangNhap && User.IsInRole("Instructor"))
-{
-    bool dangOQuanLyBaiHoc = dangOInstructor && !dangOQuanLyChuDe && !dangOXemChuDeTuQuanLy;
-    string? lopActive = dangOQuanLyBaiHoc ? "active" : null;
-    string? viTriHienTai = dangOQuanLyBaiHoc ? "location" : null;
-    string tenMucGiangVien = dangOInstructor ? "Lesson Management" : "Instructor Portal";
-
-    <a class="role-nav-link @lopActive" aria-current="@viTriHienTai" asp-controller="Instructor" asp-action="Index">
-        <i class="bi bi-easel me-1" aria-hidden="true"></i>@tenMucGiangVien
-    </a>
-}
-
-@if (daDangNhap && (User.IsInRole("Instructor") || User.IsInRole("Admin")))
-{
-    string? lopActive = null;
-    string? viTriHienTai = null;
-    if (dangOQuanLyChuDe)
+    string? tenDangNhap = User.FindFirstValue("TenDangNhap");
+    string tenHienThi = danhTinh?.Name ?? tenDangNhap ?? "Account";
+    string? vaiTro = null;
+    if (laHocVien)
     {
-        lopActive = "active";
-        viTriHienTai = "page";
+        vaiTro = "Student";
     }
-    else if (dangOXemChuDeTuQuanLy)
+    else if (laQuanTriVien)
     {
-        lopActive = "active";
-        viTriHienTai = "location";
+        vaiTro = "Admin";
+    }
+    else if (laGiangVien)
+    {
+        vaiTro = "Instructor";
     }
 
-    <a class="role-nav-link @lopActive" aria-current="@viTriHienTai" asp-controller="Instructor" asp-action="ManageTopics">
-        <i class="bi bi-folder2-open me-1" aria-hidden="true"></i>Manage Topics
-    </a>
+    int? diemTichLuy = ViewData["TongDiemTichLuy"] as int?;
+    if (laHocVien && !diemTichLuy.HasValue
+        && int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier) ?? User.FindFirstValue("MaTK"), out int maTK)
+        && maTK > 0)
+    {
+        diemTichLuy = await NavbarDb.TaiKhoans.AsNoTracking()
+            .Where(tk => tk.MaTK == maTK && tk.TrangThaiTK)
+            .Select(tk => (int?)tk.DiemTichLuy)
+            .SingleOrDefaultAsync(Context.RequestAborted);
+    }
 }
 
-@if (daDangNhap)
-{
-    bool dangOHoSo = string.Equals(controllerHienTai, "Account", StringComparison.OrdinalIgnoreCase)
-        && string.Equals(actionHienTai, "ThongTinCaNhan", StringComparison.OrdinalIgnoreCase);
-    string? lopActive = dangOHoSo ? "active" : null;
-    string? viTriHienTai = dangOHoSo ? "page" : null;
-    string tenHienThi = danhTinh?.Name ?? "Profile";
+<div class="dropdown ms-auto">
+    <button class="btn listenly-hamburger-btn" type="button" id="listenlyMenuToggle" data-bs-toggle="dropdown"
+            aria-expanded="false" aria-controls="listenlyMenu" aria-label="Menu">
+        <i class="bi bi-list fs-4" aria-hidden="true"></i>
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end listenly-hamburger-menu" id="listenlyMenu"
+        aria-labelledby="listenlyMenuToggle" data-bs-theme="light">
+        @if (!daDangNhap)
+        {
+            bool dangOTrangChu = string.Equals(controllerHienTai, "Home", StringComparison.OrdinalIgnoreCase)
+                && string.Equals(actionHienTai, "Index", StringComparison.OrdinalIgnoreCase);
+            <li>
+                <a class="dropdown-item @(dangOTrangChu ? "active" : null)" aria-current="@(dangOTrangChu ? "page" : null)"
+                   asp-area="" asp-controller="Home" asp-action="Index">
+                    <i class="bi bi-house" aria-hidden="true"></i>Home
+                </a>
+            </li>
+            <li>
+                <button class="dropdown-item" type="button" data-bs-toggle="modal" data-bs-target="#loginModal">
+                    <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>Login
+                </button>
+            </li>
+            <li>
+                <button class="dropdown-item" type="button" data-bs-toggle="modal" data-bs-target="#registerModal">
+                    <i class="bi bi-person-plus" aria-hidden="true"></i>Register
+                </button>
+            </li>
+        }
+        else
+        {
+            <li class="px-2 py-2">
+                <strong class="d-block text-break">@tenHienThi</strong>
+                @if (!string.IsNullOrWhiteSpace(tenDangNhap) && tenDangNhap != tenHienThi)
+                {
+                    <span class="d-block small text-body-secondary text-break">@tenDangNhap</span>
+                }
+                <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
+                    @if (vaiTro != null)
+                    {
+                        <span class="badge bg-primary-subtle text-primary-emphasis">@vaiTro</span>
+                    }
+                    @if (laHocVien && diemTichLuy.HasValue)
+                    {
+                        <span class="small text-body-secondary">
+                            <i class="bi bi-star-fill text-warning-emphasis me-1" aria-hidden="true"></i>Points
+                            <strong>@diemTichLuy.Value.ToString("N0", CultureInfo.GetCultureInfo("en-US"))</strong>
+                        </span>
+                    }
+                </div>
+            </li>
+            <li><hr class="dropdown-divider" /></li>
 
-    <a class="role-nav-link @lopActive" aria-current="@viTriHienTai" title="Profile"
-       asp-controller="Account" asp-action="ThongTinCaNhan">
-        <i class="bi bi-person-circle me-1 flex-shrink-0" aria-hidden="true"></i><span class="text-break">@tenHienThi</span>
-    </a>
-}
+            @if (laHocVien)
+            {
+                bool dangOStudent = string.Equals(controllerHienTai, "Student", StringComparison.OrdinalIgnoreCase);
+                bool dangOLichSu = dangOStudent && string.Equals(actionHienTai, "History", StringComparison.OrdinalIgnoreCase);
+                bool dangOLearningHub = dangOStudent && !dangOLichSu;
+                string? lopActive = dangOLearningHub ? "active" : null;
+                string? viTriHienTai = dangOLearningHub ? "location" : null;
+                string? lopLichSuActive = dangOLichSu ? "active" : null;
+                string? viTriLichSu = dangOLichSu ? "page" : null;
+
+                <li>
+                    <a class="dropdown-item @lopActive" aria-current="@viTriHienTai" asp-controller="Student" asp-action="Index">
+                        <i class="bi bi-headphones" aria-hidden="true"></i>Learning Hub
+                    </a>
+                </li>
+                <li>
+                    <a class="dropdown-item @lopLichSuActive" aria-current="@viTriLichSu" asp-controller="Student" asp-action="History">
+                        <i class="bi bi-clock-history" aria-hidden="true"></i>Learning History
+                    </a>
+                </li>
+            }
+            else if (laQuanTriVien)
+            {
+                bool dangOAdmin = string.Equals(controllerHienTai, "Admin", StringComparison.OrdinalIgnoreCase);
+                string? lopActive = dangOAdmin ? "active" : null;
+                string? viTriHienTai = dangOAdmin ? "location" : null;
+                string tenMucQuanTri = khuVucDieuHuong == "Admin" ? "Account Management" : "Admin Dashboard";
+
+                <li>
+                    <a class="dropdown-item @lopActive" aria-current="@viTriHienTai" asp-controller="Admin" asp-action="Index">
+                        <i class="bi bi-speedometer2" aria-hidden="true"></i>@tenMucQuanTri
+                    </a>
+                </li>
+            }
+            else if (laGiangVien)
+            {
+                bool dangOQuanLyBaiHoc = dangOInstructor && !dangOQuanLyChuDe && !dangOXemChuDeTuQuanLy;
+                string? lopActive = dangOQuanLyBaiHoc ? "active" : null;
+                string? viTriHienTai = dangOQuanLyBaiHoc ? "location" : null;
+                string tenMucGiangVien = khuVucDieuHuong == "Instructor" ? "Lessons & Topics" : "Instructor Portal";
+
+                <li>
+                    <a class="dropdown-item @lopActive" aria-current="@viTriHienTai" asp-controller="Instructor" asp-action="Index">
+                        <i class="bi bi-easel" aria-hidden="true"></i>@tenMucGiangVien
+                    </a>
+                </li>
+            }
+
+            @if (laGiangVien || laQuanTriVien)
+            {
+                string? lopActive = null;
+                string? viTriHienTai = null;
+                if (dangOQuanLyChuDe)
+                {
+                    lopActive = "active";
+                    viTriHienTai = "page";
+                }
+                else if (dangOXemChuDeTuQuanLy)
+                {
+                    lopActive = "active";
+                    viTriHienTai = "location";
+                }
+
+                <li>
+                    <a class="dropdown-item @lopActive" aria-current="@viTriHienTai" asp-controller="Instructor" asp-action="ManageTopics">
+                        <i class="bi bi-folder2-open" aria-hidden="true"></i>Manage Topics
+                    </a>
+                </li>
+            }
+
+            bool dangOHoSo = string.Equals(controllerHienTai, "Account", StringComparison.OrdinalIgnoreCase)
+                && string.Equals(actionHienTai, "ThongTinCaNhan", StringComparison.OrdinalIgnoreCase);
+            <li>
+                <a class="dropdown-item @(dangOHoSo ? "active" : null)" aria-current="@(dangOHoSo ? "page" : null)"
+                   asp-controller="Account" asp-action="ThongTinCaNhan">
+                    <i class="bi bi-person-circle" aria-hidden="true"></i>Profile
+                </a>
+            </li>
+            <li><hr class="dropdown-divider" /></li>
+            <li>
+                <button class="dropdown-item listenly-menu-logout" type="button" data-bs-toggle="modal" data-bs-target="#logoutModal">
+                    <i class="bi bi-box-arrow-right" aria-hidden="true"></i>Logout
+                </button>
+            </li>
+        }
+    </ul>
+</div>
+<script src="~/js/listenly-menu.js" asp-append-version="true" defer></script>

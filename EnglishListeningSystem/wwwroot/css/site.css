@@ -360,6 +360,86 @@ summary:focus-visible,
   white-space: nowrap;
 }
 
+.listenly-navbar {
+  flex-wrap: nowrap;
+  overflow: visible;
+}
+
+.listenly-hamburger-btn {
+  --bs-btn-color: var(--brand-forest);
+  --bs-btn-bg: var(--bg-card);
+  --bs-btn-border-color: var(--border-beige);
+  --bs-btn-hover-color: var(--brand-forest);
+  --bs-btn-hover-bg: var(--surface-sage);
+  --bs-btn-hover-border-color: var(--border-beige);
+  --bs-btn-active-color: var(--bs-btn-hover-color);
+  --bs-btn-active-bg: var(--bs-btn-hover-bg);
+  --bs-btn-active-border-color: var(--bs-btn-hover-border-color);
+  --bs-btn-border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  line-height: 1;
+}
+
+[data-bs-theme="dark"] .listenly-hamburger-btn {
+  --bs-btn-color: var(--ink-light);
+  --bs-btn-bg: rgba(255, 248, 234, .08);
+  --bs-btn-border-color: rgba(255, 248, 234, .36);
+  --bs-btn-hover-color: var(--ink-light);
+  --bs-btn-hover-bg: rgba(255, 248, 234, .16);
+  --bs-btn-hover-border-color: rgba(255, 248, 234, .55);
+}
+
+.listenly-hamburger-menu {
+  --bs-dropdown-min-width: min(240px, calc(100vw - 1.5rem));
+  --bs-dropdown-padding-x: 8px;
+  --bs-dropdown-padding-y: 8px;
+  --bs-dropdown-color: var(--brand-forest);
+  --bs-dropdown-bg: var(--bg-card);
+  --bs-dropdown-border-color: var(--border-beige);
+  --bs-dropdown-border-width: 1px;
+  --bs-dropdown-border-radius: 14px;
+  --bs-dropdown-divider-bg: var(--border-beige);
+  --bs-dropdown-spacer: .5rem;
+  --bs-dropdown-link-color: var(--brand-forest);
+  --bs-dropdown-link-hover-color: var(--brand-forest);
+  --bs-dropdown-link-hover-bg: var(--surface-sage);
+  --bs-dropdown-link-active-color: var(--brand-forest);
+  --bs-dropdown-link-active-bg: var(--surface-sage);
+  width: min(17rem, calc(100vw - 1.5rem));
+  max-height: max(6rem, calc(100dvh - 5.5rem));
+  overflow-y: auto;
+  box-shadow: 0 12px 28px rgba(25, 56, 47, .14);
+  font-family: var(--font-body);
+}
+
+.listenly-hamburger-menu .dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .5rem .65rem;
+  border-radius: 8px;
+  white-space: normal;
+  font-weight: 600;
+}
+
+.listenly-hamburger-menu .dropdown-item:is(:hover, :focus, .active) {
+  font-weight: 700;
+}
+
+.listenly-hamburger-menu .dropdown-item:focus-visible {
+  outline: 2px solid var(--brand-forest);
+  outline-offset: -2px;
+}
+
+.listenly-hamburger-menu .listenly-menu-logout {
+  color: var(--action-danger);
+}
+
 [data-bs-theme="dark"] .listenly-brand {
   --listenly-ink: var(--ink-light);
   --listenly-accent: var(--brand-peach);
