@@ -12,9 +12,6 @@
 }
 
 .student-header {
-    --role-nav-text: var(--ink-light);
-    --role-nav-border: #819b89;
-    --role-nav-bg: #315c4b;
     background: var(--brand-forest-dark);
     border-bottom: 1px solid #315c4b;
 }

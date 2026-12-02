@@ -20,6 +20,11 @@
     string? infoError = TempData["InfoError"] as string;
     string? passwordSuccess = TempData["PasswordSuccess"] as string;
     string? passwordError = TempData["PasswordError"] as string;
+    string? moTaLoiMatKhau = null;
+    if (passwordError != null)
+    {
+        moTaLoiMatKhau = "profilePasswordError";
+    }
 }
 
 @section Styles {
@@ -94,7 +99,7 @@
 </div>
 
 <div class="modal fade account-password-modal" id="modalDoiMatKhau" tabindex="-1" data-bs-theme="light"
-     aria-labelledby="profilePasswordTitle" aria-describedby="@(passwordError != null ? "profilePasswordError" : null)" aria-hidden="true">
+     aria-labelledby="profilePasswordTitle" aria-describedby="@moTaLoiMatKhau" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <form class="modal-content" asp-controller="Account" asp-action="DoiMatKhau" method="post">
             <div class="modal-header px-3 px-sm-4">

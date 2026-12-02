@@ -1,4 +1,4 @@
-(function () {
+(function khoiTaoModalXoaBaiHoc() {
     const modalXoa = document.getElementById("modalXoaBaiHoc");
 
     function dienFormXoa(event) {

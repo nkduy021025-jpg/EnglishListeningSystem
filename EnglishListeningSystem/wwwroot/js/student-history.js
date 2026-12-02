@@ -1,4 +1,4 @@
-(function () {
+(function khoiTaoLocLichSu() {
     var filters = document.getElementById("history-filters");
     var buttons = filters.querySelectorAll("[data-history-filter]");
     var rows = document.querySelectorAll("[data-history-status]");
@@ -35,7 +35,7 @@
     }
 
     for (var i = 0; i < buttons.length; i++) {
-        buttons[i].addEventListener("click", function () {
+        buttons[i].addEventListener("click", function chonBoLoc() {
             locLichSu(this.dataset.historyFilter);
         });
     }

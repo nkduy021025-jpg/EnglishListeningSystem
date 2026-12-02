@@ -1,7 +1,7 @@
 @{
     ViewData["Title"] = "English Listening Practice";
     ViewData["ListeningLanding"] = true;
-    var signedIn = User.Identity?.IsAuthenticated == true;
+    bool signedIn = User.Identity != null && User.Identity.IsAuthenticated;
 }
 
 @section Styles {
@@ -36,7 +36,7 @@
         <figure class="listening-example">
             <figcaption class="listening-label">Sample Dialogue</figcaption>
             <div class="listening-wave" aria-hidden="true">
-                @foreach (var height in new[] { 13, 23, 38, 30, 63, 88, 55, 100, 75, 43, 62, 32, 21, 39, 55, 30, 14 })
+                @foreach (int height in new int[] { 13, 23, 38, 30, 63, 88, 55, 100, 75, 43, 62, 32, 21, 39, 55, 30, 14 })
                 {
                     <span style="--bar-height: @(height)%"></span>
                 }

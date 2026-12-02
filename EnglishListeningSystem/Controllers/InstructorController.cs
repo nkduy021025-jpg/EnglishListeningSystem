@@ -577,7 +577,12 @@ namespace EnglishListeningSystem.Controllers
             bool thoiGianHopLe = double.IsFinite(model.ThoiGianBatDau) && double.IsFinite(model.ThoiGianKetThuc)
                 && model.ThoiGianBatDau >= 0 && model.ThoiGianKetThuc > model.ThoiGianBatDau;
             bool goiYQuaDai = model.GoiY != null && model.GoiY.Trim().Length > 255;
-            string noiDungChuan = KhoAmThanhBaiHoc.ThemDauChamCuoiCau(model.NoiDungChuan ?? string.Empty);
+            string noiDung = model.NoiDungChuan;
+            if (noiDung == null)
+            {
+                noiDung = string.Empty;
+            }
+            string noiDungChuan = KhoAmThanhBaiHoc.ThemDauChamCuoiCau(noiDung);
             if (!ModelState.IsValid || model.ThuTuCau < 1 || !NoiDungCauHopLe(noiDungChuan)
                 || !thoiGianHopLe || goiYQuaDai)
             {
@@ -589,7 +594,12 @@ namespace EnglishListeningSystem.Controllers
             cauHoi.NoiDungChuan = noiDungChuan;
             cauHoi.ThoiGianBatDau = model.ThoiGianBatDau;
             cauHoi.ThoiGianKetThuc = model.ThoiGianKetThuc;
-            cauHoi.GoiY = model.GoiY?.Trim();
+            string? goiY = model.GoiY;
+            if (goiY != null)
+            {
+                goiY = goiY.Trim();
+            }
+            cauHoi.GoiY = goiY;
             try
             {
                 await _context.SaveChangesAsync();
@@ -640,7 +650,7 @@ namespace EnglishListeningSystem.Controllers
                 // Kiểm tra trùng tên và lưu trong cùng giao dịch để tránh hai lượt ghi trùng.
                 await using IDbContextTransaction giaoDich =
                     await _context.Database.BeginTransactionAsync(IsolationLevel.Serializable);
-                DanhMuc dm = new DanhMuc();
+                DanhMuc dm;
                 if (maDM.HasValue)
                 {
                     DanhMuc? dmHienTai = await _context.DanhMucs.FindAsync(maDM.Value);
@@ -652,8 +662,16 @@ namespace EnglishListeningSystem.Controllers
 
                     dm = dmHienTai;
                 }
+                else
+                {
+                    dm = new DanhMuc();
+                }
 
-                string tenDaChuanHoa = (tenDM ?? string.Empty).Trim();
+                string tenDaChuanHoa = string.Empty;
+                if (tenDM != null)
+                {
+                    tenDaChuanHoa = tenDM.Trim();
+                }
                 if (string.IsNullOrWhiteSpace(tenDaChuanHoa))
                 {
                     TempData["ErrorMessage"] = "Topic name cannot be empty!";
@@ -682,7 +700,11 @@ namespace EnglishListeningSystem.Controllers
                 }
 
                 dm.TenDM = tenDaChuanHoa;
-                dm.MoTa = (moTa ?? string.Empty).Trim();
+                dm.MoTa = string.Empty;
+                if (moTa != null)
+                {
+                    dm.MoTa = moTa.Trim();
+                }
                 if (!maDM.HasValue)
                 {
                     dm.TrangThaiHienThi = true;

@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-
 namespace EnglishListeningSystem.Models
 {
     public partial class TaiKhoan

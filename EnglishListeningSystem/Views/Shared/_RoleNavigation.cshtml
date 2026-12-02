@@ -1,26 +1,35 @@
 @using System.Globalization
 @using System.Security.Claims
+@using System.Security.Principal
 @using Microsoft.EntityFrameworkCore
 @inject ApplicationDbContext NavbarDb
 
 @{
-    var danhTinh = User.Identity;
+    IIdentity? danhTinh = User.Identity;
     bool daDangNhap = danhTinh != null && danhTinh.IsAuthenticated;
     bool laHocVien = daDangNhap && User.IsInRole("Student");
     bool laQuanTriVien = daDangNhap && User.IsInRole("Admin");
     bool laGiangVien = daDangNhap && User.IsInRole("Instructor");
     string? khuVucDieuHuong = ViewData["NavigationArea"] as string;
-    string? controllerHienTai = ViewContext.RouteData.Values["controller"]?.ToString();
-    string? actionHienTai = ViewContext.RouteData.Values["action"]?.ToString();
+    string? controllerHienTai = Convert.ToString(ViewContext.RouteData.Values["controller"]);
+    string? actionHienTai = Convert.ToString(ViewContext.RouteData.Values["action"]);
     bool dangOInstructor = string.Equals(controllerHienTai, "Instructor", StringComparison.OrdinalIgnoreCase);
     bool dangOQuanLyChuDe = dangOInstructor
         && string.Equals(actionHienTai, "ManageTopics", StringComparison.OrdinalIgnoreCase);
     bool dangOXemChuDeTuQuanLy = dangOInstructor
         && string.Equals(actionHienTai, "Topic", StringComparison.OrdinalIgnoreCase)
-        && ViewData["TuQuanLyChuDe"] is true;
+        && (ViewData["TuQuanLyChuDe"] as bool?) == true;
 
     string? tenDangNhap = User.FindFirstValue("TenDangNhap");
-    string tenHienThi = danhTinh?.Name ?? tenDangNhap ?? "Account";
+    string tenHienThi = "Account";
+    if (danhTinh != null && danhTinh.Name != null)
+    {
+        tenHienThi = danhTinh.Name;
+    }
+    else if (tenDangNhap != null)
+    {
+        tenHienThi = tenDangNhap;
+    }
     string? vaiTro = null;
     if (laHocVien)
     {
@@ -36,14 +45,21 @@
     }
 
     int? diemTichLuy = ViewData["TongDiemTichLuy"] as int?;
-    if (laHocVien && !diemTichLuy.HasValue
-        && int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier) ?? User.FindFirstValue("MaTK"), out int maTK)
-        && maTK > 0)
+    if (laHocVien && !diemTichLuy.HasValue)
     {
-        diemTichLuy = await NavbarDb.TaiKhoans.AsNoTracking()
-            .Where(tk => tk.MaTK == maTK && tk.TrangThaiTK)
-            .Select(tk => (int?)tk.DiemTichLuy)
-            .SingleOrDefaultAsync(Context.RequestAborted);
+        // Trang History đã tải tổng điểm. Các trang còn lại đọc điểm theo tài khoản hiện tại.
+        string? maTaiKhoan = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (maTaiKhoan == null)
+        {
+            maTaiKhoan = User.FindFirstValue("MaTK");
+        }
+        if (int.TryParse(maTaiKhoan, out int maTK) && maTK > 0)
+        {
+            diemTichLuy = await NavbarDb.TaiKhoans.AsNoTracking()
+                .Where(tk => tk.MaTK == maTK && tk.TrangThaiTK)
+                .Select(tk => (int?)tk.DiemTichLuy)
+                .SingleOrDefaultAsync(Context.RequestAborted);
+        }
     }
 }
 
@@ -58,8 +74,15 @@
         {
             bool dangOTrangChu = string.Equals(controllerHienTai, "Home", StringComparison.OrdinalIgnoreCase)
                 && string.Equals(actionHienTai, "Index", StringComparison.OrdinalIgnoreCase);
+            string? lopActive = null;
+            string? viTriHienTai = null;
+            if (dangOTrangChu)
+            {
+                lopActive = "active";
+                viTriHienTai = "page";
+            }
             <li>
-                <a class="dropdown-item @(dangOTrangChu ? "active" : null)" aria-current="@(dangOTrangChu ? "page" : null)"
+                <a class="dropdown-item @lopActive" aria-current="@viTriHienTai"
                    asp-area="" asp-controller="Home" asp-action="Index">
                     <i class="bi bi-house" aria-hidden="true"></i>Home
                 </a>
@@ -103,11 +126,20 @@
             {
                 bool dangOStudent = string.Equals(controllerHienTai, "Student", StringComparison.OrdinalIgnoreCase);
                 bool dangOLichSu = dangOStudent && string.Equals(actionHienTai, "History", StringComparison.OrdinalIgnoreCase);
-                bool dangOLearningHub = dangOStudent && !dangOLichSu;
-                string? lopActive = dangOLearningHub ? "active" : null;
-                string? viTriHienTai = dangOLearningHub ? "location" : null;
-                string? lopLichSuActive = dangOLichSu ? "active" : null;
-                string? viTriLichSu = dangOLichSu ? "page" : null;
+                string? lopActive = null;
+                string? viTriHienTai = null;
+                string? lopLichSuActive = null;
+                string? viTriLichSu = null;
+                if (dangOLichSu)
+                {
+                    lopLichSuActive = "active";
+                    viTriLichSu = "page";
+                }
+                else if (dangOStudent)
+                {
+                    lopActive = "active";
+                    viTriHienTai = "location";
+                }
 
                 <li>
                     <a class="dropdown-item @lopActive" aria-current="@viTriHienTai" asp-controller="Student" asp-action="Index">
@@ -123,9 +155,18 @@
             else if (laQuanTriVien)
             {
                 bool dangOAdmin = string.Equals(controllerHienTai, "Admin", StringComparison.OrdinalIgnoreCase);
-                string? lopActive = dangOAdmin ? "active" : null;
-                string? viTriHienTai = dangOAdmin ? "location" : null;
-                string tenMucQuanTri = khuVucDieuHuong == "Admin" ? "Account Management" : "Admin Dashboard";
+                string? lopActive = null;
+                string? viTriHienTai = null;
+                if (dangOAdmin)
+                {
+                    lopActive = "active";
+                    viTriHienTai = "location";
+                }
+                string tenMucQuanTri = "Admin Dashboard";
+                if (khuVucDieuHuong == "Admin")
+                {
+                    tenMucQuanTri = "Account Management";
+                }
 
                 <li>
                     <a class="dropdown-item @lopActive" aria-current="@viTriHienTai" asp-controller="Admin" asp-action="Index">
@@ -136,9 +177,18 @@
             else if (laGiangVien)
             {
                 bool dangOQuanLyBaiHoc = dangOInstructor && !dangOQuanLyChuDe && !dangOXemChuDeTuQuanLy;
-                string? lopActive = dangOQuanLyBaiHoc ? "active" : null;
-                string? viTriHienTai = dangOQuanLyBaiHoc ? "location" : null;
-                string tenMucGiangVien = khuVucDieuHuong == "Instructor" ? "Lessons & Topics" : "Instructor Portal";
+                string? lopActive = null;
+                string? viTriHienTai = null;
+                if (dangOQuanLyBaiHoc)
+                {
+                    lopActive = "active";
+                    viTriHienTai = "location";
+                }
+                string tenMucGiangVien = "Instructor Portal";
+                if (khuVucDieuHuong == "Instructor")
+                {
+                    tenMucGiangVien = "Lessons & Topics";
+                }
 
                 <li>
                     <a class="dropdown-item @lopActive" aria-current="@viTriHienTai" asp-controller="Instructor" asp-action="Index">
@@ -171,8 +221,15 @@
 
             bool dangOHoSo = string.Equals(controllerHienTai, "Account", StringComparison.OrdinalIgnoreCase)
                 && string.Equals(actionHienTai, "ThongTinCaNhan", StringComparison.OrdinalIgnoreCase);
+            string? lopHoSoActive = null;
+            string? viTriHoSo = null;
+            if (dangOHoSo)
+            {
+                lopHoSoActive = "active";
+                viTriHoSo = "page";
+            }
             <li>
-                <a class="dropdown-item @(dangOHoSo ? "active" : null)" aria-current="@(dangOHoSo ? "page" : null)"
+                <a class="dropdown-item @lopHoSoActive" aria-current="@viTriHoSo"
                    asp-controller="Account" asp-action="ThongTinCaNhan">
                     <i class="bi bi-person-circle" aria-hidden="true"></i>Profile
                 </a>

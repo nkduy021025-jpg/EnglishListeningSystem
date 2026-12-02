@@ -1,6 +1,6 @@
-(function () {
+(function khoiTaoQuanTri() {
     function ganDuLieuModal(modal, tenKhoa, nutChuyenModal) {
-        modal.addEventListener("show.bs.modal", function (event) {
+        modal.addEventListener("show.bs.modal", function dienThongTinModal(event) {
             var nutMoModal = event.relatedTarget;
             if (!nutMoModal || !nutMoModal.dataset || !nutMoModal.dataset[tenKhoa]) {
                 event.preventDefault();
@@ -17,7 +17,11 @@
             var cacMucThongTin = modal.querySelectorAll("[data-thong-tin]");
             for (var j = 0; j < cacMucThongTin.length; j++) {
                 var muc = cacMucThongTin[j];
-                muc.textContent = taiKhoan[muc.dataset.thongTin] || "";
+                var noiDung = taiKhoan[muc.dataset.thongTin];
+                if (!noiDung) {
+                    noiDung = "";
+                }
+                muc.textContent = noiDung;
             }
 
             if (nutChuyenModal) {
@@ -33,7 +37,7 @@
     ganDuLieuModal(document.getElementById("modalXacNhanHuyYeuCau"), "yeuCauId");
 
     var boLocVaiTro = document.getElementById("accountRoleFilter");
-    boLocVaiTro.addEventListener("change", function () {
+    boLocVaiTro.addEventListener("change", function guiBoLocVaiTro() {
         boLocVaiTro.form.requestSubmit();
     });
 
@@ -49,17 +53,17 @@
 
     var cacNutXoa = document.querySelectorAll("[data-xoa-tai-khoan]");
     for (var i = 0; i < cacNutXoa.length; i++) {
-        cacNutXoa[i].addEventListener("click", function () {
+        cacNutXoa[i].addEventListener("click", function chonTaiKhoanCanXoa() {
             nutMoModalXoa = this;
             moModalXoaTaiKhoan(this.dataset.maTk, this.dataset.tenDangNhap, this.dataset.vaiTro);
         });
     }
 
     // Đặt focus vào Cancel và trả về đúng nút mở khi đóng hộp thoại.
-    modalXoaTaiKhoan.addEventListener("shown.bs.modal", function () {
+    modalXoaTaiKhoan.addEventListener("shown.bs.modal", function datFocusVaoNutHuy() {
         modalXoaTaiKhoan.querySelector('[data-bs-dismiss="modal"]').focus();
     });
-    modalXoaTaiKhoan.addEventListener("hidden.bs.modal", function () {
+    modalXoaTaiKhoan.addEventListener("hidden.bs.modal", function traFocusVeNutXoa() {
         if (nutMoModalXoa) {
             nutMoModalXoa.focus();
         }

@@ -4,14 +4,20 @@
 @{
     Layout = "~/Views/Shared/_Layout_Admin.cshtml";
     ViewData["Title"] = "Admin Dashboard";
-    var thongKeBaiHoc = (IReadOnlyList<ThongKeBaiHoc>)ViewBag.ThongKeBaiHoc;
+    IReadOnlyList<ThongKeBaiHoc> thongKeBaiHoc = (IReadOnlyList<ThongKeBaiHoc>)ViewBag.ThongKeBaiHoc;
     IReadOnlyList<YeuCauGiangVien> dsChoDuyet = (IReadOnlyList<YeuCauGiangVien>)ViewBag.DsChoDuyet;
     int soLuongChoDuyet = (int)ViewBag.SoLuongChoDuyet;
     string? thongBaoLoi = TempData["ErrorMessage"] as string;
+    string? thongBao = TempData["SuccessMessage"] as string;
     string roleFilter = (string)ViewBag.CurrentRole;
     string searchTerm = (string)ViewBag.SearchTerm;
     bool dangLocDanhSach = roleFilter != "All" || searchTerm.Length > 0;
-    var thongKeTaiKhoan = new[]
+    string thongBaoTrong = "There are no accounts yet.";
+    if (dangLocDanhSach)
+    {
+        thongBaoTrong = "No accounts match your filters.";
+    }
+    (string Nhan, int GiaTri, string Mau)[] thongKeTaiKhoan =
     {
         (Nhan: "Total Accounts", GiaTri: (int)ViewBag.TongTaiKhoan, Mau: "text-primary-emphasis"),
         (Nhan: "Students", GiaTri: (int)ViewBag.TongHocVien, Mau: "text-primary-emphasis"),
@@ -23,7 +29,7 @@
 
 <h1 class="h2 fw-semibold mb-4">Admin Dashboard</h1>
 
-@if (TempData["SuccessMessage"] is string thongBao)
+@if (thongBao != null)
 {
     <div class="alert alert-success" role="status">@thongBao</div>
 }
@@ -89,7 +95,7 @@
 <div class="tab-content">
     <section class="tab-pane fade show active" id="mucTaiKhoan" role="tabpanel" aria-labelledby="tabTaiKhoan" tabindex="0">
         <div class="row row-cols-2 row-cols-md-3 row-cols-xl-5 g-3 mb-4">
-            @foreach (var chiSo in thongKeTaiKhoan)
+            @foreach ((string Nhan, int GiaTri, string Mau) chiSo in thongKeTaiKhoan)
             {
                 <div class="col">
                     <div class="card h-100 shadow-sm">
@@ -142,7 +148,7 @@
                         <tbody>
                             @if (!Model.Any())
                             {
-                                <tr><td colspan="8" class="text-center text-body-secondary py-4">@(dangLocDanhSach ? "No accounts match your filters." : "There are no accounts yet.")</td></tr>
+                                <tr><td colspan="8" class="text-center text-body-secondary py-4">@thongBaoTrong</td></tr>
                             }
                             @foreach (TaiKhoan item in Model)
                             {
@@ -261,9 +267,9 @@
                             {
                                 <tr><td colspan="6" class="text-center text-body-secondary py-4">There are no lessons yet.</td></tr>
                             }
-                            @for (var i = 0; i < thongKeBaiHoc.Count; i++)
+                            @for (int i = 0; i < thongKeBaiHoc.Count; i++)
                             {
-                                var baiHoc = thongKeBaiHoc[i];
+                                ThongKeBaiHoc baiHoc = thongKeBaiHoc[i];
                                 <tr>
                                     <td>@(i + 1)</td>
                                     <th scope="row" class="fw-medium text-break">@baiHoc.TenBaiHoc</th>

@@ -3,12 +3,12 @@
 
 @{
     ViewData["Title"] = "Learning History";
-    var tongSoCauTheoBai = (IReadOnlyDictionary<int, int>)ViewBag.TongSoCau;
-    var soCauHoanThanhTheoBai = (IReadOnlyDictionary<int, int>)ViewBag.SoCauHoanThanh;
-    var tyLeTheoBai = (IReadOnlyDictionary<int, decimal>)ViewBag.TyLeHoanThanh;
-    var diemTheoBai = (IReadOnlyDictionary<int, int>)ViewBag.DiemBaiHoc;
-    var trangThaiTheoBai = (IReadOnlyDictionary<int, string>)ViewBag.TrangThai;
-    var ngayLamGanNhat = (IReadOnlyDictionary<int, DateTime>)ViewBag.NgayLamGanNhat;
+    IReadOnlyDictionary<int, int> tongSoCauTheoBai = (IReadOnlyDictionary<int, int>)ViewBag.TongSoCau;
+    IReadOnlyDictionary<int, int> soCauHoanThanhTheoBai = (IReadOnlyDictionary<int, int>)ViewBag.SoCauHoanThanh;
+    IReadOnlyDictionary<int, decimal> tyLeTheoBai = (IReadOnlyDictionary<int, decimal>)ViewBag.TyLeHoanThanh;
+    IReadOnlyDictionary<int, int> diemTheoBai = (IReadOnlyDictionary<int, int>)ViewBag.DiemBaiHoc;
+    IReadOnlyDictionary<int, string> trangThaiTheoBai = (IReadOnlyDictionary<int, string>)ViewBag.TrangThai;
+    IReadOnlyDictionary<int, DateTime> ngayLamGanNhat = (IReadOnlyDictionary<int, DateTime>)ViewBag.NgayLamGanNhat;
     CultureInfo vanHoaTiengAnh = CultureInfo.GetCultureInfo("en-US");
     string tyLeChung = ((decimal)ViewBag.TyLeHoanThanhChung).ToString("0.#", CultureInfo.InvariantCulture);
 }
@@ -101,14 +101,29 @@ else
                             string tyLe = tyLeTheoBai[maBH].ToString("0.#", CultureInfo.InvariantCulture);
                             string trangThai = trangThaiTheoBai[maBH];
                             bool daHoanThanh = trangThai == "Completed";
-                            string trangThaiLoc = daHoanThanh ? "completed" : "in-progress";
-                            string mauHuyHieu = daHoanThanh ? "history-status-completed" : "history-status-in-progress";
-                            string mauTienDo = daHoanThanh ? "history-progress-completed" : "history-progress-in-progress";
-                            string nhanHanhDong = daHoanThanh ? "Review" : "Continue";
                             DateTime ngayLam = ngayLamGanNhat[maBH];
-
-                            // Trang Lesson giới hạn vị trí đến câu đầu tiên chưa hoàn thành.
-                            int viTriYeuCau = daHoanThanh ? 1 : Math.Max(1, tongSoCau);
+                            string trangThaiLoc;
+                            string mauHuyHieu;
+                            string mauTienDo;
+                            string nhanHanhDong;
+                            int viTriYeuCau;
+                            if (daHoanThanh)
+                            {
+                                trangThaiLoc = "completed";
+                                mauHuyHieu = "history-status-completed";
+                                mauTienDo = "history-progress-completed";
+                                nhanHanhDong = "Review";
+                                viTriYeuCau = 1;
+                            }
+                            else
+                            {
+                                trangThaiLoc = "in-progress";
+                                mauHuyHieu = "history-status-in-progress";
+                                mauTienDo = "history-progress-in-progress";
+                                nhanHanhDong = "Continue";
+                                // Trang Lesson giới hạn vị trí đến câu đầu tiên chưa hoàn thành.
+                                viTriYeuCau = Math.Max(1, tongSoCau);
+                            }
 
                             <tr data-history-status="@trangThaiLoc">
                                 <td data-history-row-number>@(i + 1)</td>

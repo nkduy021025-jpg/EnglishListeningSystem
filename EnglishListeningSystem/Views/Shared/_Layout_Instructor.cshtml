@@ -17,7 +17,7 @@
                asp-controller="Home" asp-action="Index">
                 <partial name="_SiteBrand" />
             </a>
-            @if (User.Identity?.IsAuthenticated == true)
+            @if (User.Identity != null && User.Identity.IsAuthenticated)
             {
                 <partial name="_RoleNavigation" view-data='new ViewDataDictionary(ViewData) { ["NavigationArea"] = "Instructor" }' />
             }

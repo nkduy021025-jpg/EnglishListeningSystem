@@ -20,8 +20,14 @@
 else
 {
     <div class="row row-cols-1 row-cols-md-3 g-3">
-        @foreach (var topic in Model)
+        @foreach (DanhMuc topic in Model)
         {
+            string moTa = topic.MoTa;
+            if (string.IsNullOrWhiteSpace(moTa))
+            {
+                moTa = "English listening practice";
+            }
+
             <div class="col">
                 <article class="card topic-card h-100">
                     <div class="d-flex align-items-start gap-3">
@@ -33,7 +39,7 @@ else
                                 </a>
                             </h2>
                             <p class="topic-description">
-                                @(string.IsNullOrWhiteSpace(topic.MoTa) ? "English listening practice" : topic.MoTa)
+                                @moTa
                             </p>
                             <p class="topic-count">Lessons: @topic.BaiHocs.Count</p>
                         </div>

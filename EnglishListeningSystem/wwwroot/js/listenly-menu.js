@@ -1,12 +1,20 @@
-(function () {
+(function khoiTaoFocusMenu() {
     var nutMenuTheoModal = new WeakMap();
 
-    document.addEventListener("show.bs.modal", function (event) {
+    function ganNutMenuChoModal(event) {
         var nutMo = event.relatedTarget;
-        var menu = nutMo?.closest(".listenly-hamburger-menu");
-        var nutMenu = menu
-            ? document.getElementById(menu.getAttribute("aria-labelledby"))
-            : nutMenuTheoModal.get(nutMo?.closest(".modal"));
+        if (nutMo === null || typeof nutMo === "undefined") {
+            return;
+        }
+
+        var menu = nutMo.closest(".listenly-hamburger-menu");
+        var nutMenu;
+        if (menu) {
+            nutMenu = document.getElementById(menu.getAttribute("aria-labelledby"));
+        } else {
+            var modalTruoc = nutMo.closest(".modal");
+            nutMenu = nutMenuTheoModal.get(modalTruoc);
+        }
 
         if (!nutMenu) {
             return;
@@ -14,12 +22,15 @@
 
         var modal = event.target;
         nutMenuTheoModal.set(modal, nutMenu);
-        modal.addEventListener("hidden.bs.modal", function () {
+        function traFocusVeMenu() {
             nutMenuTheoModal.delete(modal);
             // Giữ vị trí focus khi chuyển từ Login sang Register.
             if (!document.querySelector(".modal.show")) {
                 nutMenu.focus();
             }
-        }, { once: true });
-    });
+        }
+        modal.addEventListener("hidden.bs.modal", traFocusVeMenu, { once: true });
+    }
+
+    document.addEventListener("show.bs.modal", ganNutMenuChoModal);
 })();

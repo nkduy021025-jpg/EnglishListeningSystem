@@ -1,4 +1,3 @@
-using System;
 using Microsoft.EntityFrameworkCore;
 
 #nullable disable
@@ -31,7 +30,7 @@ namespace EnglishListeningSystem.Models
         {
             if (!optionsBuilder.IsConfigured)
             {
-                var connectionString = "Server=localhost;Port=3306;Database=EnglishListeningDb;Uid=root;Pwd=MySQL*duy*0210*abc;";
+                string connectionString = "Server=localhost;Port=3306;Database=EnglishListeningDb;Uid=root;Pwd=MySQL*duy*0210*abc;";
                 optionsBuilder.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString));
             }
         }

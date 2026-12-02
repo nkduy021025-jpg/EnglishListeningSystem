@@ -1,4 +1,4 @@
-@if (User.Identity?.IsAuthenticated == true)
+@if (User.Identity != null && User.Identity.IsAuthenticated)
 {
     <div class="modal fade" id="logoutModal" tabindex="-1" aria-labelledby="logoutModalLabel"
          aria-describedby="logoutModalMessage" aria-hidden="true">

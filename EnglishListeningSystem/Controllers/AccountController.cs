@@ -170,7 +170,7 @@ namespace EnglishListeningSystem.Controllers
                 tk.TenDangNhap = tenDangNhapMoi;
                 await _context.SaveChangesAsync();
             }
-            catch (DbUpdateException loi) when ((loi.InnerException as MySqlException)?.ErrorCode == MySqlErrorCode.DuplicateKeyEntry)
+            catch (DbUpdateException loi) when (LaLoiTrungKhoa(loi))
             {
                 TempData["InfoError"] = LoiTenDangNhapDaTonTai;
                 return RedirectToAction(nameof(ThongTinCaNhan));
@@ -267,7 +267,12 @@ namespace EnglishListeningSystem.Controllers
             TempData["RegHoTen"] = model.HoTen;
             TempData["RegUsername"] = model.Username;
             TempData["RegEmail"] = emailNhap;
-            TempData["RegVaiTro"] = model.VaiTro == "Instructor" ? "Instructor" : "Student";
+            string vaiTroDangKy = "Student";
+            if (model.VaiTro == "Instructor")
+            {
+                vaiTroDangKy = "Instructor";
+            }
+            TempData["RegVaiTro"] = vaiTroDangKy;
 
             if (emailNhap.Length == 0)
             {
@@ -327,7 +332,8 @@ namespace EnglishListeningSystem.Controllers
             tk.DiemTichLuy = 0;
             tk.MatKhau = _passwordHasher.HashPassword(tk, model.Password);
 
-            if (tk.VaiTro == "Student")
+            bool laHocVien = tk.VaiTro == "Student";
+            if (laHocVien)
             {
                 tk.TrangThaiTK = true;
 
@@ -343,7 +349,7 @@ namespace EnglishListeningSystem.Controllers
                 {
                     await _context.SaveChangesAsync();
                 }
-                catch (DbUpdateException loi) when ((loi.InnerException as MySqlException)?.ErrorCode == MySqlErrorCode.DuplicateKeyEntry)
+                catch (DbUpdateException loi) when (LaLoiTrungKhoa(loi))
                 {
                     // Kiểm tra lại nếu yêu cầu khác vừa lưu cùng tên đăng nhập hoặc email.
                     loiTrung = await KiemTraTrungDangKyAsync(tenDangNhap, emailNhap, dsChoDuyet);
@@ -374,7 +380,7 @@ namespace EnglishListeningSystem.Controllers
             TempData.Remove("RegEmail");
             TempData.Remove("RegVaiTro");
 
-            if (tk.VaiTro == "Student")
+            if (laHocVien)
             {
                 TempData.Remove("InstructorPending");
                 TempData["RegisterSuccess"] = "Your account is ready. Please log in.";
@@ -401,7 +407,7 @@ namespace EnglishListeningSystem.Controllers
             }
             else if (await TrungTenDangNhapAsync(tenDangNhap))
             {
-                return "This username is already taken. Please choose another one.";
+                return LoiTenDangNhapDaTonTai;
             }
             else if (dsChoDuyet.Exists(item => LuuTruYeuCauGiangVien.TrungThongTin(item.TenDangNhap, tenDangNhap)))
             {
@@ -416,6 +422,12 @@ namespace EnglishListeningSystem.Controllers
             string tenSoSanh = tenDangNhap.ToLowerInvariant();
             return await _context.TaiKhoans.AnyAsync(t => t.TenDangNhap.ToLower() == tenSoSanh
                 && (maTKBoQua == null || t.MaTK != maTKBoQua));
+        }
+
+        private static bool LaLoiTrungKhoa(DbUpdateException loi)
+        {
+            MySqlException? loiMySql = loi.InnerException as MySqlException;
+            return loiMySql != null && loiMySql.ErrorCode == MySqlErrorCode.DuplicateKeyEntry;
         }
 
         public async Task<IActionResult> Logout()

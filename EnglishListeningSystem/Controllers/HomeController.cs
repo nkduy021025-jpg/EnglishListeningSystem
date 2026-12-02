@@ -19,7 +19,12 @@ namespace EnglishListeningSystem.Controllers
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
         {
-            string? maYeuCau = Activity.Current?.Id;
+            string? maYeuCau = null;
+            Activity? hoatDong = Activity.Current;
+            if (hoatDong != null)
+            {
+                maYeuCau = hoatDong.Id;
+            }
             if (maYeuCau == null)
             {
                 maYeuCau = HttpContext.TraceIdentifier;

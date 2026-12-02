@@ -40,24 +40,31 @@ namespace EnglishListeningSystem.Models
             List<KetQuaTu> ketQua = new List<KetQuaTu>();
             int viTriChuan = tuChuan.Length;
             int viTriNhap = tuNhap.Length;
+            // Lần ngược bảng khoảng cách để xác định lỗi theo đúng thứ tự từ.
             while (viTriChuan > 0 || viTriNhap > 0)
             {
                 if (viTriChuan > 0 && viTriNhap > 0 && tuChuan[viTriChuan - 1] == tuNhap[viTriNhap - 1])
                 {
-                    ketQua.Add(new KetQuaTu(tuChuan[--viTriChuan], tuNhap[--viTriNhap], "correct"));
+                    viTriChuan--;
+                    viTriNhap--;
+                    ketQua.Add(new KetQuaTu(tuChuan[viTriChuan], tuNhap[viTriNhap], "correct"));
                 }
                 else if (viTriChuan > 0 && viTriNhap > 0
                     && khoangCach[viTriChuan, viTriNhap] == khoangCach[viTriChuan - 1, viTriNhap - 1] + 1)
                 {
-                    ketQua.Add(new KetQuaTu(tuChuan[--viTriChuan], tuNhap[--viTriNhap], "incorrect"));
+                    viTriChuan--;
+                    viTriNhap--;
+                    ketQua.Add(new KetQuaTu(tuChuan[viTriChuan], tuNhap[viTriNhap], "incorrect"));
                 }
                 else if (viTriChuan > 0 && khoangCach[viTriChuan, viTriNhap] == khoangCach[viTriChuan - 1, viTriNhap] + 1)
                 {
-                    ketQua.Add(new KetQuaTu(tuChuan[--viTriChuan], "", "missing"));
+                    viTriChuan--;
+                    ketQua.Add(new KetQuaTu(tuChuan[viTriChuan], "", "missing"));
                 }
                 else
                 {
-                    ketQua.Add(new KetQuaTu("", tuNhap[--viTriNhap], "extra"));
+                    viTriNhap--;
+                    ketQua.Add(new KetQuaTu("", tuNhap[viTriNhap], "extra"));
                 }
             }
 

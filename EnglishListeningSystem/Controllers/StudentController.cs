@@ -59,17 +59,14 @@ namespace EnglishListeningSystem.Controllers
                 .ToDictionaryAsync(tienDo => tienDo.MaBH, tienDo => tienDo.NgayCapNhat);
 
             IQueryable<LamBai> dsLanLam = _context.LamBais.AsNoTracking().Where(lan => lan.MaTK == maTK);
-            var nhomLanLamTheoCau = dsLanLam.GroupBy(lan => new { lan.MaCau, lan.MaCauNavigation.MaBH });
-            var dsKetQuaTheoCau = await nhomLanLamTheoCau.Select(nhom => new
-            {
-                nhom.Key.MaCau,
-                nhom.Key.MaBH,
-                NgayLam = nhom.Max(lan => lan.NgayLam),
-                SoLanDung = nhom.Count(lan => lan.SoLanSai == 0)
-            }).ToListAsync();
+            List<KetQuaLichSuTheoCau> dsKetQuaTheoCau = await dsLanLam
+                .GroupBy(lan => new { lan.MaCau, lan.MaCauNavigation.MaBH })
+                .Select(nhom => new KetQuaLichSuTheoCau(nhom.Key.MaCau, nhom.Key.MaBH,
+                    nhom.Max(lan => lan.NgayLam), nhom.Count(lan => lan.SoLanSai == 0)))
+                .ToListAsync();
 
             HashSet<int> dsMaCauDung = new HashSet<int>();
-            foreach (var ketQua in dsKetQuaTheoCau)
+            foreach (KetQuaLichSuTheoCau ketQua in dsKetQuaTheoCau)
             {
                 if (ketQua.SoLanDung > 0)
                 {
@@ -162,8 +159,22 @@ namespace EnglishListeningSystem.Controllers
                 return NotFound();
             }
 
-            search = (search ?? string.Empty).Trim();
-            level = (level ?? string.Empty).Trim();
+            if (search == null)
+            {
+                search = string.Empty;
+            }
+            else
+            {
+                search = search.Trim();
+            }
+            if (level == null)
+            {
+                level = string.Empty;
+            }
+            else
+            {
+                level = level.Trim();
+            }
 
             IEnumerable<string> capDoCuaCacBai = danhMuc.BaiHocs.Select(bh => bh.CapDo);
             string[] dsCapDo = capDoCuaCacBai
@@ -174,9 +185,9 @@ namespace EnglishListeningSystem.Controllers
 
             IQueryable<CauChep> dsCauDaDuyet = _context.CauCheps
                 .Where(cau => cau.TrangThaiDuyet && cau.MaBHNavigation.MaDM == id);
-            var nhomCauTheoBai = dsCauDaDuyet.GroupBy(cau => cau.MaBH);
-            var thongKeSoCau = nhomCauTheoBai.Select(nhom => new { MaBH = nhom.Key, SoCau = nhom.Count() });
-            Dictionary<int, int> soCauTheoBai = await thongKeSoCau
+            IQueryable<IGrouping<int, CauChep>> nhomCauTheoBai = dsCauDaDuyet.GroupBy(cau => cau.MaBH);
+            Dictionary<int, int> soCauTheoBai = await nhomCauTheoBai
+                .Select(nhom => new { MaBH = nhom.Key, SoCau = nhom.Count() })
                 .ToDictionaryAsync(item => item.MaBH, item => item.SoCau);
 
             // Lọc theo tên bài và cấp độ trước khi hiện danh sách.
@@ -394,14 +405,23 @@ namespace EnglishListeningSystem.Controllers
             int soTuSai = cacTu.Count(tu => tu.Status != "correct");
             bool chinhXac = cacTu.Count > 0 && soTuSai == 0;
             IQueryable<LamBai> dsLanLam = _context.LamBais.Where(item => item.MaTK == maTK && item.MaCau == maCau);
-            int lanLam = (await dsLanLam.MaxAsync(item => (int?)item.Lan) ?? 0) + 1;
+            int? lanTruoc = await dsLanLam.MaxAsync(item => (int?)item.Lan);
+            int lanLam = 1;
+            if (lanTruoc.HasValue)
+            {
+                lanLam = lanTruoc.Value + 1;
+            }
             bool daDung = await dsLanLam.AnyAsync(item => item.SoLanSai == 0);
 
             LamBai lanNay = new LamBai();
             lanNay.MaTK = maTK;
             lanNay.MaCau = maCau;
             lanNay.Lan = lanLam;
-            lanNay.SoLanSai = Math.Max(chinhXac ? 0 : 1, soTuSai);
+            lanNay.SoLanSai = soTuSai;
+            if (!chinhXac && soTuSai == 0)
+            {
+                lanNay.SoLanSai = 1;
+            }
             lanNay.TuVietSai = string.Join(" ", cacTu.Where(tu => tu.Status != "correct" && tu.Actual.Length > 0)
                 .Select(tu => tu.Actual));
             lanNay.TuDung = cau.NoiDungChuan;
@@ -478,7 +498,11 @@ namespace EnglishListeningSystem.Controllers
         private bool ThuLayMaTaiKhoan(out int maTK)
         {
             // Cookie cũ lưu MaTK trong NameIdentifier.
-            string? maTaiKhoan = User.FindFirst("MaTK")?.Value ?? User.FindFirstValue(ClaimTypes.NameIdentifier);
+            string? maTaiKhoan = User.FindFirstValue("MaTK");
+            if (maTaiKhoan == null)
+            {
+                maTaiKhoan = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            }
             return int.TryParse(maTaiKhoan, out maTK) && maTK > 0;
         }
 
@@ -580,6 +604,22 @@ namespace EnglishListeningSystem.Controllers
             double diemTrungBinh = danhGias.Average(dg => dg.SoSao);
             // Làm tròn điểm để hiển thị một chữ số thập phân.
             return Math.Round(diemTrungBinh, 1, MidpointRounding.AwayFromZero);
+        }
+
+        private sealed class KetQuaLichSuTheoCau
+        {
+            public KetQuaLichSuTheoCau(int maCau, int maBH, DateTime ngayLam, int soLanDung)
+            {
+                MaCau = maCau;
+                MaBH = maBH;
+                NgayLam = ngayLam;
+                SoLanDung = soLanDung;
+            }
+
+            public int MaCau { get; }
+            public int MaBH { get; }
+            public DateTime NgayLam { get; }
+            public int SoLanDung { get; }
         }
     }
 }

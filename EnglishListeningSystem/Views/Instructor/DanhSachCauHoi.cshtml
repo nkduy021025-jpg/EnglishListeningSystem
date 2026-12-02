@@ -4,6 +4,16 @@
     ViewData["Title"] = "Lesson Questions";
     IReadOnlyList<CauChep> dsCauHoi = (IReadOnlyList<CauChep>)ViewBag.DanhSachCauHoi;
     IReadOnlyList<DanhMuc> dsDanhMuc = (IReadOnlyList<DanhMuc>)ViewBag.DanhMucs;
+    string nhanSoCau = "questions";
+    if (dsCauHoi.Count == 1)
+    {
+        nhanSoCau = "question";
+    }
+    string tenAudio = Model.AudioUrl;
+    if (tenAudio == null)
+    {
+        tenAudio = "None";
+    }
 }
 
 <a class="btn btn-outline-primary mb-3" asp-action="Topic" asp-route-maDM="@Model.MaDM">
@@ -15,7 +25,7 @@
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
     <div>
         <h1 class="h2 mb-1">Lesson Questions</h1>
-        <p class="text-body-secondary text-break mb-0">@Model.TenBH · @dsCauHoi.Count @(dsCauHoi.Count == 1 ? "question" : "questions")</p>
+        <p class="text-body-secondary text-break mb-0">@Model.TenBH · @dsCauHoi.Count @nhanSoCau</p>
     </div>
     <button class="btn btn-warning" type="button" data-bs-toggle="modal" data-bs-target="#modalSuaBaiHoc">
         <i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Edit Lesson
@@ -93,7 +103,7 @@
                 <div class="mb-3">
                     <label class="form-label" for="sua-audio-file">New MP3 Audio (optional)</label>
                     <input class="form-control" type="file" id="sua-audio-file" name="audioFile" accept=".mp3" />
-                    <div class="form-text">Up to 50 MB. Current audio: <span class="text-break">@(Model.AudioUrl ?? "None")</span></div>
+                    <div class="form-text">Up to 50 MB. Current audio: <span class="text-break">@tenAudio</span></div>
                     <div class="form-text">Leave this field blank to keep the current audio.</div>
                 </div>
                 <div>

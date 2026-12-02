@@ -1,4 +1,4 @@
-(function () {
+(function khoiTaoNgheThuBaiHoc() {
     const audioPlayer = document.getElementById("audioPlayer");
     const loiNgheThu = document.getElementById("loi-nghe-thu");
     const nutHuy = document.getElementById("huy-bai-hoc");
@@ -31,7 +31,8 @@
     function phatDoan(event) {
         const nutPhat = event.currentTarget;
         const thoiGianBatDau = Number(nutPhat.dataset.start);
-        const yeuCauPhat = ++lanPhat;
+        lanPhat++;
+        const yeuCauPhat = lanPhat;
         loiNgheThu.textContent = "";
         dungTheoDoiDoan();
 
@@ -44,11 +45,11 @@
         // SRT và bộ phát đều dùng thời gian tính theo giây.
         thoiGianKetThuc = Number(nutPhat.dataset.end);
         audioPlayer.currentTime = thoiGianBatDau;
-        audioPlayer.play().then(function () {
+        audioPlayer.play().then(function batDauTheoDoi() {
             if (yeuCauPhat === lanPhat) {
                 theoDoiDoan();
             }
-        }).catch(function () {
+        }).catch(function thongBaoLoiPhat() {
             if (yeuCauPhat === lanPhat && thoiGianKetThuc !== null) {
                 dungTheoDoiDoan();
                 loiNgheThu.textContent = "This clip could not be played. Please try again.";
@@ -100,24 +101,30 @@
         formHuy.requestSubmit();
     }
 
-    document.querySelectorAll("[data-play-clip]").forEach(function (nutPhat) {
-        nutPhat.addEventListener("click", phatDoan);
-    });
-    document.querySelectorAll("[data-edit-transcript]").forEach(function (nutSua) {
+    function xoaLoiTranscript(event) {
+        event.currentTarget.setCustomValidity("");
+    }
+
+    const cacNutPhat = document.querySelectorAll("[data-play-clip]");
+    for (let i = 0; i < cacNutPhat.length; i++) {
+        cacNutPhat[i].addEventListener("click", phatDoan);
+    }
+
+    const cacNutSua = document.querySelectorAll("[data-edit-transcript]");
+    for (let i = 0; i < cacNutSua.length; i++) {
+        const nutSua = cacNutSua[i];
         nutSua.addEventListener("click", suaTranscript);
         const transcript = document.getElementById(nutSua.dataset.editTranscript);
-        transcript.addEventListener("input", function () {
-            transcript.setCustomValidity("");
-        });
-    });
+        transcript.addEventListener("input", xoaLoiTranscript);
+    }
     audioPlayer.addEventListener("timeupdate", kiemTraKetThuc);
-    audioPlayer.addEventListener("pause", function () {
+    audioPlayer.addEventListener("pause", function dungTheoDoiKhiTamDung() {
         if (audioPlayer.paused) {
             dungTheoDoiDoan();
         }
     });
     audioPlayer.addEventListener("ended", dungTheoDoiDoan);
-    audioPlayer.addEventListener("error", function () {
+    audioPlayer.addEventListener("error", function thongBaoLoiTaiBanNgheThu() {
         dungTheoDoiDoan();
         loiNgheThu.textContent = "The audio preview could not be loaded.";
     });

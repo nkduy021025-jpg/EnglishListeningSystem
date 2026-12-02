@@ -3,9 +3,19 @@
 @{
     ViewData["Title"] = Model.TenDM;
     bool coTheQuanLyBaiHoc = User.IsInRole("Instructor");
-    bool tuQuanLyChuDe = ViewData["TuQuanLyChuDe"] is true;
-    string trangQuayLai = tuQuanLyChuDe ? "ManageTopics" : "Index";
-    string nhanQuayLai = tuQuanLyChuDe ? "Manage Topics" : "All Topics";
+    bool tuQuanLyChuDe = (ViewData["TuQuanLyChuDe"] as bool?) == true;
+    string trangQuayLai = "Index";
+    string nhanQuayLai = "All Topics";
+    if (tuQuanLyChuDe)
+    {
+        trangQuayLai = "ManageTopics";
+        nhanQuayLai = "Manage Topics";
+    }
+    string nhanSoBai = "lessons";
+    if (Model.BaiHocs.Count == 1)
+    {
+        nhanSoBai = "lesson";
+    }
     if (User.IsInRole("Admin"))
     {
         Layout = "~/Views/Shared/_Layout_Admin.cshtml";
@@ -25,7 +35,7 @@
 <div class="instructor-heading rounded-4 p-4 p-lg-5 mb-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
     <div class="text-break">
         <h1 class="h2 fw-bold mb-2">@Model.TenDM</h1>
-        <p class="text-body-secondary mb-0">@Model.BaiHocs.Count @(Model.BaiHocs.Count == 1 ? "lesson" : "lessons")</p>
+        <p class="text-body-secondary mb-0">@Model.BaiHocs.Count @nhanSoBai</p>
     </div>
     @if (coTheQuanLyBaiHoc)
     {
@@ -45,6 +55,11 @@ else
         @foreach (InstructorLessonSummary item in Model.BaiHocs)
         {
             string lopCapDo = "text-bg-secondary";
+            string nhanSoCau = "questions";
+            if (item.SoCauHoi == 1)
+            {
+                nhanSoCau = "question";
+            }
             if (string.Equals(item.CapDo, "Beginner", StringComparison.OrdinalIgnoreCase))
             {
                 lopCapDo = "bg-success-subtle text-success-emphasis";
@@ -67,7 +82,7 @@ else
                         <h2 class="h6 fw-semibold mb-1">@item.TenBH</h2>
                         <div class="d-flex flex-wrap align-items-center gap-2">
                             <span class="badge rounded-pill @lopCapDo">@item.CapDo</span>
-                            <span class="text-body-secondary small">@item.SoCauHoi @(item.SoCauHoi == 1 ? "question" : "questions")</span>
+                            <span class="text-body-secondary small">@item.SoCauHoi @nhanSoCau</span>
                         </div>
                     </div>
                 </div>

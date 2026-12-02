@@ -1,4 +1,4 @@
-(function () {
+(function khoiTaoLuyenNghe() {
     var panel = document.getElementById("dictation");
     if (!panel) {
         return;
@@ -39,6 +39,7 @@
 
     function capNhatTrangThaiNutNext() {
         var cauDaHoanThanh = dsDaHoanThanh.includes(sentences[index].Id);
+        completionBadge.hidden = !cauDaHoanThanh;
         btnNext.disabled = !cauDaHoanThanh || pending || index === tongSoCau - 1;
         nextHint.hidden = cauDaHoanThanh;
         if (cauDaHoanThanh) {
@@ -80,7 +81,6 @@
 
     function updateNavigation() {
         position.textContent = "Sentence " + (index + 1) + " / " + tongSoCau;
-        completionBadge.hidden = !dsDaHoanThanh.includes(sentences[index].Id);
         previous.disabled = pending || index === 0;
         capNhatTrangThaiNutNext();
     }
@@ -183,7 +183,12 @@
 
     function showPlayState() {
         var playing = !audioPlayer.paused;
-        play.querySelector("span").textContent = playing ? "Pause" : "Play";
+        var nhanNutPhat = play.querySelector("span");
+        if (playing) {
+            nhanNutPhat.textContent = "Pause";
+        } else {
+            nhanNutPhat.textContent = "Play";
+        }
         play.querySelector("i").classList.toggle("bi-pause-fill", playing);
         play.querySelector("i").classList.toggle("bi-play-fill", !playing);
         cancelAnimationFrame(frame);
@@ -288,11 +293,16 @@
                 return;
             }
             var data = {};
-            if (response.headers.get("content-type")?.includes("application/json")) {
+            var loaiNoiDung = response.headers.get("content-type");
+            if (loaiNoiDung !== null && loaiNoiDung.includes("application/json")) {
                 data = await response.json();
             }
             if (!response.ok) {
-                paintResult(data.message || "Your answer could not be checked. Please reload the lesson and try again.", false, []);
+                var thongBaoLoi = data.message;
+                if (!thongBaoLoi) {
+                    thongBaoLoi = "Your answer could not be checked. Please reload the lesson and try again.";
+                }
+                paintResult(thongBaoLoi, false, []);
                 return;
             }
 
@@ -332,27 +342,27 @@
     if (audioPlayer) {
         play.addEventListener("click", togglePlayback);
         replay.addEventListener("click", playFromStart);
-        rate.addEventListener("change", function () {
+        rate.addEventListener("change", function doiTocDoPhat() {
             audioPlayer.playbackRate = Number(rate.value);
         });
         audioPlayer.addEventListener("play", showPlayState);
         audioPlayer.addEventListener("pause", showPlayState);
         audioPlayer.addEventListener("ended", showPlayState);
         audioPlayer.addEventListener("timeupdate", stopAtEnd);
-        audioPlayer.addEventListener("error", function () {
+        audioPlayer.addEventListener("error", function thongBaoLoiTaiAudio() {
             showAudioError("The audio could not be loaded. Please reload the lesson and try again.");
         });
-        document.getElementById("dictation-tab").addEventListener("hide.bs.tab", function () {
+        document.getElementById("dictation-tab").addEventListener("hide.bs.tab", function dungPhatKhiDoiTab() {
             audioPlayer.pause();
         });
         document.addEventListener("keydown", handleShortcutStart);
         document.addEventListener("keyup", handleShortcutEnd);
-        window.addEventListener("blur", function () {
+        window.addEventListener("blur", function boTrangThaiPhimTat() {
             ctrlAlone = false;
         });
     }
 
-    previous.addEventListener("click", function () {
+    previous.addEventListener("click", function veCauTruoc() {
         if (!pending && index > 0) {
             showSentence(index - 1);
         }

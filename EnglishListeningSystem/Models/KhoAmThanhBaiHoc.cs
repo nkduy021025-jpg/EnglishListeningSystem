@@ -40,7 +40,11 @@ namespace EnglishListeningSystem.Models
             }
 
             string duongDan = Path.Combine(_thuMucAudioCu, tenFile!);
-            return LaFileThuong(duongDan) ? duongDan : null;
+            if (LaFileThuong(duongDan))
+            {
+                return duongDan;
+            }
+            return null;
         }
 
         public string? TimFileSrt(string? tenFileMp3)
@@ -52,14 +56,18 @@ namespace EnglishListeningSystem.Models
             }
 
             string duongDan = Path.ChangeExtension(duongDanMp3, ".srt");
-            return LaFileThuong(duongDan) ? duongDan : null;
+            if (LaFileThuong(duongDan))
+            {
+                return duongDan;
+            }
+            return null;
         }
 
         public async Task<(string TenFile, List<CauChep> CacCau)> LuuBanNhapAsync(
             InstructorLessonDraft banNhap, IFormFile audioFile, IFormFile srtFile, CancellationToken huy)
         {
             (string tenFile, List<CauChep> cacCau) = await LuuTepAsync(audioFile, srtFile, null, huy);
-            string duongDanBanNhap = Path.Combine(_thuMucAudio, Path.ChangeExtension(tenFile, ".draft"));
+            string duongDanBanNhap = TaoDuongDanBanNhap(tenFile);
             try
             {
                 using FileStream tepBanNhap = new FileStream(duongDanBanNhap, FileMode.CreateNew);
@@ -81,7 +89,7 @@ namespace EnglishListeningSystem.Models
                 return null;
             }
 
-            string duongDan = Path.Combine(_thuMucAudio, Path.ChangeExtension(tenFile!, ".draft"));
+            string duongDan = TaoDuongDanBanNhap(tenFile!);
             if (!LaFileThuong(duongDan))
             {
                 return null;
@@ -107,8 +115,14 @@ namespace EnglishListeningSystem.Models
         {
             if (TenMp3HopLe(tenFile))
             {
-                XoaTep(Path.Combine(_thuMucAudio, Path.ChangeExtension(tenFile, ".draft")));
+                XoaTep(TaoDuongDanBanNhap(tenFile));
             }
+        }
+
+        private string TaoDuongDanBanNhap(string tenFile)
+        {
+            string tenBanNhap = Path.ChangeExtension(tenFile, ".draft");
+            return Path.Combine(_thuMucAudio, tenBanNhap);
         }
 
         public async Task<(string TenFile, List<CauChep> CacCau)> LuuTepAsync(
@@ -158,14 +172,23 @@ namespace EnglishListeningSystem.Models
                     cacCau = new List<CauChep>();
                 }
 
-                using Stream nguonAudio = audioFile == null ? File.OpenRead(audioHienTai!) : audioFile.OpenReadStream();
+                Stream tepNguon;
+                if (audioFile == null)
+                {
+                    tepNguon = File.OpenRead(audioHienTai!);
+                }
+                else
+                {
+                    tepNguon = audioFile.OpenReadStream();
+                }
+                using Stream nguonAudio = tepNguon;
                 byte[] dauFile = new byte[4];
                 int soByte = await nguonAudio.ReadAtLeastAsync(dauFile, dauFile.Length, false, huy);
-                bool coTheId3 = soByte == 4 && dauFile[0] == 'I' && dauFile[1] == 'D' && dauFile[2] == '3'
+                bool coTheId3 = dauFile[0] == 'I' && dauFile[1] == 'D' && dauFile[2] == '3'
                     && dauFile[3] >= 2 && dauFile[3] <= 4;
-                bool coKhungMp3 = soByte == 4 && dauFile[0] == 0xff && (dauFile[1] & 0xe6) == 0xe2
+                bool coKhungMp3 = dauFile[0] == 0xff && (dauFile[1] & 0xe6) == 0xe2
                     && (dauFile[1] & 0x18) != 0x08 && (dauFile[2] & 0xf0) != 0xf0 && (dauFile[2] & 0x0c) != 0x0c;
-                if (!coTheId3 && !coKhungMp3)
+                if (soByte != dauFile.Length || (!coTheId3 && !coKhungMp3))
                 {
                     throw new InvalidDataException("The selected audio file is not a recognized MP3.");
                 }
@@ -243,12 +266,14 @@ namespace EnglishListeningSystem.Models
 
                 int dongDau = viTri + 1;
                 if (!int.TryParse(cacDong[viTri].Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out int thuTu)
-                    || thuTu < 1 || !cacSoThuTu.Add(thuTu) || ++viTri >= cacDong.Length)
+                    || thuTu < 1 || !cacSoThuTu.Add(thuTu) || viTri + 1 >= cacDong.Length)
                 {
                     throw new InvalidDataException($"Invalid or duplicate subtitle number at line {dongDau}.");
                 }
 
-                string[] mocThoiGian = cacDong[viTri++].Split("-->", StringSplitOptions.TrimEntries);
+                viTri++;
+                string[] mocThoiGian = cacDong[viTri].Split("-->", StringSplitOptions.TrimEntries);
+                viTri++;
                 if (mocThoiGian.Length != 2 || !DocMocThoiGian(mocThoiGian[0], out double batDau)
                     || !DocMocThoiGian(mocThoiGian[1], out double ketThuc) || ketThuc <= batDau)
                 {
@@ -258,7 +283,8 @@ namespace EnglishListeningSystem.Models
                 List<string> noiDung = new List<string>();
                 while (viTri < cacDong.Length && !string.IsNullOrWhiteSpace(cacDong[viTri]))
                 {
-                    noiDung.Add(cacDong[viTri++].Trim());
+                    noiDung.Add(cacDong[viTri].Trim());
+                    viTri++;
                 }
 
                 string noiDungChuan = string.Join(" ", noiDung);
@@ -366,14 +392,14 @@ namespace EnglishListeningSystem.Models
                     i++;
                 }
 
-                string doan = noiDung[dauDoan..(i + 1)].Trim();
+                string doan = noiDung.Substring(dauDoan, i + 1 - dauDoan).Trim();
                 cacDoan.Add(doan);
                 dauDoan = i + 1;
             }
 
             if (dauDoan < noiDung.Length)
             {
-                cacDoan.Add(noiDung[dauDoan..].Trim());
+                cacDoan.Add(noiDung.Substring(dauDoan).Trim());
             }
 
             return cacDoan;

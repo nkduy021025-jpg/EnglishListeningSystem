@@ -43,18 +43,45 @@ namespace EnglishListeningSystem.Controllers
             // Thống kê toàn bộ tài khoản trước khi lọc danh sách hiển thị.
             IQueryable<TaiKhoan> dsTaiKhoan = _context.TaiKhoans.AsNoTracking()
                 .Where(t => t.VaiTro.ToLower() != "admin");
-            var thongKeTaiKhoan = await dsTaiKhoan
+            List<ThongKeNhomTaiKhoan> thongKeTaiKhoan = await dsTaiKhoan
                 .GroupBy(t => new { VaiTro = t.VaiTro.ToLower(), t.TrangThaiTK })
-                .Select(nhom => new { nhom.Key.VaiTro, nhom.Key.TrangThaiTK, SoLuong = nhom.Count() })
+                .Select(nhom => new ThongKeNhomTaiKhoan(nhom.Key.VaiTro, nhom.Key.TrangThaiTK, nhom.Count()))
                 .ToListAsync();
 
-            ViewBag.TongTaiKhoan = thongKeTaiKhoan.Sum(nhom => nhom.SoLuong);
-            ViewBag.TongHocVien = thongKeTaiKhoan.Where(nhom => nhom.VaiTro == "student").Sum(nhom => nhom.SoLuong);
-            ViewBag.TongGiangVien = thongKeTaiKhoan.Where(nhom => nhom.VaiTro == "instructor").Sum(nhom => nhom.SoLuong);
-            ViewBag.DangHoatDong = thongKeTaiKhoan.Where(nhom => nhom.TrangThaiTK).Sum(nhom => nhom.SoLuong);
-            ViewBag.DangBiKhoa = thongKeTaiKhoan.Where(nhom => !nhom.TrangThaiTK).Sum(nhom => nhom.SoLuong);
+            int tongTaiKhoan = 0;
+            int tongHocVien = 0;
+            int tongGiangVien = 0;
+            int dangHoatDong = 0;
 
-            roleFilter = (roleFilter ?? string.Empty).Trim();
+            foreach (ThongKeNhomTaiKhoan nhom in thongKeTaiKhoan)
+            {
+                tongTaiKhoan += nhom.SoLuong;
+                if (nhom.VaiTro == "student")
+                {
+                    tongHocVien += nhom.SoLuong;
+                }
+                else if (nhom.VaiTro == "instructor")
+                {
+                    tongGiangVien += nhom.SoLuong;
+                }
+
+                if (nhom.TrangThaiTK)
+                {
+                    dangHoatDong += nhom.SoLuong;
+                }
+            }
+
+            ViewBag.TongTaiKhoan = tongTaiKhoan;
+            ViewBag.TongHocVien = tongHocVien;
+            ViewBag.TongGiangVien = tongGiangVien;
+            ViewBag.DangHoatDong = dangHoatDong;
+            ViewBag.DangBiKhoa = tongTaiKhoan - dangHoatDong;
+
+            if (roleFilter != null)
+            {
+                roleFilter = roleFilter.Trim();
+            }
+
             if (string.Equals(roleFilter, "Student", StringComparison.OrdinalIgnoreCase))
             {
                 roleFilter = "Student";
@@ -70,7 +97,15 @@ namespace EnglishListeningSystem.Controllers
                 roleFilter = "All";
             }
 
-            searchTerm = (searchTerm ?? string.Empty).Trim();
+            if (searchTerm == null)
+            {
+                searchTerm = string.Empty;
+            }
+            else
+            {
+                searchTerm = searchTerm.Trim();
+            }
+
             if (searchTerm.Length > 0)
             {
                 string tuKhoa = searchTerm.ToLowerInvariant();
@@ -349,6 +384,20 @@ namespace EnglishListeningSystem.Controllers
                 roleFilter = Request.Query["roleFilter"].ToString(),
                 searchTerm = Request.Query["searchTerm"].ToString()
             });
+        }
+
+        private sealed class ThongKeNhomTaiKhoan
+        {
+            public ThongKeNhomTaiKhoan(string vaiTro, bool trangThaiTK, int soLuong)
+            {
+                VaiTro = vaiTro;
+                TrangThaiTK = trangThaiTK;
+                SoLuong = soLuong;
+            }
+
+            public string VaiTro { get; }
+            public bool TrangThaiTK { get; }
+            public int SoLuong { get; }
         }
     }
 }
