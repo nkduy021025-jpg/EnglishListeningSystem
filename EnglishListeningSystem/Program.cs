@@ -1,68 +1,87 @@
-using EnglishListeningSystem.Models;
-using Microsoft.AspNetCore.Authentication.Cookies;
-using Microsoft.AspNetCore.Authentication;
-using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
-var builder = WebApplication.CreateBuilder(args);
+using EnglishListeningSystem.Models;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.EntityFrameworkCore;
 
-// Add services to the container.
-builder.Services.AddControllersWithViews();
-builder.Services.AddDbContext<ApplicationDbContext>();
-builder.Services.AddSingleton<LuuTruYeuCauGiangVien>();
-builder.Services.AddSingleton<KhoAmThanhBaiHoc>();
-builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(options =>
+namespace EnglishListeningSystem
 {
-    options.LoginPath = "/Home/Index";
-    options.AccessDeniedPath = "/Home/AccessDenied";
-    options.Events.OnValidatePrincipal = async context =>
+    internal static class Program
     {
-        var principal = context.Principal;
-        if (principal == null)
+        public static void Main(string[] args)
         {
-            return;
+            WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
+            builder.Services.AddControllersWithViews();
+            builder.Services.AddDbContext<ApplicationDbContext>();
+            builder.Services.AddSingleton<LuuTruYeuCauGiangVien>();
+            builder.Services.AddSingleton<KhoAmThanhBaiHoc>();
+            builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+                .AddCookie(CauHinhCookie);
+
+            WebApplication app = builder.Build();
+            app.Services.GetRequiredService<KhoAmThanhBaiHoc>();
+
+            if (!app.Environment.IsDevelopment())
+            {
+                app.UseExceptionHandler("/Home/Error");
+                app.UseHsts();
+            }
+
+            app.UseHttpsRedirection();
+            app.UseRouting();
+            app.UseAuthentication();
+            app.UseAuthorization();
+            app.MapStaticAssets();
+
+            app.MapControllerRoute(
+                name: "default",
+                pattern: "{controller=Home}/{action=Index}/{id?}")
+                .WithStaticAssets();
+
+            app.Run();
         }
 
-        string vaiTro = (principal.FindFirstValue(ClaimTypes.Role) ?? string.Empty).ToLowerInvariant();
-        if (vaiTro != "student" && vaiTro != "instructor")
+        private static void CauHinhCookie(CookieAuthenticationOptions options)
         {
-            return;
+            options.LoginPath = "/Home/Index";
+            options.AccessDeniedPath = "/Home/AccessDenied";
+            options.Events.OnValidatePrincipal = KiemTraTrangThaiTaiKhoan;
         }
 
-        // Kiểm tra trạng thái tài khoản cho cả phiên học viên và giảng viên đang đăng nhập.
-        var db = context.HttpContext.RequestServices.GetRequiredService<ApplicationDbContext>();
-        var dangHoatDong = int.TryParse(principal.FindFirstValue(ClaimTypes.NameIdentifier), out var maTK)
-            && await db.TaiKhoans.AnyAsync(t => t.MaTK == maTK && t.TrangThaiTK
-                && t.VaiTro.ToLower() == vaiTro, context.HttpContext.RequestAborted);
-
-        if (!dangHoatDong)
+        // Kiểm tra cả phiên học viên hoặc giảng viên đã đăng nhập khi tài khoản bị khóa.
+        private static async Task KiemTraTrangThaiTaiKhoan(CookieValidatePrincipalContext context)
         {
-            context.RejectPrincipal();
-            await context.HttpContext.SignOutAsync(context.Scheme.Name);
-        }
-    };
-});
-var app = builder.Build();
-app.Services.GetRequiredService<KhoAmThanhBaiHoc>();
+            ClaimsPrincipal? principal = context.Principal;
+            if (principal == null)
+            {
+                return;
+            }
 
-// Configure the HTTP request pipeline.
-if (!app.Environment.IsDevelopment())
-{
-    app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
-    app.UseHsts();
+            string? vaiTro = principal.FindFirstValue(ClaimTypes.Role);
+            if (vaiTro == null)
+            {
+                return;
+            }
+
+            vaiTro = vaiTro.ToLowerInvariant();
+            if (vaiTro != "student" && vaiTro != "instructor")
+            {
+                return;
+            }
+
+            ApplicationDbContext db = context.HttpContext.RequestServices.GetRequiredService<ApplicationDbContext>();
+            bool dangHoatDong = false;
+            if (int.TryParse(principal.FindFirstValue(ClaimTypes.NameIdentifier), out int maTK))
+            {
+                dangHoatDong = await db.TaiKhoans.AnyAsync(t => t.MaTK == maTK && t.TrangThaiTK
+                    && t.VaiTro.ToLower() == vaiTro, context.HttpContext.RequestAborted);
+            }
+
+            if (!dangHoatDong)
+            {
+                context.RejectPrincipal();
+                await context.HttpContext.SignOutAsync(context.Scheme.Name);
+            }
+        }
+    }
 }
-
-app.UseHttpsRedirection();
-app.UseRouting();
-app.UseAuthentication();
-app.UseAuthorization();
-
-app.MapStaticAssets();
-
-app.MapControllerRoute(
-    name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
-    .WithStaticAssets();
-
-
-app.Run();
