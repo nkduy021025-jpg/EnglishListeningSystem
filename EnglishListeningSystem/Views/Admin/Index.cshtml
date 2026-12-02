@@ -111,7 +111,7 @@
         <div class="card shadow-sm">
             <div class="card-body">
                 <h2 class="h5 mb-3" id="tieuDeTaiKhoan">User Accounts</h2>
-                <form method="get" asp-action="Index" class="row g-2 align-items-end mb-3" aria-label="Filter accounts">
+                <form method="get" asp-action="Index" class="row g-2 align-items-end mb-3" aria-label="Filter accounts" data-check-input>
                     <div class="col-sm-4 col-lg-3">
                         <label class="form-label" for="accountRoleFilter">Role</label>
                         <select class="form-select" name="roleFilter" id="accountRoleFilter">
@@ -123,7 +123,7 @@
                     <div class="col-sm">
                         <label class="form-label" for="accountSearch">Search accounts</label>
                         <input class="form-control" type="search" name="searchTerm" id="accountSearch" value="@searchTerm"
-                               placeholder="Username, full name, or email" />
+                               maxlength="@QuyTacNhapLieu.GioiHanTimKiem" placeholder="Username, full name, or email" />
                     </div>
                     <div class="col-sm-auto">
                         <button type="submit" class="btn btn-primary">

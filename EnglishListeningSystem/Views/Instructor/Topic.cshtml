@@ -107,7 +107,7 @@ else
 {
     <div class="modal fade" id="modalAddLesson" tabindex="-1" aria-labelledby="modalAddLessonLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-            <form class="modal-content" asp-action="PrepareAddLesson" method="post" enctype="multipart/form-data">
+            <form class="modal-content" asp-action="PrepareAddLesson" method="post" enctype="multipart/form-data" data-check-input>
                 <div class="modal-header">
                     <h2 class="modal-title fs-5" id="modalAddLessonLabel">Add New Lesson</h2>
                     <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -115,7 +115,8 @@ else
                 <div class="modal-body">
                     <div class="mb-3">
                         <label class="form-label" for="them-ten">Lesson Title</label>
-                        <input class="form-control" id="them-ten" name="tenBH" maxlength="200" required />
+                        <input class="form-control" id="them-ten" name="tenBH" minlength="3"
+                               maxlength="@QuyTacNhapLieu.GioiHanTenBaiHoc" data-trim-value required />
                     </div>
                     <div class="row g-3 mb-3">
                         <div class="col-sm-7">
@@ -136,12 +137,14 @@ else
                     <div class="mb-3">
                         <label class="form-label" for="them-audio-file">Audio File</label>
                         <input class="form-control" type="file" id="them-audio-file" name="audioFile" accept=".mp3"
+                               data-max-bytes="@KhoAmThanhBaiHoc.GioiHanMp3" data-file-error="Choose a non-empty MP3 file up to 50 MB."
                                aria-describedby="them-audio-limit" required />
                         <div class="form-text" id="them-audio-limit">MP3, up to 50 MB.</div>
                     </div>
                     <div>
                         <label class="form-label" for="them-srt-file">SRT File</label>
                         <input class="form-control" type="file" id="them-srt-file" name="srtFile" accept=".srt"
+                               data-max-bytes="@KhoAmThanhBaiHoc.GioiHanSrt" data-file-error="Choose a non-empty SRT file up to 1 MB."
                                aria-describedby="them-srt-limit" required />
                         <div class="form-text" id="them-srt-limit">SRT, up to 1 MB.</div>
                     </div>

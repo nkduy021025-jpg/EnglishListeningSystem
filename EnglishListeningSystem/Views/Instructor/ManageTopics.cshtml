@@ -68,7 +68,7 @@
 
 <div class="modal fade" id="modalAddTopic" tabindex="-1" aria-labelledby="addTopicTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <form class="modal-content" asp-controller="Instructor" asp-action="AddTopic" method="post">
+        <form class="modal-content" asp-controller="Instructor" asp-action="AddTopic" method="post" data-check-input>
             <div class="modal-header">
                 <h2 class="modal-title fs-5" id="addTopicTitle">Add Topic</h2>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -76,7 +76,8 @@
             <div class="modal-body">
                 <div class="mb-3">
                     <label class="form-label" for="addTenDM">Topic Name</label>
-                    <input type="text" class="form-control" name="tenDM" id="addTenDM" maxlength="100" required />
+                    <input type="text" class="form-control" name="tenDM" id="addTenDM" minlength="3"
+                           maxlength="@QuyTacNhapLieu.GioiHanTenChuDe" data-trim-value required />
                 </div>
                 <label class="form-label" for="addMoTa">Description</label>
                 <textarea class="form-control" name="moTa" id="addMoTa" rows="3"></textarea>
@@ -91,7 +92,7 @@
 
 <div class="modal fade" id="modalEditTopic" tabindex="-1" aria-labelledby="editTopicTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <form class="modal-content" asp-controller="Instructor" asp-action="EditTopic" method="post">
+        <form class="modal-content" asp-controller="Instructor" asp-action="EditTopic" method="post" data-check-input>
             <div class="modal-header">
                 <h2 class="modal-title fs-5" id="editTopicTitle">Edit Topic</h2>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -100,7 +101,8 @@
                 <input type="hidden" name="maDM" id="editMaDM" />
                 <div class="mb-3">
                     <label class="form-label" for="editTenDM">Topic Name</label>
-                    <input type="text" class="form-control" name="tenDM" id="editTenDM" maxlength="100" required />
+                    <input type="text" class="form-control" name="tenDM" id="editTenDM" minlength="3"
+                           maxlength="@QuyTacNhapLieu.GioiHanTenChuDe" data-trim-value required />
                 </div>
                 <label class="form-label" for="editMoTa">Description</label>
                 <textarea class="form-control" name="moTa" id="editMoTa" rows="3"></textarea>

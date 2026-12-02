@@ -36,7 +36,7 @@
     }
 
     function kiemTraDanhGia(event) {
-        if (Number(rating.value) === 0) {
+        if (!/^[1-5]$/.test(rating.value)) {
             event.preventDefault();
             error.hidden = false;
             stars[0].focus();

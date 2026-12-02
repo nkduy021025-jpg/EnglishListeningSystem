@@ -9,7 +9,7 @@ namespace EnglishListeningSystem.Models
         public const long GioiHanMp3 = 50 * 1024 * 1024;
         public const long GioiHanSrt = 1024 * 1024;
         public const long GioiHanYeuCau = GioiHanMp3 + GioiHanSrt + 64 * 1024;
-        public const int GioiHanTranscript = 2000;
+        public const int GioiHanTranscript = 1000;
         private const int GioiHanSoCau = 32_768;
         // Trang xác nhận gửi bốn trường cho mỗi câu đã tách.
         public const int GioiHanTruongXacNhan = GioiHanSoCau * 4 + 8;
@@ -265,8 +265,8 @@ namespace EnglishListeningSystem.Models
                 }
 
                 int dongDau = viTri + 1;
-                if (!int.TryParse(cacDong[viTri].Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out int thuTu)
-                    || thuTu < 1 || !cacSoThuTu.Add(thuTu) || viTri + 1 >= cacDong.Length)
+                if (!QuyTacNhapLieu.ThuDocSoNguyenDuong(cacDong[viTri].Trim(), out int thuTu)
+                    || !cacSoThuTu.Add(thuTu) || viTri + 1 >= cacDong.Length)
                 {
                     throw new InvalidDataException($"Invalid or duplicate subtitle number at line {dongDau}.");
                 }
@@ -275,9 +275,10 @@ namespace EnglishListeningSystem.Models
                 string[] mocThoiGian = cacDong[viTri].Split("-->", StringSplitOptions.TrimEntries);
                 viTri++;
                 if (mocThoiGian.Length != 2 || !DocMocThoiGian(mocThoiGian[0], out double batDau)
-                    || !DocMocThoiGian(mocThoiGian[1], out double ketThuc) || ketThuc <= batDau)
+                    || !DocMocThoiGian(mocThoiGian[1], out double ketThuc)
+                    || !QuyTacNhapLieu.KhoangThoiGianHopLe(batDau, ketThuc))
                 {
-                    throw new InvalidDataException($"Invalid subtitle time range at line {dongDau + 1}.");
+                    throw new InvalidDataException($"Invalid subtitle time range at line {dongDau + 1}. Use HH:mm:ss,fff and enter an end time after the start.");
                 }
 
                 List<string> noiDung = new List<string>();
@@ -288,7 +289,7 @@ namespace EnglishListeningSystem.Models
                 }
 
                 string noiDungChuan = string.Join(" ", noiDung);
-                if (noiDungChuan.Length == 0 || noiDungChuan.Contains('\0') || noiDungChuan.Contains('\uFFFD'))
+                if (string.IsNullOrWhiteSpace(noiDungChuan) || !QuyTacNhapLieu.LaVanBanHopLe(noiDungChuan))
                 {
                     throw new InvalidDataException($"Invalid subtitle text in entry {thuTu}.");
                 }
@@ -410,7 +411,12 @@ namespace EnglishListeningSystem.Models
             string noiDungChuan = ThemDauChamCuoiCau(noiDung);
             if (noiDungChuan.Length > GioiHanTranscript)
             {
-                throw new InvalidDataException($"Subtitle sentence {cacCau.Count + 1} exceeds the 2,000 character limit.");
+                throw new InvalidDataException($"Subtitle sentence {cacCau.Count + 1} exceeds the 1,000 character limit, including the final period.");
+            }
+
+            if (!QuyTacNhapLieu.KhoangThoiGianHopLe(batDau, ketThuc))
+            {
+                throw new InvalidDataException($"Subtitle sentence {cacCau.Count + 1} must start at or after zero and end after it starts.");
             }
 
             if (cacCau.Count >= GioiHanSoCau)
@@ -441,13 +447,11 @@ namespace EnglishListeningSystem.Models
         private static bool DocMocThoiGian(string moc, out double soGiay)
         {
             soGiay = 0;
-            string[] phan = moc.Split(':', ',');
-            if (phan.Length != 4 || phan[0].Length != 2 || phan[1].Length != 2
-                || phan[2].Length != 2 || phan[3].Length != 3
-                || !int.TryParse(phan[0], NumberStyles.None, CultureInfo.InvariantCulture, out int gio)
-                || !int.TryParse(phan[1], NumberStyles.None, CultureInfo.InvariantCulture, out int phut)
-                || !int.TryParse(phan[2], NumberStyles.None, CultureInfo.InvariantCulture, out int giay)
-                || !int.TryParse(phan[3], NumberStyles.None, CultureInfo.InvariantCulture, out int miliGiay)
+            if (moc.Length != 12 || moc[2] != ':' || moc[5] != ':' || moc[8] != ',' || moc.Contains('\0')
+                || !int.TryParse(moc.AsSpan(0, 2), NumberStyles.None, CultureInfo.InvariantCulture, out int gio)
+                || !int.TryParse(moc.AsSpan(3, 2), NumberStyles.None, CultureInfo.InvariantCulture, out int phut)
+                || !int.TryParse(moc.AsSpan(6, 2), NumberStyles.None, CultureInfo.InvariantCulture, out int giay)
+                || !int.TryParse(moc.AsSpan(9, 3), NumberStyles.None, CultureInfo.InvariantCulture, out int miliGiay)
                 || phut > 59 || giay > 59)
             {
                 return false;
@@ -462,7 +466,7 @@ namespace EnglishListeningSystem.Models
             return File.Exists(duongDan) && !LaLienKet(Path.GetDirectoryName(duongDan)!) && !LaLienKet(duongDan);
         }
 
-        private static bool TenMp3HopLe(string? tenFile)
+        public static bool TenMp3HopLe(string? tenFile)
         {
             return !string.IsNullOrWhiteSpace(tenFile) && tenFile.Length <= 255
                 && tenFile.IndexOfAny(Path.GetInvalidFileNameChars()) < 0

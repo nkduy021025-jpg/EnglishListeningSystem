@@ -274,8 +274,18 @@
         if (pending) {
             return;
         }
-        if (!answer.value.trim()) {
+        var maCauGui = form.elements.maCau.value;
+        if (!/^[0-9]+$/.test(maCauGui) || Number(maCauGui) < 1 || Number(maCauGui) > 2147483647) {
+            paintResult("This sentence has an invalid identifier. Reload the lesson and try again.", false, []);
+            return;
+        }
+        if (answer.value.trim().length === 0) {
             paintResult("Enter what you hear before checking your answer.", false, []);
+            answer.focus();
+            return;
+        }
+        if (answer.value.length > answer.maxLength || /[\u0000\uFFFD]/u.test(answer.value)) {
+            paintResult("Enter a valid transcript of up to " + answer.maxLength + " characters.", false, []);
             answer.focus();
             return;
         }
@@ -369,6 +379,7 @@
     });
     btnNext.addEventListener("click", nextSentence);
     reveal.addEventListener("click", toggleTranscript);
+    form.noValidate = true;
     form.addEventListener("submit", checkTranscript);
     updateNavigation();
 })();

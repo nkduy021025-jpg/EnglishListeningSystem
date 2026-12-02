@@ -80,7 +80,7 @@
                     <h5 class="modal-title" id="loginModalLabel">Login</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <form method="post" asp-action="Login" asp-controller="Account">
+                <form method="post" asp-action="Login" asp-controller="Account" data-check-input>
                     <div class="modal-body">
                     
                         @if (loginError != null)
@@ -93,11 +93,14 @@
                         }
                         <div class="mb-3">
                             <label for="EmailOrUsername" class="col-form-label">Username or Email</label>
-                            <input type="text" class="form-control" id="EmailOrUsername" name="EmailOrUsername" value="@lastUsername" />
+                            <input type="text" class="form-control" id="EmailOrUsername" name="EmailOrUsername" value="@lastUsername"
+                                   autocomplete="username" minlength="4" maxlength="150" data-username-or-email
+                                   data-username-pattern="@QuyTacNhapLieu.MauTenDangNhap" data-email-pattern="@QuyTacNhapLieu.MauEmail" required />
                         </div>
                         <div class="mb-3">
                             <label for="Password" class="col-form-label">Password</label>
-                            <input type="password" class="form-control" id="Password" name="Password" />
+                            <input type="password" class="form-control" id="Password" name="Password"
+                                   autocomplete="current-password" minlength="6" maxlength="100" required />
                         </div>
                         <div class="form-check">
                             <input class="form-check-input" type="checkbox" name="RememberMe" id="RememberMeCheck" value="true" />
@@ -119,7 +122,7 @@
     </div>
     <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-scrollable">
-            <form id="registerForm" class="modal-content" method="post" asp-action="Register" asp-controller="Account">
+            <form id="registerForm" class="modal-content" method="post" asp-action="Register" asp-controller="Account" data-check-input>
                 <div class="modal-header">
                     <h5 class="modal-title" id="registerModalLabel">Register</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -141,24 +144,30 @@
                     </div>
                     <div class="mb-3">
                         <label for="HoTen" class="col-form-label">Full Name</label>
-                        <input type="text" class="form-control" id="HoTen" name="HoTen" value="@TempData["RegHoTen"]" required />
+                        <input type="text" class="form-control" id="HoTen" name="HoTen" value="@TempData["RegHoTen"]"
+                               autocomplete="name" minlength="2" maxlength="100" pattern="@QuyTacNhapLieu.MauHoTen"
+                               title="Use only letters and spaces in your full name." data-trim-value required />
                     </div>
                     <div class="mb-3">
                         <label for="Username" class="col-form-label">Username</label>
-                        <input type="text" class="form-control" id="Username" name="Username" value="@TempData["RegUsername"]" required />
+                        <input type="text" class="form-control" id="Username" name="Username" value="@TempData["RegUsername"]"
+                               autocomplete="username" minlength="4" maxlength="50" pattern="@QuyTacNhapLieu.MauTenDangNhap"
+                               title="Use only letters A–Z, digits, underscores, and periods in your username." required />
                     </div>
                     <div class="mb-3">
                         <label for="Email" class="col-form-label">Email</label>
                         <input type="email" class="form-control" id="Email" name="Email" value="@TempData["RegEmail"]"
-                               autocomplete="email" maxlength="150" required />
+                               autocomplete="email" maxlength="150" data-email-pattern="@QuyTacNhapLieu.MauEmail" required />
                     </div>
                     <div class="mb-3">
                         <label for="RegPassword" class="col-form-label">Password</label>
-                        <input type="password" class="form-control" id="RegPassword" name="Password" required />
+                        <input type="password" class="form-control" id="RegPassword" name="Password"
+                               autocomplete="new-password" minlength="6" maxlength="100" required />
                     </div>
                     <div class="mb-3">
                         <label for="ConfirmPassword" class="col-form-label">Confirm Password</label>
-                        <input type="password" class="form-control" id="ConfirmPassword" name="ConfirmPassword" required />
+                        <input type="password" class="form-control" id="ConfirmPassword" name="ConfirmPassword"
+                               autocomplete="new-password" minlength="6" maxlength="100" data-match-field="RegPassword" required />
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -203,6 +212,7 @@
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/form-validation.js" asp-append-version="true"></script>
     <script>
         function huyDangKy() {
             var formDangKy = document.getElementById("registerForm");

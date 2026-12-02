@@ -71,7 +71,7 @@ namespace EnglishListeningSystem
 
             ApplicationDbContext db = context.HttpContext.RequestServices.GetRequiredService<ApplicationDbContext>();
             bool dangHoatDong = false;
-            if (int.TryParse(principal.FindFirstValue(ClaimTypes.NameIdentifier), out int maTK))
+            if (QuyTacNhapLieu.ThuDocSoNguyenDuong(principal.FindFirstValue(ClaimTypes.NameIdentifier), out int maTK))
             {
                 dangHoatDong = await db.TaiKhoans.AnyAsync(t => t.MaTK == maTK && t.TrangThaiTK
                     && t.VaiTro.ToLower() == vaiTro, context.HttpContext.RequestAborted);

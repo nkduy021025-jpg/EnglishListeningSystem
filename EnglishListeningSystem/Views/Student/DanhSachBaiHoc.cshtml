@@ -19,10 +19,10 @@
 
 <div class="lesson-toolbar">
     <h1 class="student-title">@Model.CategoryName</h1>
-    <form class="lesson-filters" asp-action="Baihoc" method="get" role="search">
+    <form class="lesson-filters" asp-action="Baihoc" method="get" role="search" data-check-input>
         <input type="hidden" name="id" value="@Model.CategoryId" />
         <input class="form-control" type="search" name="search" value="@Model.Search"
-               placeholder="Lesson Title" aria-label="Search by lesson title" />
+               maxlength="@QuyTacNhapLieu.GioiHanTimKiem" placeholder="Lesson Title" aria-label="Search by lesson title" />
         <select class="form-select" name="level" aria-label="Level">
             <option value="">All Levels</option>
             @foreach (string level in Model.Levels)

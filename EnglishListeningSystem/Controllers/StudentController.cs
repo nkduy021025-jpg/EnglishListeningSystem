@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
 using System.Data;
+using System.ComponentModel.DataAnnotations;
 using System.Security.Claims;
 
 namespace EnglishListeningSystem.Controllers
@@ -148,6 +149,22 @@ namespace EnglishListeningSystem.Controllers
 
         public async Task<IActionResult> DanhSachBaiHoc(int id, string? search, string? level)
         {
+            if (!ModelState.IsValid || id < 1)
+            {
+                return BadRequest("Choose a valid topic.");
+            }
+
+            search = search?.Trim() ?? string.Empty;
+            level = level?.Trim() ?? string.Empty;
+            if (search.Length > QuyTacNhapLieu.GioiHanTimKiem || !QuyTacNhapLieu.LaVanBanHopLe(search))
+            {
+                return BadRequest("Enter a valid search term of up to 150 characters.");
+            }
+            if (level.Length > 0 && !QuyTacNhapLieu.LaCapDo(level))
+            {
+                return BadRequest("Select Beginner, Intermediate, or Advanced.");
+            }
+
             DanhMuc? danhMuc = await _context.DanhMucs
                 .AsNoTracking()
                 .Include(item => item.BaiHocs)
@@ -159,26 +176,9 @@ namespace EnglishListeningSystem.Controllers
                 return NotFound();
             }
 
-            if (search == null)
-            {
-                search = string.Empty;
-            }
-            else
-            {
-                search = search.Trim();
-            }
-            if (level == null)
-            {
-                level = string.Empty;
-            }
-            else
-            {
-                level = level.Trim();
-            }
-
             IEnumerable<string> capDoCuaCacBai = danhMuc.BaiHocs.Select(bh => bh.CapDo);
             string[] dsCapDo = capDoCuaCacBai
-                .Where(capDo => !string.IsNullOrWhiteSpace(capDo))
+                .Where(QuyTacNhapLieu.LaCapDo)
                 .Distinct(StringComparer.OrdinalIgnoreCase)
                 .OrderBy(capDo => capDo, StringComparer.OrdinalIgnoreCase)
                 .ToArray();
@@ -221,6 +221,11 @@ namespace EnglishListeningSystem.Controllers
         [HttpGet]
         public async Task<IActionResult> Lesson(int id, int thuTu = 1)
         {
+            if (!ModelState.IsValid || id < 1 || thuTu < 1)
+            {
+                return BadRequest("Choose a valid lesson and sentence position.");
+            }
+
             IQueryable<BaiHoc> baiHocHienThi = _context.BaiHocs.AsNoTracking()
                 .Where(bh => bh.MaBH == id && bh.MaDMNavigation.TrangThaiHienThi)
                 .Include(bh => bh.MaDMNavigation)
@@ -312,6 +317,11 @@ namespace EnglishListeningSystem.Controllers
         [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
         public async Task<IActionResult> PhatAudio(int maBH)
         {
+            if (!ModelState.IsValid || maBH < 1)
+            {
+                return BadRequest("Choose a valid lesson.");
+            }
+
             string? tenFile = await _context.BaiHocs.AsNoTracking()
                 .Where(bh => bh.MaBH == maBH && bh.MaDMNavigation.TrangThaiHienThi)
                 .Select(bh => bh.AudioUrl)
@@ -329,6 +339,11 @@ namespace EnglishListeningSystem.Controllers
         [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
         public async Task<IActionResult> LayTranscriptCau(int maCau)
         {
+            if (!ModelState.IsValid || maCau < 1)
+            {
+                return BadRequest(new { message = "Choose a valid sentence." });
+            }
+
             if (!ThuLayMaTaiKhoan(out int maTK))
             {
                 return Forbid();
@@ -350,16 +365,23 @@ namespace EnglishListeningSystem.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [RequestSizeLimit(32 * 1024)]
-        public async Task<IActionResult> KiemTraTranscript(int maCau, string noiDungNhap)
+        public async Task<IActionResult> KiemTraTranscript(int maCau,
+            [Required(ErrorMessage = "Enter a transcript.")]
+            [StringLength(KhoAmThanhBaiHoc.GioiHanTranscript, ErrorMessage = "Enter a transcript of up to 1,000 characters.")]
+            string? noiDungNhap)
         {
             if (!ThuLayMaTaiKhoan(out int maTK))
             {
                 return Forbid();
             }
-            if (!ModelState.IsValid || string.IsNullOrWhiteSpace(noiDungNhap)
-                || noiDungNhap.Length > KhoAmThanhBaiHoc.GioiHanTranscript)
+            if (maCau < 1)
             {
-                return BadRequest(new { message = "Enter a transcript of up to 2,000 characters." });
+                return BadRequest(new { message = "Choose a valid sentence." });
+            }
+            if (!ModelState.IsValid || !QuyTacNhapLieu.DoDaiHopLe(noiDungNhap, 1, KhoAmThanhBaiHoc.GioiHanTranscript)
+                || !QuyTacNhapLieu.LaVanBanHopLe(noiDungNhap!))
+            {
+                return BadRequest(new { message = "Enter a valid transcript of up to 1,000 characters." });
             }
 
             int? maBH = await _context.CauCheps.AsNoTracking()
@@ -401,11 +423,15 @@ namespace EnglishListeningSystem.Controllers
                 return UnprocessableEntity(new { message = "This transcript is too long to check." });
             }
 
-            List<KetQuaTu> cacTu = ChamTranscript.SoSanh(cau.NoiDungChuan, noiDungNhap);
+            List<KetQuaTu> cacTu = ChamTranscript.SoSanh(cau.NoiDungChuan, noiDungNhap!);
             int soTuSai = cacTu.Count(tu => tu.Status != "correct");
             bool chinhXac = cacTu.Count > 0 && soTuSai == 0;
             IQueryable<LamBai> dsLanLam = _context.LamBais.Where(item => item.MaTK == maTK && item.MaCau == maCau);
             int? lanTruoc = await dsLanLam.MaxAsync(item => (int?)item.Lan);
+            if (lanTruoc == int.MaxValue || lanTruoc < 1)
+            {
+                return Conflict(new { message = "This attempt could not be recorded because the attempt count is out of range." });
+            }
             int lanLam = 1;
             if (lanTruoc.HasValue)
             {
@@ -435,6 +461,11 @@ namespace EnglishListeningSystem.Controllers
             int diemCong = 0;
             if (chinhXac && !daDung)
             {
+                if (taiKhoan.DiemTichLuy < 0 || taiKhoan.DiemTichLuy == int.MaxValue)
+                {
+                    return Conflict(new { message = "This attempt could not be recorded because the points total is out of range." });
+                }
+
                 soCauDaXong++;
                 diemCong = 1;
                 taiKhoan.DiemTichLuy += diemCong;
@@ -503,7 +534,7 @@ namespace EnglishListeningSystem.Controllers
             {
                 maTaiKhoan = User.FindFirstValue(ClaimTypes.NameIdentifier);
             }
-            return int.TryParse(maTaiKhoan, out maTK) && maTK > 0;
+            return QuyTacNhapLieu.ThuDocSoNguyenDuong(maTaiKhoan, out maTK);
         }
 
         private IQueryable<CauChep> TruyVanCauDaMo(int maTK)
@@ -552,11 +583,25 @@ namespace EnglishListeningSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DanhGiaBaiHoc(int maBH, int thuTu, int soSao, string? nhanXet)
+        public async Task<IActionResult> DanhGiaBaiHoc(int maBH, int thuTu,
+            [Range(1, 5, ErrorMessage = "Choose a rating from 1 to 5 stars.")] int soSao,
+            [StringLength(500, ErrorMessage = "Comments can be up to 500 characters.")] string? nhanXet)
         {
-            if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out int maTK) || maTK <= 0)
+            if (!ThuLayMaTaiKhoan(out int maTK))
             {
                 return Forbid();
+            }
+
+            if (maBH < 1 || thuTu < 1)
+            {
+                return BadRequest("Choose a valid lesson and sentence position.");
+            }
+
+            bool nhanXetKhongHopLe = nhanXet != null && (nhanXet.Length > 500 || !QuyTacNhapLieu.LaVanBanHopLe(nhanXet));
+            if (!ModelState.IsValid || soSao < 1 || soSao > 5 || nhanXetKhongHopLe)
+            {
+                TempData["DanhGiaError"] = "Choose a rating from 1 to 5 stars and enter a valid comment of up to 500 characters.";
+                return RedirectToAction(nameof(Lesson), new { id = maBH, thuTu });
             }
 
             bool baiHocHienThi = await _context.BaiHocs
@@ -564,13 +609,6 @@ namespace EnglishListeningSystem.Controllers
             if (baiHocHienThi == false)
             {
                 return NotFound();
-            }
-
-            bool nhanXetQuaDai = nhanXet != null && nhanXet.Length > 500;
-            if (soSao < 1 || soSao > 5 || nhanXetQuaDai)
-            {
-                TempData["DanhGiaError"] = "Choose a rating from 1 to 5 stars. Comments can be up to 500 characters.";
-                return RedirectToAction(nameof(Lesson), new { id = maBH, thuTu });
             }
 
             if (string.IsNullOrWhiteSpace(nhanXet))

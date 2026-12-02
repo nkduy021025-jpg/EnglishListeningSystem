@@ -1,3 +1,5 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace EnglishListeningSystem.Models
 {
     public partial class TaiKhoan
@@ -18,7 +20,10 @@ namespace EnglishListeningSystem.Models
         public string MatKhau { get; set; } = null!;
         public string HoTen { get; set; } = null!;
         public string? Email { get; set; }
+        [RegularExpression(QuyTacNhapLieu.MauVaiTro, ErrorMessage = "Choose Student, Instructor, or Admin.")]
         public string VaiTro { get; set; } = null!;
+
+        [Range(0, int.MaxValue, ErrorMessage = "Total points must be non-negative.")]
         public int DiemTichLuy { get; set; }
         public bool TrangThaiTK { get; set; }
 

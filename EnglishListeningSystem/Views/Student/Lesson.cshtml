@@ -198,7 +198,7 @@
             <p class="alert alert-danger" role="alert">@error</p>
         }
 
-        <form asp-action="DanhGiaBaiHoc" method="post" id="lesson-rating-form">
+        <form asp-action="DanhGiaBaiHoc" method="post" id="lesson-rating-form" data-check-input>
             <input type="hidden" name="maBH" value="@Model.MaBH" />
             <input type="hidden" name="thuTu" id="rating-sentence-position" value="@viTriCau" />
             <input type="hidden" name="soSao" value="@soSaoDaChon" />

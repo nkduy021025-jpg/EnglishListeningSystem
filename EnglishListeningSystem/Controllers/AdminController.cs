@@ -25,6 +25,19 @@ namespace EnglishListeningSystem.Controllers
         [HttpGet]
         public async Task<IActionResult> Index(string roleFilter = "All", string searchTerm = "")
         {
+            roleFilter = roleFilter?.Trim() ?? "All";
+            searchTerm = searchTerm?.Trim() ?? string.Empty;
+            if (roleFilter.Length > 0 && !string.Equals(roleFilter, "All", StringComparison.OrdinalIgnoreCase)
+                && !string.Equals(roleFilter, "Student", StringComparison.OrdinalIgnoreCase)
+                && !string.Equals(roleFilter, "Instructor", StringComparison.OrdinalIgnoreCase))
+            {
+                return BadRequest("Select All, Student, or Instructor.");
+            }
+            if (searchTerm.Length > QuyTacNhapLieu.GioiHanTimKiem || !QuyTacNhapLieu.LaVanBanHopLe(searchTerm))
+            {
+                return BadRequest("Enter a valid search term of up to 150 characters.");
+            }
+
             List<YeuCauGiangVien> dsChoDuyet = new List<YeuCauGiangVien>();
             try
             {
@@ -77,11 +90,6 @@ namespace EnglishListeningSystem.Controllers
             ViewBag.DangHoatDong = dangHoatDong;
             ViewBag.DangBiKhoa = tongTaiKhoan - dangHoatDong;
 
-            if (roleFilter != null)
-            {
-                roleFilter = roleFilter.Trim();
-            }
-
             if (string.Equals(roleFilter, "Student", StringComparison.OrdinalIgnoreCase))
             {
                 roleFilter = "Student";
@@ -95,15 +103,6 @@ namespace EnglishListeningSystem.Controllers
             else
             {
                 roleFilter = "All";
-            }
-
-            if (searchTerm == null)
-            {
-                searchTerm = string.Empty;
-            }
-            else
-            {
-                searchTerm = searchTerm.Trim();
             }
 
             if (searchTerm.Length > 0)
@@ -159,6 +158,12 @@ namespace EnglishListeningSystem.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DuyetGiangVien(string id)
         {
+            if (!ModelState.IsValid || !Guid.TryParseExact(id, "D", out Guid maYeuCau) || maYeuCau == Guid.Empty)
+            {
+                TempData["ErrorMessage"] = "Choose a valid instructor request.";
+                return RedirectToAction(nameof(Index));
+            }
+
             bool taiKhoanDaLuu = false;
             try
             {
@@ -168,6 +173,19 @@ namespace EnglishListeningSystem.Controllers
                 if (yeuCau == null)
                 {
                     TempData["ErrorMessage"] = "This pending instructor request could not be found.";
+                    return RedirectToAction(nameof(Index));
+                }
+
+                if (!QuyTacNhapLieu.NgayGhiNhanHopLe(yeuCau.NgayGui, DateTime.Now)
+                    || !QuyTacNhapLieu.DoDaiHopLe(yeuCau.HoTen, 2, 100)
+                    || !QuyTacNhapLieu.KhopDinhDang(yeuCau.HoTen, QuyTacNhapLieu.MauHoTen)
+                    || !QuyTacNhapLieu.DoDaiHopLe(yeuCau.TenDangNhap, 4, 50)
+                    || !QuyTacNhapLieu.KhopDinhDang(yeuCau.TenDangNhap, QuyTacNhapLieu.MauTenDangNhap)
+                    || !QuyTacNhapLieu.DoDaiHopLe(yeuCau.Email, 1, 150)
+                    || !QuyTacNhapLieu.KhopDinhDang(yeuCau.Email, QuyTacNhapLieu.MauEmail)
+                    || !QuyTacNhapLieu.DoDaiHopLe(yeuCau.MatKhauDaBam, 1, 255))
+                {
+                    TempData["ErrorMessage"] = "This instructor request contains invalid account details or an invalid submission date.";
                     return RedirectToAction(nameof(Index));
                 }
 
@@ -223,6 +241,12 @@ namespace EnglishListeningSystem.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> HuyYeuCauGiangVien(string id)
         {
+            if (!ModelState.IsValid || !Guid.TryParseExact(id, "D", out Guid maYeuCau) || maYeuCau == Guid.Empty)
+            {
+                TempData["ErrorMessage"] = "Choose a valid instructor request.";
+                return RedirectToAction(nameof(Index));
+            }
+
             try
             {
                 using FileStream khoa = await _luuTruYeuCau.KhoaGhiAsync();
@@ -261,6 +285,12 @@ namespace EnglishListeningSystem.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteAccount(int maTK)
         {
+            if (!ModelState.IsValid || maTK < 1)
+            {
+                TempData["ErrorMessage"] = "Choose a valid account.";
+                return QuayLaiDanhSachTaiKhoan();
+            }
+
             try
             {
                 await using IDbContextTransaction giaoDich = await _context.Database.BeginTransactionAsync(IsolationLevel.ReadCommitted);
@@ -342,6 +372,12 @@ namespace EnglishListeningSystem.Controllers
 
         private async Task<IActionResult> CapNhatTrangThai(int id, bool hoatDong)
         {
+            if (!ModelState.IsValid || id < 1)
+            {
+                TempData["ErrorMessage"] = "Choose a valid account.";
+                return QuayLaiDanhSachTaiKhoan();
+            }
+
             // Chỉ cho phép khóa hoặc mở khóa học viên và giảng viên.
             TaiKhoan? taiKhoan = await _context.TaiKhoans.FindAsync(id);
             if (taiKhoan == null || !LaVaiTroDuocQuanLy(taiKhoan.VaiTro))

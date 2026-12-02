@@ -1,9 +1,9 @@
 using System.Data;
 using System.Data.Common;
-using System.Globalization;
 using System.Security.Claims;
 using System.Text.Json;
 using EnglishListeningSystem.Models;
+using EnglishListeningSystem.Models.ViewModel;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -73,6 +73,12 @@ namespace EnglishListeningSystem.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteTopic(int maDM)
         {
+            if (!ModelState.IsValid || maDM < 1)
+            {
+                TempData["ErrorMessage"] = "Choose a valid topic.";
+                return RedirectToAction(nameof(ManageTopics));
+            }
+
             try
             {
                 await using IDbContextTransaction giaoDich =
@@ -111,6 +117,11 @@ namespace EnglishListeningSystem.Controllers
         [HttpGet]
         public async Task<IActionResult> Topic(int maDM, bool tuQuanLy = false)
         {
+            if (!ModelState.IsValid || maDM < 1)
+            {
+                return BadRequest("Choose a valid topic.");
+            }
+
             DanhMuc? danhMuc = await _context.DanhMucs.AsNoTracking()
                 .SingleOrDefaultAsync(dm => dm.MaDM == maDM);
             if (danhMuc == null)
@@ -139,10 +150,10 @@ namespace EnglishListeningSystem.Controllers
         [ValidateAntiForgeryToken]
         [RequestSizeLimit(KhoAmThanhBaiHoc.GioiHanYeuCau)]
         [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
-        public Task<IActionResult> ThemBaiHoc([Bind("TenBH,MaDM,CapDo")] BaiHoc model,
+        public Task<IActionResult> ThemBaiHoc(int maDM, string? tenBH, string? capDo,
             IFormFile? audioFile, IFormFile? srtFile)
         {
-            return PrepareAddLesson(model.MaDM, model.TenBH, model.CapDo, audioFile, srtFile);
+            return PrepareAddLesson(maDM, tenBH, capDo, audioFile, srtFile);
         }
 
         [Authorize(Roles = "Instructor")]
@@ -153,6 +164,19 @@ namespace EnglishListeningSystem.Controllers
         public async Task<IActionResult> PrepareAddLesson(int maDM, string? tenBH, string? capDo,
             IFormFile? audioFile, IFormFile? srtFile)
         {
+            if (!ModelState.IsValid || maDM < 1)
+            {
+                return BadRequest("Choose a valid topic.");
+            }
+
+            tenBH = tenBH?.Trim();
+            string? loiBaiHoc = KiemTraNoiDungBaiHoc(tenBH, capDo);
+            if (loiBaiHoc != null)
+            {
+                TempData["ErrorMessage"] = loiBaiHoc;
+                return RedirectToAction(nameof(Topic), new { maDM });
+            }
+
             DanhMuc? danhMuc = await _context.DanhMucs.AsNoTracking()
                 .SingleOrDefaultAsync(dm => dm.MaDM == maDM);
             if (danhMuc == null)
@@ -160,16 +184,9 @@ namespace EnglishListeningSystem.Controllers
                 return NotFound();
             }
 
-            if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out int maTK) || maTK < 1)
+            if (!QuyTacNhapLieu.ThuDocSoNguyenDuong(User.FindFirstValue(ClaimTypes.NameIdentifier), out int maTK))
             {
                 return Forbid();
-            }
-
-            if (!ModelState.IsValid || string.IsNullOrWhiteSpace(tenBH) || tenBH.Trim().Length > 200
-                || (capDo != "Beginner" && capDo != "Intermediate" && capDo != "Advanced"))
-            {
-                TempData["ErrorMessage"] = "Enter a lesson title of up to 200 characters and select a level.";
-                return RedirectToAction(nameof(Topic), new { maDM });
             }
 
             if (audioFile == null || srtFile == null)
@@ -178,7 +195,7 @@ namespace EnglishListeningSystem.Controllers
                 return RedirectToAction(nameof(Topic), new { maDM });
             }
 
-            InstructorLessonDraft banNhap = new InstructorLessonDraft(maTK, maDM, tenBH.Trim(), capDo);
+            InstructorLessonDraft banNhap = new InstructorLessonDraft(maTK, maDM, tenBH!, capDo!);
             try
             {
                 (string tenFile, List<CauChep> cacCau) = await _khoAmThanh.LuuBanNhapAsync(
@@ -202,6 +219,11 @@ namespace EnglishListeningSystem.Controllers
         [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
         public async Task<IActionResult> PhatAudioTam(string fileName)
         {
+            if (!KhoAmThanhBaiHoc.TenMp3HopLe(fileName))
+            {
+                return BadRequest("Choose a valid MP3 file.");
+            }
+
             try
             {
                 using FileStream? tepBanNhap = _khoAmThanh.MoBanNhap(fileName, chiDoc: true);
@@ -232,13 +254,24 @@ namespace EnglishListeningSystem.Controllers
         public async Task<IActionResult> ConfirmAddLesson(int maDM, string tenBH, string capDo, string audioUrl,
             IFormCollection form)
         {
+            if (!ModelState.IsValid || maDM < 1 || !KhoAmThanhBaiHoc.TenMp3HopLe(audioUrl))
+            {
+                return BadRequest("Choose a valid topic and lesson draft.");
+            }
+
+            string? loiBaiHoc = KiemTraNoiDungBaiHoc(tenBH, capDo);
+            if (loiBaiHoc != null)
+            {
+                return BadRequest(loiBaiHoc);
+            }
+
             try
             {
                 using (FileStream? tepBanNhap = _khoAmThanh.MoBanNhap(audioUrl))
                 {
                     if (tepBanNhap == null || tepBanNhap.Length == 0)
                     {
-                        bool coMaTaiKhoan = int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out int maTK);
+                        bool coMaTaiKhoan = QuyTacNhapLieu.ThuDocSoNguyenDuong(User.FindFirstValue(ClaimTypes.NameIdentifier), out int maTK);
                         if (coMaTaiKhoan && await _context.BaiHocs.AnyAsync(bh =>
                             bh.AudioUrl == audioUrl && bh.MaDM == maDM && bh.MaTK == maTK))
                         {
@@ -257,7 +290,7 @@ namespace EnglishListeningSystem.Controllers
 
                     if (banNhap.MaDM != maDM || banNhap.TenBH != tenBH || banNhap.CapDo != capDo)
                     {
-                        return BadRequest();
+                        return BadRequest("The topic, title, or level does not match this lesson draft.");
                     }
 
                     // Nếu yêu cầu trước đã ghi MySQL, không tạo bài học lần nữa.
@@ -281,13 +314,13 @@ namespace EnglishListeningSystem.Controllers
                         InstructorLessonReview model = new InstructorLessonReview(banNhap, danhMuc.TenDM, audioUrl, cacCau);
                         if (!DungMocTranscript(cacCau, form))
                         {
-                            ViewData["ReviewError"] = "The subtitle segments have changed. Review the clips below before confirming again.";
+                            ViewData["ReviewError"] = "Each subtitle must keep its original order and time range. The start time must be non-negative and earlier than the end time.";
                             return View("AddLesson", model);
                         }
 
                         if (!CapNhatTranscript(cacCau, form))
                         {
-                            ViewData["ReviewError"] = "Enter a transcript of up to 2,000 characters, including the final period, for every question.";
+                            ViewData["ReviewError"] = "Enter a transcript of up to 1,000 characters, including the final period, for every question.";
                             return View("AddLesson", model);
                         }
 
@@ -336,6 +369,11 @@ namespace EnglishListeningSystem.Controllers
         [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
         public IActionResult CancelAddLesson(int maDM, string audioUrl)
         {
+            if (!ModelState.IsValid || maDM < 1 || !KhoAmThanhBaiHoc.TenMp3HopLe(audioUrl))
+            {
+                return BadRequest("Choose a valid topic and lesson draft.");
+            }
+
             ViewData["MaDM"] = maDM;
             return View(model: audioUrl);
         }
@@ -346,6 +384,11 @@ namespace EnglishListeningSystem.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> HuyBanNhap(int maDM, string audioUrl)
         {
+            if (!ModelState.IsValid || maDM < 1 || !KhoAmThanhBaiHoc.TenMp3HopLe(audioUrl))
+            {
+                return BadRequest("Choose a valid topic and lesson draft.");
+            }
+
             try
             {
                 using (FileStream? tepBanNhap = _khoAmThanh.MoBanNhap(audioUrl))
@@ -386,11 +429,21 @@ namespace EnglishListeningSystem.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [RequestSizeLimit(KhoAmThanhBaiHoc.GioiHanYeuCau)]
-        public async Task<IActionResult> SuaBaiHoc([Bind("MaBH,TenBH,MaDM,CapDo")] BaiHoc model,
+        public async Task<IActionResult> SuaBaiHoc(InstructorLessonInput model,
             IFormFile? audioFile, IFormFile? srtFile)
         {
             int maBH = model.MaBH;
-            string? loi = await KiemTraBaiHoc(model);
+            if (maBH < 1)
+            {
+                return BadRequest("Choose a valid lesson.");
+            }
+
+            string? tenBH = model.TenBH?.Trim();
+            string? loi = KiemTraNoiDungBaiHoc(tenBH, model.CapDo);
+            if (loi == null && (!ModelState.IsValid || !await _context.DanhMucs.AnyAsync(dm => dm.MaDM == model.MaDM)))
+            {
+                loi = "Choose an existing topic and check the lesson details.";
+            }
             if (loi != null)
             {
                 TempData["ErrorMessage"] = loi;
@@ -449,9 +502,9 @@ namespace EnglishListeningSystem.Controllers
                     _context.CauCheps.AddRange(cacCau);
                 }
 
-                baiHoc.TenBH = model.TenBH.Trim();
+                baiHoc.TenBH = tenBH!;
                 baiHoc.MaDM = model.MaDM;
-                baiHoc.CapDo = model.CapDo.Trim();
+                baiHoc.CapDo = model.CapDo!;
                 if (fileDaTai != null)
                 {
                     baiHoc.AudioUrl = fileDaTai;
@@ -489,6 +542,11 @@ namespace EnglishListeningSystem.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> XoaBaiHoc(int id, int? maDM)
         {
+            if (!ModelState.IsValid || id < 1 || maDM < 1)
+            {
+                return BadRequest("Choose a valid lesson and topic.");
+            }
+
             IQueryable<BaiHoc> baiHocTheoMa = _context.BaiHocs.Where(bh => bh.MaBH == id);
             if (maDM.HasValue)
             {
@@ -543,6 +601,11 @@ namespace EnglishListeningSystem.Controllers
         [HttpGet]
         public async Task<IActionResult> DanhSachCauHoi(int maBH)
         {
+            if (!ModelState.IsValid || maBH < 1)
+            {
+                return BadRequest("Choose a valid lesson.");
+            }
+
             BaiHoc? baiHoc = await _context.BaiHocs.AsNoTracking()
                 .FirstOrDefaultAsync(bh => bh.MaBH == maBH);
             if (baiHoc == null)
@@ -566,34 +629,39 @@ namespace EnglishListeningSystem.Controllers
         [Authorize(Roles = "Instructor")]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> SuaCauHoi([Bind("MaCau,MaBH,ThuTuCau,NoiDungChuan,ThoiGianBatDau,ThoiGianKetThuc,GoiY")] CauChep model)
+        public async Task<IActionResult> SuaCauHoi(InstructorQuestionInput model)
         {
+            if (model.MaCau < 1 || model.MaBH < 1)
+            {
+                return BadRequest("Choose a valid question and lesson.");
+            }
+
+            bool docDuocBatDau = QuyTacNhapLieu.ThuDocSoGiay(model.ThoiGianBatDau, out double batDau);
+            bool docDuocKetThuc = QuyTacNhapLieu.ThuDocSoGiay(model.ThoiGianKetThuc, out double ketThuc);
+            if (!docDuocBatDau || !docDuocKetThuc || !QuyTacNhapLieu.KhoangThoiGianHopLe(batDau, ketThuc))
+            {
+                TempData["ErrorMessage"] = "Enter times in seconds using a decimal point. Start time must be non-negative and earlier than end time.";
+                return RedirectToAction(nameof(DanhSachCauHoi), new { maBH = model.MaBH });
+            }
+
+            string noiDungChuan = KhoAmThanhBaiHoc.ThemDauChamCuoiCau(model.NoiDungChuan ?? string.Empty);
+            if (!ModelState.IsValid || model.ThuTuCau < 1 || !NoiDungCauHopLe(noiDungChuan)
+                || (model.GoiY != null && !QuyTacNhapLieu.LaVanBanHopLe(model.GoiY)))
+            {
+                TempData["ErrorMessage"] = "Enter a positive question order, a transcript of up to 1,000 characters, and an optional hint of up to 255 characters.";
+                return RedirectToAction(nameof(DanhSachCauHoi), new { maBH = model.MaBH });
+            }
+
             CauChep? cauHoi = await _context.CauCheps.FindAsync(model.MaCau);
             if (cauHoi == null || cauHoi.MaBH != model.MaBH)
             {
                 return NotFound();
             }
 
-            bool thoiGianHopLe = double.IsFinite(model.ThoiGianBatDau) && double.IsFinite(model.ThoiGianKetThuc)
-                && model.ThoiGianBatDau >= 0 && model.ThoiGianKetThuc > model.ThoiGianBatDau;
-            bool goiYQuaDai = model.GoiY != null && model.GoiY.Trim().Length > 255;
-            string noiDung = model.NoiDungChuan;
-            if (noiDung == null)
-            {
-                noiDung = string.Empty;
-            }
-            string noiDungChuan = KhoAmThanhBaiHoc.ThemDauChamCuoiCau(noiDung);
-            if (!ModelState.IsValid || model.ThuTuCau < 1 || !NoiDungCauHopLe(noiDungChuan)
-                || !thoiGianHopLe || goiYQuaDai)
-            {
-                TempData["ErrorMessage"] = "Check the question's order, answer, hint, and time range.";
-                return RedirectToAction(nameof(DanhSachCauHoi), new { maBH = model.MaBH });
-            }
-
             cauHoi.ThuTuCau = model.ThuTuCau;
             cauHoi.NoiDungChuan = noiDungChuan;
-            cauHoi.ThoiGianBatDau = model.ThoiGianBatDau;
-            cauHoi.ThoiGianKetThuc = model.ThoiGianKetThuc;
+            cauHoi.ThoiGianBatDau = batDau;
+            cauHoi.ThoiGianKetThuc = ketThuc;
             string? goiY = model.GoiY;
             if (goiY != null)
             {
@@ -618,6 +686,11 @@ namespace EnglishListeningSystem.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> XoaCauHoi(int id, int maBH)
         {
+            if (!ModelState.IsValid || id < 1 || maBH < 1)
+            {
+                return BadRequest("Choose a valid question and lesson.");
+            }
+
             IQueryable<CauChep> cauHoiTheoMa = _context.CauCheps.Where(cau => cau.MaCau == id && cau.MaBH == maBH);
             try
             {
@@ -645,6 +718,26 @@ namespace EnglishListeningSystem.Controllers
 
         private async Task<IActionResult> LuuChuDe(int? maDM, string? tenDM, string? moTa)
         {
+            if (!ModelState.IsValid || maDM < 1)
+            {
+                TempData["ErrorMessage"] = "Choose a valid topic.";
+                return RedirectToAction(nameof(ManageTopics));
+            }
+
+            string tenDaChuanHoa = tenDM?.Trim() ?? string.Empty;
+            if (!QuyTacNhapLieu.DoDaiHopLe(tenDaChuanHoa, 3, QuyTacNhapLieu.GioiHanTenChuDe)
+                || !QuyTacNhapLieu.LaVanBanHopLe(tenDaChuanHoa))
+            {
+                TempData["ErrorMessage"] = "Enter a valid topic name between 3 and 100 characters.";
+                return RedirectToAction(nameof(ManageTopics));
+            }
+
+            if (moTa != null && !QuyTacNhapLieu.LaVanBanHopLe(moTa))
+            {
+                TempData["ErrorMessage"] = "The description contains an invalid character.";
+                return RedirectToAction(nameof(ManageTopics));
+            }
+
             try
             {
                 // Kiểm tra trùng tên và lưu trong cùng giao dịch để tránh hai lượt ghi trùng.
@@ -665,22 +758,6 @@ namespace EnglishListeningSystem.Controllers
                 else
                 {
                     dm = new DanhMuc();
-                }
-
-                string tenDaChuanHoa = string.Empty;
-                if (tenDM != null)
-                {
-                    tenDaChuanHoa = tenDM.Trim();
-                }
-                if (string.IsNullOrWhiteSpace(tenDaChuanHoa))
-                {
-                    TempData["ErrorMessage"] = "Topic name cannot be empty!";
-                    return RedirectToAction(nameof(ManageTopics));
-                }
-                else if (tenDaChuanHoa.Length > 100)
-                {
-                    TempData["ErrorMessage"] = "Topic name cannot exceed 100 characters.";
-                    return RedirectToAction(nameof(ManageTopics));
                 }
 
                 IQueryable<DanhMuc> dsChuDeKhac = _context.DanhMucs.AsNoTracking();
@@ -733,13 +810,21 @@ namespace EnglishListeningSystem.Controllers
         private async Task<InstructorLessonDraft?> DocBanNhapCuaGiangVien(FileStream? tepBanNhap)
         {
             if (tepBanNhap == null || tepBanNhap.Length == 0
-                || !int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out int maTK) || maTK < 1)
+                || !QuyTacNhapLieu.ThuDocSoNguyenDuong(User.FindFirstValue(ClaimTypes.NameIdentifier), out int maTK))
             {
                 return null;
             }
 
-            InstructorLessonDraft? banNhap = await JsonSerializer.DeserializeAsync<InstructorLessonDraft>(
-                tepBanNhap, cancellationToken: HttpContext.RequestAborted);
+            InstructorLessonDraft? banNhap;
+            try
+            {
+                banNhap = await JsonSerializer.DeserializeAsync<InstructorLessonDraft>(
+                    tepBanNhap, cancellationToken: HttpContext.RequestAborted);
+            }
+            catch (JsonException)
+            {
+                return null;
+            }
             if (banNhap == null || banNhap.MaTK != maTK)
             {
                 return null;
@@ -758,18 +843,19 @@ namespace EnglishListeningSystem.Controllers
                 string thuTu = form[$"{tenTruong}.ThuTuCau"].ToString();
                 string batDau = form[$"{tenTruong}.ThoiGianBatDau"].ToString();
                 string ketThuc = form[$"{tenTruong}.ThoiGianKetThuc"].ToString();
-                if (!int.TryParse(thuTu, NumberStyles.None, CultureInfo.InvariantCulture, out int soThuTu)
+                if (!QuyTacNhapLieu.ThuDocSoNguyenDuong(thuTu, out int soThuTu)
                     || soThuTu != cau.ThuTuCau
-                    || !double.TryParse(batDau, NumberStyles.Float, CultureInfo.InvariantCulture, out double giayBatDau)
+                    || !QuyTacNhapLieu.ThuDocSoGiay(batDau, out double giayBatDau)
                     || giayBatDau != cau.ThoiGianBatDau
-                    || !double.TryParse(ketThuc, NumberStyles.Float, CultureInfo.InvariantCulture, out double giayKetThuc)
-                    || giayKetThuc != cau.ThoiGianKetThuc)
+                    || !QuyTacNhapLieu.ThuDocSoGiay(ketThuc, out double giayKetThuc)
+                    || giayKetThuc != cau.ThoiGianKetThuc
+                    || !QuyTacNhapLieu.KhoangThoiGianHopLe(giayBatDau, giayKetThuc))
                 {
                     return false;
                 }
             }
 
-            return !form.ContainsKey($"cauNghe[{cacCau.Count}].NoiDungChuan");
+            return form.Keys.Count(ten => ten.StartsWith("cauNghe[", StringComparison.OrdinalIgnoreCase)) == cacCau.Count * 4;
         }
 
         private static bool CapNhatTranscript(List<CauChep> cacCau, IFormCollection form)
@@ -798,21 +884,21 @@ namespace EnglishListeningSystem.Controllers
 
         private static bool NoiDungCauHopLe(string noiDung)
         {
-            return noiDung.Length > 0 && noiDung.Length <= KhoAmThanhBaiHoc.GioiHanTranscript
-                && !noiDung.Contains('\0') && !noiDung.Contains('\uFFFD');
+            return QuyTacNhapLieu.DoDaiHopLe(noiDung, 1, KhoAmThanhBaiHoc.GioiHanTranscript)
+                && QuyTacNhapLieu.LaVanBanHopLe(noiDung);
         }
 
-        private async Task<string?> KiemTraBaiHoc(BaiHoc model)
+        private static string? KiemTraNoiDungBaiHoc(string? tenBH, string? capDo)
         {
-            if (!ModelState.IsValid || string.IsNullOrWhiteSpace(model.TenBH) || model.TenBH.Trim().Length > 200
-                || string.IsNullOrWhiteSpace(model.CapDo) || model.CapDo.Trim().Length > 50)
+            if (!QuyTacNhapLieu.DoDaiHopLe(tenBH, 3, QuyTacNhapLieu.GioiHanTenBaiHoc)
+                || !QuyTacNhapLieu.LaVanBanHopLe(tenBH!))
             {
-                return "Enter a lesson title of up to 200 characters and a level of up to 50 characters.";
+                return "Enter a valid lesson title between 3 and 150 characters.";
             }
 
-            if (model.MaDM < 1 || !await _context.DanhMucs.AnyAsync(dm => dm.MaDM == model.MaDM))
+            if (!QuyTacNhapLieu.LaCapDo(capDo))
             {
-                return "Select an existing topic.";
+                return "Select Beginner, Intermediate, or Advanced.";
             }
 
             return null;

@@ -73,7 +73,7 @@
 
 <div class="modal fade" id="modalSuaBaiHoc" tabindex="-1" aria-labelledby="modalSuaBaiHocLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-        <form class="modal-content" asp-action="SuaBaiHoc" method="post" enctype="multipart/form-data">
+        <form class="modal-content" asp-action="SuaBaiHoc" method="post" enctype="multipart/form-data" data-check-input>
             <div class="modal-header">
                 <h2 class="modal-title fs-5" id="modalSuaBaiHocLabel">Edit Lesson</h2>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -82,7 +82,8 @@
                 <input type="hidden" name="MaBH" value="@Model.MaBH" />
                 <div class="mb-3">
                     <label class="form-label" for="sua-ten">Lesson Title</label>
-                    <input class="form-control" id="sua-ten" name="TenBH" value="@Model.TenBH" maxlength="200" required />
+                    <input class="form-control" id="sua-ten" name="TenBH" value="@Model.TenBH" minlength="3"
+                           maxlength="@QuyTacNhapLieu.GioiHanTenBaiHoc" data-trim-value required />
                 </div>
                 <div class="row g-3 mb-3">
                     <div class="col-sm-7">
@@ -97,18 +98,21 @@
                     <div class="col-sm-5">
                         <label class="form-label" for="sua-cap-do">Level</label>
                         <input class="form-control" id="sua-cap-do" name="CapDo" value="@Model.CapDo"
-                               list="goi-y-cap-do" maxlength="50" required />
+                               list="goi-y-cap-do" maxlength="12" pattern="@QuyTacNhapLieu.MauCapDo"
+                               title="Select Beginner, Intermediate, or Advanced." required />
                     </div>
                 </div>
                 <div class="mb-3">
                     <label class="form-label" for="sua-audio-file">New MP3 Audio (optional)</label>
-                    <input class="form-control" type="file" id="sua-audio-file" name="audioFile" accept=".mp3" />
+                    <input class="form-control" type="file" id="sua-audio-file" name="audioFile" accept=".mp3"
+                           data-max-bytes="@KhoAmThanhBaiHoc.GioiHanMp3" data-file-error="Choose a non-empty MP3 file up to 50 MB." />
                     <div class="form-text">Up to 50 MB. Current audio: <span class="text-break">@tenAudio</span></div>
                     <div class="form-text">Leave this field blank to keep the current audio.</div>
                 </div>
                 <div>
                     <label class="form-label" for="sua-srt-file">New SRT Subtitles (optional)</label>
-                    <input class="form-control" type="file" id="sua-srt-file" name="srtFile" accept=".srt" />
+                    <input class="form-control" type="file" id="sua-srt-file" name="srtFile" accept=".srt"
+                           data-max-bytes="@KhoAmThanhBaiHoc.GioiHanSrt" data-file-error="Choose a non-empty SRT file up to 1 MB." />
                     <div class="form-text">Up to 1 MB. Subtitles can be replaced before students attempt the lesson.</div>
                 </div>
             </div>

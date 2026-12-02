@@ -1,3 +1,5 @@
+using System.ComponentModel.DataAnnotations;
+
 #nullable disable
 
 namespace EnglishListeningSystem.Models
@@ -6,6 +8,7 @@ namespace EnglishListeningSystem.Models
     {
         public int MaTK { get; set; }
         public int MaBH { get; set; }
+        [Range(typeof(decimal), "0", "100", ErrorMessage = "Completion must be between 0 and 100 percent.")]
         public decimal MucDoHoanThanh { get; set; }
         public DateTime NgayCapNhat { get; set; }
 

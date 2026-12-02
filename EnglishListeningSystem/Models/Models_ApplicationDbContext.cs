@@ -1,5 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 
+using Microsoft.EntityFrameworkCore.ChangeTracking;
+using System.ComponentModel.DataAnnotations;
+
 #nullable disable
 
 namespace EnglishListeningSystem.Models
@@ -25,6 +28,48 @@ namespace EnglishListeningSystem.Models
         public virtual DbSet<TaiKhoan> TaiKhoans { get; set; }
         public virtual DbSet<TienDoBaiHoc> TienDoBaiHocs { get; set; }
         public virtual DbSet<TuVung> TuVungs { get; set; }
+
+        public override int SaveChanges(bool acceptAllChangesOnSuccess)
+        {
+            KiemTraNgayGhiNhan();
+            return base.SaveChanges(acceptAllChangesOnSuccess);
+        }
+
+        public override Task<int> SaveChangesAsync(bool acceptAllChangesOnSuccess, CancellationToken cancellationToken = default)
+        {
+            KiemTraNgayGhiNhan();
+            return base.SaveChangesAsync(acceptAllChangesOnSuccess, cancellationToken);
+        }
+
+        private void KiemTraNgayGhiNhan()
+        {
+            DateTime hienTai = DateTime.Now;
+            foreach (EntityEntry dong in ChangeTracker.Entries())
+            {
+                if (dong.State != EntityState.Added && dong.State != EntityState.Modified)
+                {
+                    continue;
+                }
+
+                foreach (PropertyEntry truong in dong.Properties)
+                {
+                    if (truong.CurrentValue is not DateTime ngay || (dong.State == EntityState.Modified && !truong.IsModified))
+                    {
+                        continue;
+                    }
+
+                    // Dùng thời gian của ứng dụng cho dấu thời gian chưa được gán khi tạo mới.
+                    if (dong.State == EntityState.Added && ngay == default)
+                    {
+                        truong.CurrentValue = hienTai;
+                    }
+                    else if (!QuyTacNhapLieu.NgayGhiNhanHopLe(ngay, hienTai))
+                    {
+                        throw new ValidationException("The record date must be valid and cannot be in the future.");
+                    }
+                }
+            }
+        }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {

@@ -9,10 +9,10 @@ namespace EnglishListeningSystem.Models
         public int MaBH { get; set; }
 
         [Required]
-        [Range(1, 5)]
+        [Range(1, 5, ErrorMessage = "Choose a rating from 1 to 5 stars.")]
         public int SoSao { get; set; }
 
-        [MaxLength(500)]
+        [MaxLength(500, ErrorMessage = "Comments can be up to 500 characters.")]
         public string? NhanXet { get; set; }
 
         public DateTime NgayDanhGia { get; set; } = DateTime.Now;

@@ -28,9 +28,32 @@ namespace EnglishListeningSystem.Controllers
         [HttpPost]
         public async Task<IActionResult> Login(LoginViewModel model)
         {
-            if (!ModelState.IsValid)
+            if (!QuyTacNhapLieu.DoDaiHopLe(model.EmailOrUsername, 4, 150))
             {
-                TempData["LoginError"] = "Enter your username or email and your password.";
+                TempData["LoginError"] = "Enter your username or email.";
+                return RedirectToAction("Index", "Home");
+            }
+
+            bool dangNhapBangEmail = model.EmailOrUsername.Contains('@');
+            bool dinhDangHopLe;
+            if (dangNhapBangEmail)
+            {
+                dinhDangHopLe = QuyTacNhapLieu.KhopDinhDang(model.EmailOrUsername, QuyTacNhapLieu.MauEmail);
+            }
+            else
+            {
+                dinhDangHopLe = model.EmailOrUsername.Length <= 50
+                    && QuyTacNhapLieu.KhopDinhDang(model.EmailOrUsername, QuyTacNhapLieu.MauTenDangNhap);
+            }
+            if (!dinhDangHopLe)
+            {
+                TempData["LoginError"] = "Enter a valid username or email address.";
+                return RedirectToAction("Index", "Home");
+            }
+
+            if (!QuyTacNhapLieu.DoDaiHopLe(model.Password, 6, 100) || !ModelState.IsValid)
+            {
+                TempData["LoginError"] = "Enter a password between 6 and 100 characters and check your login details.";
                 return RedirectToAction("Index", "Home");
             }
             // Có thể đăng nhập bằng email hoặc tên tài khoản.
@@ -135,15 +158,16 @@ namespace EnglishListeningSystem.Controllers
             }
 
             hoTen = hoTen.Trim();
-            string tenDangNhapMoi = tenDangNhap.Trim();
-            if (hoTen.Length > 100)
+            string tenDangNhapMoi = tenDangNhap;
+            if (!QuyTacNhapLieu.DoDaiHopLe(hoTen, 2, 100) || !QuyTacNhapLieu.KhopDinhDang(hoTen, QuyTacNhapLieu.MauHoTen))
             {
-                TempData["InfoError"] = "Your full name must be 100 characters or fewer.";
+                TempData["InfoError"] = "Enter a full name of 2 to 100 characters using only letters and spaces.";
                 return RedirectToAction(nameof(ThongTinCaNhan));
             }
-            else if (tenDangNhapMoi.Length > 50)
+            else if (!QuyTacNhapLieu.DoDaiHopLe(tenDangNhapMoi, 4, 50)
+                || !QuyTacNhapLieu.KhopDinhDang(tenDangNhapMoi, QuyTacNhapLieu.MauTenDangNhap))
             {
-                TempData["InfoError"] = "Your username must be 50 characters or fewer.";
+                TempData["InfoError"] = "Enter a username of 4 to 50 characters using only letters A–Z, digits, underscores, and periods.";
                 return RedirectToAction(nameof(ThongTinCaNhan));
             }
 
@@ -195,12 +219,6 @@ namespace EnglishListeningSystem.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DoiMatKhau(string? matKhauCu, string? matKhauMoi, string? xacNhanMatKhau)
         {
-            TaiKhoan? tk = await LayTaiKhoanHienTaiAsync();
-            if (tk == null)
-            {
-                return RedirectToAction("Index", "Home");
-            }
-
             if (string.IsNullOrWhiteSpace(matKhauCu) || string.IsNullOrWhiteSpace(matKhauMoi)
                 || string.IsNullOrWhiteSpace(xacNhanMatKhau))
             {
@@ -208,14 +226,23 @@ namespace EnglishListeningSystem.Controllers
                 return RedirectToAction(nameof(ThongTinCaNhan));
             }
 
+            if (!QuyTacNhapLieu.DoDaiHopLe(matKhauCu, 6, 100) || !QuyTacNhapLieu.DoDaiHopLe(matKhauMoi, 6, 100)
+                || !QuyTacNhapLieu.DoDaiHopLe(xacNhanMatKhau, 6, 100))
+            {
+                TempData["PasswordError"] = "Use between 6 and 100 characters in each password field.";
+                return RedirectToAction(nameof(ThongTinCaNhan));
+            }
+
+            TaiKhoan? tk = await LayTaiKhoanHienTaiAsync();
+            if (tk == null)
+            {
+                return RedirectToAction("Index", "Home");
+            }
+
             PasswordVerificationResult ketQuaKiemTra = _passwordHasher.VerifyHashedPassword(tk, tk.MatKhau, matKhauCu);
             if (ketQuaKiemTra == PasswordVerificationResult.Failed)
             {
                 TempData["PasswordError"] = "Your current password is incorrect.";
-            }
-            else if (matKhauMoi.Length < 6)
-            {
-                TempData["PasswordError"] = "Your new password must be at least 6 characters long.";
             }
             else if (matKhauMoi != xacNhanMatKhau)
             {
@@ -234,7 +261,7 @@ namespace EnglishListeningSystem.Controllers
         private async Task<TaiKhoan?> LayTaiKhoanHienTaiAsync()
         {
             // Cookie lưu MaTK trong NameIdentifier, còn Name là họ tên hiển thị.
-            if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out int maTK))
+            if (!QuyTacNhapLieu.ThuDocSoNguyenDuong(User.FindFirstValue(ClaimTypes.NameIdentifier), out int maTK))
             {
                 return null;
             }
@@ -263,10 +290,20 @@ namespace EnglishListeningSystem.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Register(RegisterViewModel model)
         {
-            string emailNhap = model.Email.Trim();
-            TempData["RegHoTen"] = model.HoTen;
-            TempData["RegUsername"] = model.Username;
-            TempData["RegEmail"] = emailNhap;
+            string? emailNhap = model.Email?.Trim();
+            string? hoTen = model.HoTen?.Trim();
+            if (model.HoTen != null && model.HoTen.Length <= 100)
+            {
+                TempData["RegHoTen"] = hoTen;
+            }
+            if (model.Username != null && model.Username.Length <= 50)
+            {
+                TempData["RegUsername"] = model.Username;
+            }
+            if (model.Email != null && model.Email.Length <= 150)
+            {
+                TempData["RegEmail"] = emailNhap;
+            }
             string vaiTroDangKy = "Student";
             if (model.VaiTro == "Instructor")
             {
@@ -274,22 +311,23 @@ namespace EnglishListeningSystem.Controllers
             }
             TempData["RegVaiTro"] = vaiTroDangKy;
 
-            if (emailNhap.Length == 0)
+            if (string.IsNullOrWhiteSpace(emailNhap))
             {
                 TempData["RegisterError"] = "Enter your email address.";
                 return RedirectToAction("Index", "Home");
             }
 
-            if (!string.IsNullOrEmpty(model.Password) && !string.IsNullOrEmpty(model.ConfirmPassword)
-                && model.Password != model.ConfirmPassword)
+            if (!QuyTacNhapLieu.DoDaiHopLe(hoTen, 2, 100))
             {
-                TempData["RegisterError"] = "Your passwords don't match.";
+                TempData["RegisterError"] = "Enter a full name between 2 and 100 characters.";
                 return RedirectToAction("Index", "Home");
             }
 
             if (!ModelState.IsValid)
             {
-                TempData["RegisterError"] = "Check your registration details and try again.";
+                string? loi = ModelState.Values.SelectMany(truong => truong.Errors)
+                    .Select(loiNhap => loiNhap.ErrorMessage).FirstOrDefault(thongBao => thongBao.Length > 0);
+                TempData["RegisterError"] = loi ?? "Check your registration details and try again.";
                 return RedirectToAction("Index", "Home");
             }
 
@@ -304,7 +342,7 @@ namespace EnglishListeningSystem.Controllers
             try
             {
                 using FileStream khoa = await _luuTruYeuCau.KhoaGhiAsync();
-                return await LuuDangKyAsync(model, emailNhap);
+                return await LuuDangKyAsync(model, hoTen!, emailNhap);
             }
             catch (IOException)
             {
@@ -313,7 +351,7 @@ namespace EnglishListeningSystem.Controllers
             }
         }
 
-        private async Task<IActionResult> LuuDangKyAsync(RegisterViewModel model, string emailNhap)
+        private async Task<IActionResult> LuuDangKyAsync(RegisterViewModel model, string hoTen, string emailNhap)
         {
             string tenDangNhap = model.Username;
             List<YeuCauGiangVien> dsChoDuyet = _luuTruYeuCau.LayDanhSach();
@@ -325,7 +363,7 @@ namespace EnglishListeningSystem.Controllers
             }
 
             TaiKhoan tk = new TaiKhoan();
-            tk.HoTen = model.HoTen;
+            tk.HoTen = hoTen;
             tk.TenDangNhap = tenDangNhap;
             tk.Email = emailNhap;
             tk.VaiTro = model.VaiTro;

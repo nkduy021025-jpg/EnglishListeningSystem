@@ -36,7 +36,7 @@
         <p class="text-body-secondary mb-3">Play a question to hear its clip. Choose Edit to correct its transcript before confirming.</p>
         <audio class="w-100 d-block" id="audioPlayer" controls preload="metadata"
                aria-labelledby="tieu-de-nghe-thu" src="@Url.Action("PhatAudioTam", "Instructor", new { fileName = Model.AudioUrl })"></audio>
-        <p class="text-danger small mb-0" id="loi-nghe-thu" role="status"></p>
+        <p class="text-danger small mb-0" id="loi-nghe-thu" role="status" tabindex="-1"></p>
     </div>
 </div>
 

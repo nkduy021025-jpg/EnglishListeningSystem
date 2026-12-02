@@ -55,7 +55,7 @@
                 <div class="alert alert-danger" role="alert">@infoError</div>
             }
 
-            <form asp-controller="Account" asp-action="CapNhatThongTin" method="post">
+            <form asp-controller="Account" asp-action="CapNhatThongTin" method="post" data-check-input>
                 <div class="profile-details rounded-3 p-3 mb-4">
                     <div class="d-flex flex-wrap align-items-center gap-2">
                         <span class="small">Role</span>
@@ -71,12 +71,14 @@
                 <div class="mb-3">
                     <label class="form-label fw-semibold" for="profileFullName">Full Name</label>
                     <input type="text" class="form-control" id="profileFullName" name="hoTen" value="@Model.HoTen"
-                           autocomplete="name" maxlength="100" required />
+                           autocomplete="name" minlength="2" maxlength="100" pattern="@QuyTacNhapLieu.MauHoTen"
+                           title="Use only letters and spaces in your full name." data-trim-value required />
                 </div>
                 <div class="mb-3">
                     <label class="form-label fw-semibold" for="profileUsername">Username</label>
                     <input type="text" class="form-control" id="profileUsername" name="tenDangNhap" value="@Model.TenDangNhap"
-                           autocomplete="username" maxlength="50" required />
+                           autocomplete="username" minlength="4" maxlength="50" pattern="@QuyTacNhapLieu.MauTenDangNhap"
+                           title="Use only letters A–Z, digits, underscores, and periods in your username." required />
                 </div>
                 <div class="mb-4">
                     <label class="form-label fw-semibold" for="profileEmail">Email</label>
@@ -101,7 +103,7 @@
 <div class="modal fade account-password-modal" id="modalDoiMatKhau" tabindex="-1" data-bs-theme="light"
      aria-labelledby="profilePasswordTitle" aria-describedby="@moTaLoiMatKhau" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-        <form class="modal-content" asp-controller="Account" asp-action="DoiMatKhau" method="post">
+        <form class="modal-content" asp-controller="Account" asp-action="DoiMatKhau" method="post" data-check-input>
             <div class="modal-header px-3 px-sm-4">
                 <div class="d-flex align-items-center gap-3">
                     <span class="profile-icon rounded-3"><i class="bi bi-shield-lock" aria-hidden="true"></i></span>
@@ -119,7 +121,7 @@
                     <label class="form-label fw-semibold" for="profileCurrentPassword">Current Password</label>
                     <div class="input-group">
                         <input type="password" class="form-control" id="profileCurrentPassword" name="matKhauCu"
-                               autocomplete="current-password" required />
+                               autocomplete="current-password" minlength="6" maxlength="100" required />
                         <button type="button" class="btn btn-outline-primary" data-password-toggle
                                 aria-controls="profileCurrentPassword" aria-label="Show current password" aria-pressed="false">
                             <i class="bi bi-eye" aria-hidden="true"></i>
@@ -130,19 +132,20 @@
                     <label class="form-label fw-semibold" for="profileNewPassword">New Password</label>
                     <div class="input-group">
                         <input type="password" class="form-control" id="profileNewPassword" name="matKhauMoi"
-                               autocomplete="new-password" minlength="6" aria-describedby="profilePasswordHelp" required />
+                               autocomplete="new-password" minlength="6" maxlength="100" aria-describedby="profilePasswordHelp" required />
                         <button type="button" class="btn btn-outline-primary" data-password-toggle
                                 aria-controls="profileNewPassword" aria-label="Show new password" aria-pressed="false">
                             <i class="bi bi-eye" aria-hidden="true"></i>
                         </button>
                     </div>
-                    <div class="form-text" id="profilePasswordHelp">Use at least 6 characters.</div>
+                    <div class="form-text" id="profilePasswordHelp">Use 6 to 100 characters.</div>
                 </div>
                 <div>
                     <label class="form-label fw-semibold" for="profileConfirmPassword">Confirm Password</label>
                     <div class="input-group">
                         <input type="password" class="form-control" id="profileConfirmPassword" name="xacNhanMatKhau"
-                               autocomplete="new-password" required />
+                               autocomplete="new-password" minlength="6" maxlength="100"
+                               data-match-field="profileNewPassword" required />
                         <button type="button" class="btn btn-outline-primary" data-password-toggle
                                 aria-controls="profileConfirmPassword" aria-label="Show password confirmation" aria-pressed="false">
                             <i class="bi bi-eye" aria-hidden="true"></i>
