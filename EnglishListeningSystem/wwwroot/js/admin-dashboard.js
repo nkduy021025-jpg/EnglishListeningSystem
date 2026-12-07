@@ -1,17 +1,17 @@
 (function khoiTaoQuanTri() {
-    function ganDuLieuModal(modal, tenKhoa, nutChuyenModal) {
+    function ganDuLieuModal(modal, nutChuyenModal) {
         modal.addEventListener("show.bs.modal", function dienThongTinModal(event) {
             var nutMoModal = event.relatedTarget;
-            if (!nutMoModal || !nutMoModal.dataset || !nutMoModal.dataset[tenKhoa]) {
+            if (!nutMoModal || !nutMoModal.dataset || !nutMoModal.dataset.maTk) {
                 event.preventDefault();
                 return;
             }
 
-            // Giữ mã tài khoản hoặc mã yêu cầu khi mở đúng hộp thoại.
+            // Dùng cùng mã tài khoản trong các hộp thoại quản trị.
             var taiKhoan = nutMoModal.dataset;
             var cacOMa = modal.querySelectorAll('input[name="id"]');
             for (var i = 0; i < cacOMa.length; i++) {
-                cacOMa[i].value = taiKhoan[tenKhoa];
+                cacOMa[i].value = taiKhoan.maTk;
             }
 
             var cacMucThongTin = modal.querySelectorAll("[data-thong-tin]");
@@ -25,16 +25,16 @@
             }
 
             if (nutChuyenModal) {
-                nutChuyenModal.dataset.yeuCauId = taiKhoan.yeuCauId;
+                nutChuyenModal.dataset.maTk = taiKhoan.maTk;
                 nutChuyenModal.dataset.hoTen = taiKhoan.hoTen;
             }
         });
     }
 
-    ganDuLieuModal(document.getElementById("modalKhoaTaiKhoan"), "maTk");
-    ganDuLieuModal(document.getElementById("modalChiTietGiangVien"), "yeuCauId",
+    ganDuLieuModal(document.getElementById("modalKhoaTaiKhoan"));
+    ganDuLieuModal(document.getElementById("modalChiTietGiangVien"),
         document.getElementById("nutKhongDuyetGiangVien"));
-    ganDuLieuModal(document.getElementById("modalXacNhanHuyYeuCau"), "yeuCauId");
+    ganDuLieuModal(document.getElementById("modalXacNhanHuyYeuCau"));
 
     var boLocVaiTro = document.getElementById("accountRoleFilter");
     boLocVaiTro.addEventListener("change", function guiBoLocVaiTro() {

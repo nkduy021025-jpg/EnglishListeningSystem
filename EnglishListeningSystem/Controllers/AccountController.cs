@@ -16,12 +16,10 @@ namespace EnglishListeningSystem.Controllers
         private const string LoiTenDangNhapDaTonTai = "This username is already taken. Please choose another one.";
 
         private readonly ApplicationDbContext _context;
-        private readonly LuuTruYeuCauGiangVien _luuTruYeuCau;
         private readonly PasswordHasher<TaiKhoan> _passwordHasher;
-        public AccountController(ApplicationDbContext context, LuuTruYeuCauGiangVien luuTruYeuCau)
+        public AccountController(ApplicationDbContext context)
         {
             _context = context;
-            _luuTruYeuCau = luuTruYeuCau;
             _passwordHasher = new PasswordHasher<TaiKhoan>();
         }
 
@@ -59,43 +57,21 @@ namespace EnglishListeningSystem.Controllers
             // Có thể đăng nhập bằng email hoặc tên tài khoản.
             TaiKhoan? tk = await _context.TaiKhoans.FirstOrDefaultAsync(t =>
                 t.Email == model.EmailOrUsername || t.TenDangNhap == model.EmailOrUsername);
-            if (tk == null)
-            {
-                TempData["LastUsername"] = model.EmailOrUsername;
-                try
-                {
-                    string tenHoacEmail = model.EmailOrUsername.Trim();
-                    List<YeuCauGiangVien> dsChoDuyet = _luuTruYeuCau.LayDanhSach();
-                    YeuCauGiangVien? yeuCau = dsChoDuyet.Find(item =>
-                        LuuTruYeuCauGiangVien.TrungThongTin(item.TenDangNhap, tenHoacEmail)
-                        || LuuTruYeuCauGiangVien.TrungThongTin(item.Email, tenHoacEmail));
-                    if (yeuCau != null)
-                    {
-                        TempData["LoginError"] = "Your instructor account is awaiting approval from an administrator.";
-                    }
-                    else
-                    {
-                        TempData["LoginError"] = "Your username, email, or password is incorrect.";
-                    }
-                }
-                catch (IOException)
-                {
-                    TempData["LoginError"] = "We couldn't check your registration status. Please try again.";
-                }
-
-                return RedirectToAction("Index", "Home");
-            }
-            if (tk.TrangThaiTK == false)
-            {
-                TempData["LoginError"] = "Your account is locked.";
-                TempData["LastUsername"] = model.EmailOrUsername;
-                return RedirectToAction("Index", "Home");
-            }
-            // Đối chiếu mật khẩu vừa nhập với bản băm đã lưu.
-            PasswordVerificationResult ketQua = _passwordHasher.VerifyHashedPassword(tk, tk.MatKhau, model.Password);
-            if (ketQua == PasswordVerificationResult.Failed)
+            if (tk == null || _passwordHasher.VerifyHashedPassword(tk, tk.MatKhau, model.Password) == PasswordVerificationResult.Failed)
             {
                 TempData["LoginError"] = "Your username, email, or password is incorrect.";
+                TempData["LastUsername"] = model.EmailOrUsername;
+                return RedirectToAction("Index", "Home");
+            }
+            if (tk.ChoDuyet)
+            {
+                TempData["LoginError"] = "Your instructor account is awaiting approval from an administrator.";
+                TempData["LastUsername"] = model.EmailOrUsername;
+                return RedirectToAction("Index", "Home");
+            }
+            if (!tk.TrangThaiTK)
+            {
+                TempData["LoginError"] = "Your account is locked.";
                 TempData["LastUsername"] = model.EmailOrUsername;
                 return RedirectToAction("Index", "Home");
             }
@@ -171,37 +147,26 @@ namespace EnglishListeningSystem.Controllers
                 return RedirectToAction(nameof(ThongTinCaNhan));
             }
 
-            TaiKhoan? tk;
+            TaiKhoan? tk = await LayTaiKhoanHienTaiAsync();
+            if (tk == null)
+            {
+                return RedirectToAction("Index", "Home");
+            }
+            if (await TrungTenDangNhapAsync(tenDangNhapMoi, tk.MaTK))
+            {
+                TempData["InfoError"] = LoiTenDangNhapDaTonTai;
+                return RedirectToAction(nameof(ThongTinCaNhan));
+            }
+
+            tk.HoTen = hoTen;
+            tk.TenDangNhap = tenDangNhapMoi;
             try
             {
-                // Dùng chung khóa với luồng đăng ký và phê duyệt khi kiểm tra và lưu tên mới.
-                using FileStream khoa = await _luuTruYeuCau.KhoaGhiAsync();
-                tk = await LayTaiKhoanHienTaiAsync();
-                if (tk == null)
-                {
-                    return RedirectToAction("Index", "Home");
-                }
-
-                List<YeuCauGiangVien> dsChoDuyet = _luuTruYeuCau.LayDanhSach();
-                if (await TrungTenDangNhapAsync(tenDangNhapMoi, tk.MaTK)
-                    || dsChoDuyet.Exists(item => LuuTruYeuCauGiangVien.TrungThongTin(item.TenDangNhap, tenDangNhapMoi)))
-                {
-                    TempData["InfoError"] = LoiTenDangNhapDaTonTai;
-                    return RedirectToAction(nameof(ThongTinCaNhan));
-                }
-
-                tk.HoTen = hoTen;
-                tk.TenDangNhap = tenDangNhapMoi;
                 await _context.SaveChangesAsync();
             }
             catch (DbUpdateException loi) when (LaLoiTrungKhoa(loi))
             {
                 TempData["InfoError"] = LoiTenDangNhapDaTonTai;
-                return RedirectToAction(nameof(ThongTinCaNhan));
-            }
-            catch (IOException)
-            {
-                TempData["InfoError"] = "We couldn't check whether this username is available. Please try again.";
                 return RedirectToAction(nameof(ThongTinCaNhan));
             }
 
@@ -328,7 +293,7 @@ namespace EnglishListeningSystem.Controllers
                 string? loi = ModelState.Values.SelectMany(truong => truong.Errors)
                     .Select(loiNhap => loiNhap.ErrorMessage).FirstOrDefault(thongBao => thongBao.Length > 0);
                 TempData["RegisterError"] = loi ?? "Check your registration details and try again.";
-                return RedirectToAction("Index", "Home");
+                return RedirectToAction("Index", "Home");  
             }
 
             // Form đăng ký chỉ nhận hai vai trò này, kể cả khi gửi POST trực tiếp.
@@ -338,24 +303,8 @@ namespace EnglishListeningSystem.Controllers
                 return RedirectToAction("Index", "Home");
             }
 
-            // Giữ chỗ cho tên và email trong suốt lúc kiểm tra và lưu đăng ký.
-            try
-            {
-                using FileStream khoa = await _luuTruYeuCau.KhoaGhiAsync();
-                return await LuuDangKyAsync(model, hoTen!, emailNhap);
-            }
-            catch (IOException)
-            {
-                TempData["RegisterError"] = "We couldn't process your registration. Please try again.";
-                return RedirectToAction("Index", "Home");
-            }
-        }
-
-        private async Task<IActionResult> LuuDangKyAsync(RegisterViewModel model, string hoTen, string emailNhap)
-        {
-            string tenDangNhap = model.Username;
-            List<YeuCauGiangVien> dsChoDuyet = _luuTruYeuCau.LayDanhSach();
-            string? loiTrung = await KiemTraTrungDangKyAsync(tenDangNhap, emailNhap, dsChoDuyet);
+            string tenDangNhap = model.Username!;
+            string? loiTrung = await KiemTraTrungDangKyAsync(tenDangNhap, emailNhap);
             if (loiTrung != null)
             {
                 TempData["RegisterError"] = loiTrung;
@@ -363,7 +312,7 @@ namespace EnglishListeningSystem.Controllers
             }
 
             TaiKhoan tk = new TaiKhoan();
-            tk.HoTen = hoTen;
+            tk.HoTen = hoTen!;
             tk.TenDangNhap = tenDangNhap;
             tk.Email = emailNhap;
             tk.VaiTro = model.VaiTro;
@@ -371,45 +320,29 @@ namespace EnglishListeningSystem.Controllers
             tk.MatKhau = _passwordHasher.HashPassword(tk, model.Password);
 
             bool laHocVien = tk.VaiTro == "Student";
+            tk.TrangThaiTK = laHocVien;
+            tk.ChoDuyet = !laHocVien;
             if (laHocVien)
             {
-                tk.TrangThaiTK = true;
-
                 // Lưu lộ trình cùng tài khoản để dùng ngay sau khi đăng ký.
                 LoTrinh loTrinh = new LoTrinh();
                 loTrinh.TenLT = "Lộ trình học mặc định";
                 loTrinh.TrangThaiLT = "Đang học";
                 loTrinh.CauHienTai = 1;
                 tk.LoTrinhs.Add(loTrinh);
-
-                _context.TaiKhoans.Add(tk);
-                try
-                {
-                    await _context.SaveChangesAsync();
-                }
-                catch (DbUpdateException loi) when (LaLoiTrungKhoa(loi))
-                {
-                    // Kiểm tra lại nếu yêu cầu khác vừa lưu cùng tên đăng nhập hoặc email.
-                    loiTrung = await KiemTraTrungDangKyAsync(tenDangNhap, emailNhap, dsChoDuyet);
-                    if (loiTrung == null)
-                    {
-                        throw;
-                    }
-
-                    TempData["RegisterError"] = loiTrung;
-                    return RedirectToAction("Index", "Home");
-                }
             }
-            else
+
+            _context.TaiKhoans.Add(tk);
+            try
             {
-                YeuCauGiangVien yeuCau = new YeuCauGiangVien();
-                yeuCau.Id = Guid.NewGuid().ToString();
-                yeuCau.HoTen = tk.HoTen;
-                yeuCau.TenDangNhap = tk.TenDangNhap;
-                yeuCau.Email = emailNhap;
-                yeuCau.MatKhauDaBam = tk.MatKhau;
-                yeuCau.NgayGui = DateTime.Now;
-                _luuTruYeuCau.ThemYeuCau(yeuCau);
+                await _context.SaveChangesAsync();
+            }
+            catch (DbUpdateException loi) when (LaLoiTrungKhoa(loi))
+            {
+                // Chỉ mục duy nhất xử lý trường hợp hai lượt đăng ký diễn ra cùng lúc.
+                loiTrung = await KiemTraTrungDangKyAsync(tenDangNhap, emailNhap);
+                TempData["RegisterError"] = loiTrung ?? "This username or email address is already in use.";
+                return RedirectToAction("Index", "Home");
             }
 
             TempData.Remove("RegisterError");
@@ -434,22 +367,18 @@ namespace EnglishListeningSystem.Controllers
             return RedirectToAction("Index", "Home");
         }
 
-        private async Task<string?> KiemTraTrungDangKyAsync(string tenDangNhap, string emailNhap, List<YeuCauGiangVien> dsChoDuyet)
+        private async Task<string?> KiemTraTrungDangKyAsync(string tenDangNhap, string emailNhap)
         {
             // Ưu tiên báo email trùng, kể cả khi tên đăng nhập cũng đã có người dùng.
             string emailSoSanh = emailNhap.ToLowerInvariant();
             bool trungEmail = await _context.TaiKhoans.AnyAsync(t => t.Email != null && t.Email.ToLower() == emailSoSanh);
-            if (trungEmail || dsChoDuyet.Exists(item => LuuTruYeuCauGiangVien.TrungThongTin(item.Email, emailNhap)))
+            if (trungEmail)
             {
                 return LoiEmailDaSuDung;
             }
             else if (await TrungTenDangNhapAsync(tenDangNhap))
             {
                 return LoiTenDangNhapDaTonTai;
-            }
-            else if (dsChoDuyet.Exists(item => LuuTruYeuCauGiangVien.TrungThongTin(item.TenDangNhap, tenDangNhap)))
-            {
-                return "This username is already associated with a pending instructor request.";
             }
 
             return null;

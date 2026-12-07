@@ -26,6 +26,7 @@ namespace EnglishListeningSystem.Models
         [Range(0, int.MaxValue, ErrorMessage = "Total points must be non-negative.")]
         public int DiemTichLuy { get; set; }
         public bool TrangThaiTK { get; set; }
+        public bool ChoDuyet { get; set; }
 
         public virtual ICollection<BaiHoc> BaiHocs { get; set; }
         public virtual ICollection<DanhGia> DanhGias { get; set; }

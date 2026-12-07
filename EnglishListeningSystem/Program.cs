@@ -13,7 +13,6 @@ namespace EnglishListeningSystem
             WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
             builder.Services.AddControllersWithViews();
             builder.Services.AddDbContext<ApplicationDbContext>();
-            builder.Services.AddSingleton<LuuTruYeuCauGiangVien>();
             builder.Services.AddSingleton<KhoAmThanhBaiHoc>();
             builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
                 .AddCookie(CauHinhCookie);
@@ -73,7 +72,7 @@ namespace EnglishListeningSystem
             bool dangHoatDong = false;
             if (QuyTacNhapLieu.ThuDocSoNguyenDuong(principal.FindFirstValue(ClaimTypes.NameIdentifier), out int maTK))
             {
-                dangHoatDong = await db.TaiKhoans.AnyAsync(t => t.MaTK == maTK && t.TrangThaiTK
+                dangHoatDong = await db.TaiKhoans.AnyAsync(t => t.MaTK == maTK && t.TrangThaiTK && !t.ChoDuyet
                     && t.VaiTro.ToLower() == vaiTro, context.HttpContext.RequestAborted);
             }
 

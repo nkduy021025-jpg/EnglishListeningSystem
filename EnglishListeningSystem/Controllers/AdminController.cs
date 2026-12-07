@@ -14,12 +14,10 @@ namespace EnglishListeningSystem.Controllers
     public class AdminController : Controller
     {
         private readonly ApplicationDbContext _context;
-        private readonly LuuTruYeuCauGiangVien _luuTruYeuCau;
 
-        public AdminController(ApplicationDbContext context, LuuTruYeuCauGiangVien luuTruYeuCau)
+        public AdminController(ApplicationDbContext context)
         {
             _context = context;
-            _luuTruYeuCau = luuTruYeuCau;
         }
 
         [HttpGet]
@@ -38,24 +36,13 @@ namespace EnglishListeningSystem.Controllers
                 return BadRequest("Enter a valid search term of up to 150 characters.");
             }
 
-            List<YeuCauGiangVien> dsChoDuyet = new List<YeuCauGiangVien>();
-            try
-            {
-                dsChoDuyet = _luuTruYeuCau.LayDanhSach()
-                    .OrderByDescending(yeuCau => yeuCau.NgayGui)
-                    .ToList();
-            }
-            catch (IOException)
-            {
-                TempData["ErrorMessage"] = "We couldn't load the instructor requests. Please try again.";
-            }
-
-            ViewBag.DsChoDuyet = dsChoDuyet;
-            ViewBag.SoLuongChoDuyet = dsChoDuyet.Count;
+            ViewBag.DsChoDuyet = await GiangVienChoDuyet().AsNoTracking()
+                .OrderByDescending(t => t.MaTK)
+                .ToListAsync();
 
             // Thống kê toàn bộ tài khoản trước khi lọc danh sách hiển thị.
             IQueryable<TaiKhoan> dsTaiKhoan = _context.TaiKhoans.AsNoTracking()
-                .Where(t => t.VaiTro.ToLower() != "admin");
+                .Where(t => t.VaiTro.ToLower() != "admin" && !t.ChoDuyet);
             List<ThongKeNhomTaiKhoan> thongKeTaiKhoan = await dsTaiKhoan
                 .GroupBy(t => new { VaiTro = t.VaiTro.ToLower(), t.TrangThaiTK })
                 .Select(nhom => new ThongKeNhomTaiKhoan(nhom.Key.VaiTro, nhom.Key.TrangThaiTK, nhom.Count()))
@@ -156,92 +143,42 @@ namespace EnglishListeningSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DuyetGiangVien(string id)
+        public async Task<IActionResult> DuyetGiangVien(int id)
         {
-            if (!ModelState.IsValid || !Guid.TryParseExact(id, "D", out Guid maYeuCau) || maYeuCau == Guid.Empty)
+            if (!ModelState.IsValid || id < 1)
             {
                 TempData["ErrorMessage"] = "Choose a valid instructor request.";
                 return RedirectToAction(nameof(Index));
             }
 
-            bool taiKhoanDaLuu = false;
             try
             {
-                using FileStream khoa = await _luuTruYeuCau.KhoaGhiAsync();
-                List<YeuCauGiangVien> dsYeuCau = _luuTruYeuCau.LayDanhSach();
-                YeuCauGiangVien? yeuCau = dsYeuCau.Find(item => item.Id == id);
-                if (yeuCau == null)
+                // Chỉ cập nhật nếu yêu cầu còn chờ duyệt tại thời điểm ghi.
+                int soDong = await GiangVienChoDuyet().Where(t => t.MaTK == id)
+                    .ExecuteUpdateAsync(capNhat => capNhat
+                        .SetProperty(t => t.ChoDuyet, false)
+                        .SetProperty(t => t.TrangThaiTK, true));
+                if (soDong > 0)
                 {
-                    TempData["ErrorMessage"] = "This pending instructor request could not be found.";
-                    return RedirectToAction(nameof(Index));
-                }
-
-                if (!QuyTacNhapLieu.NgayGhiNhanHopLe(yeuCau.NgayGui, DateTime.Now)
-                    || !QuyTacNhapLieu.DoDaiHopLe(yeuCau.HoTen, 2, 100)
-                    || !QuyTacNhapLieu.KhopDinhDang(yeuCau.HoTen, QuyTacNhapLieu.MauHoTen)
-                    || !QuyTacNhapLieu.DoDaiHopLe(yeuCau.TenDangNhap, 4, 50)
-                    || !QuyTacNhapLieu.KhopDinhDang(yeuCau.TenDangNhap, QuyTacNhapLieu.MauTenDangNhap)
-                    || !QuyTacNhapLieu.DoDaiHopLe(yeuCau.Email, 1, 150)
-                    || !QuyTacNhapLieu.KhopDinhDang(yeuCau.Email, QuyTacNhapLieu.MauEmail)
-                    || !QuyTacNhapLieu.DoDaiHopLe(yeuCau.MatKhauDaBam, 1, 255))
-                {
-                    TempData["ErrorMessage"] = "This instructor request contains invalid account details or an invalid submission date.";
-                    return RedirectToAction(nameof(Index));
-                }
-
-                string tenSoSanh = yeuCau.TenDangNhap.ToLowerInvariant();
-                string emailSoSanh = yeuCau.Email.ToLowerInvariant();
-                TaiKhoan? tkDaCo = await _context.TaiKhoans.AsNoTracking().FirstOrDefaultAsync(tk =>
-                    tk.TenDangNhap.ToLower() == tenSoSanh || (tk.Email != null && tk.Email.ToLower() == emailSoSanh));
-                if (tkDaCo == null)
-                {
-                    TaiKhoan tkMoi = new TaiKhoan();
-                    tkMoi.HoTen = yeuCau.HoTen;
-                    tkMoi.TenDangNhap = yeuCau.TenDangNhap;
-                    tkMoi.Email = yeuCau.Email;
-                    tkMoi.MatKhau = yeuCau.MatKhauDaBam;
-                    tkMoi.VaiTro = "Instructor";
-                    tkMoi.TrangThaiTK = true;
-                    tkMoi.DiemTichLuy = 0;
-                    _context.TaiKhoans.Add(tkMoi);
-                    await _context.SaveChangesAsync();
-                }
-                else if (tkDaCo.VaiTro != "Instructor" || !tkDaCo.TrangThaiTK
-                    || tkDaCo.TenDangNhap != yeuCau.TenDangNhap || tkDaCo.Email != yeuCau.Email
-                    || tkDaCo.MatKhau != yeuCau.MatKhauDaBam)
-                {
-                    TempData["ErrorMessage"] = "Another account already uses this username or email address.";
-                    return RedirectToAction(nameof(Index));
-                }
-
-                // Nếu lần duyệt trước đã lưu tài khoản, chỉ cần dọn yêu cầu còn sót.
-                taiKhoanDaLuu = true;
-                _luuTruYeuCau.XoaYeuCau(id);
-                TempData["SuccessMessage"] = "The instructor account has been approved and saved.";
-            }
-            catch (DbUpdateException)
-            {
-                TempData["ErrorMessage"] = "We couldn't save the instructor account. The request is still pending approval.";
-            }
-            catch (IOException)
-            {
-                if (taiKhoanDaLuu)
-                {
-                    TempData["ErrorMessage"] = "The account was saved, but the request is still pending. Please try approving it again.";
+                    TempData["SuccessMessage"] = "The instructor account has been approved.";
                 }
                 else
                 {
-                    TempData["ErrorMessage"] = "We couldn't load this instructor request. Please try again.";
+                    TempData["ErrorMessage"] = "This pending instructor request could not be found.";
                 }
+            }
+            catch (DbException)
+            {
+                TempData["ErrorMessage"] = "We couldn't approve this instructor request. Please try again.";
             }
             return RedirectToAction(nameof(Index));
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> HuyYeuCauGiangVien(string id)
+        public async Task<IActionResult> HuyYeuCauGiangVien(int id)
         {
-            if (!ModelState.IsValid || !Guid.TryParseExact(id, "D", out Guid maYeuCau) || maYeuCau == Guid.Empty)
+            if (!ModelState.IsValid || id < 1)
             {
                 TempData["ErrorMessage"] = "Choose a valid instructor request.";
                 return RedirectToAction(nameof(Index));
@@ -249,9 +186,8 @@ namespace EnglishListeningSystem.Controllers
 
             try
             {
-                using FileStream khoa = await _luuTruYeuCau.KhoaGhiAsync();
-                bool daXoa = _luuTruYeuCau.XoaYeuCau(id);
-                if (daXoa)
+                int soDong = await GiangVienChoDuyet().Where(t => t.MaTK == id).ExecuteDeleteAsync();
+                if (soDong > 0)
                 {
                     TempData["SuccessMessage"] = "The instructor registration request has been rejected.";
                 }
@@ -260,11 +196,16 @@ namespace EnglishListeningSystem.Controllers
                     TempData["ErrorMessage"] = "This pending instructor request could not be found.";
                 }
             }
-            catch (IOException)
+            catch (DbException)
             {
                 TempData["ErrorMessage"] = "We couldn't reject this instructor request. Please try again.";
             }
             return RedirectToAction(nameof(Index));
+        }
+
+        private IQueryable<TaiKhoan> GiangVienChoDuyet()
+        {
+            return _context.TaiKhoans.Where(t => t.VaiTro == "Instructor" && t.ChoDuyet);
         }
 
         [HttpPost]
@@ -315,6 +256,11 @@ namespace EnglishListeningSystem.Controllers
                 else if (!LaVaiTroDuocQuanLy(tk.VaiTro))
                 {
                     TempData["ErrorMessage"] = "Only Student and Instructor accounts can be deleted.";
+                    return QuayLaiDanhSachTaiKhoan();
+                }
+                else if (tk.ChoDuyet)
+                {
+                    TempData["ErrorMessage"] = "Use Pending Instructor Requests to review this account.";
                     return QuayLaiDanhSachTaiKhoan();
                 }
                 else if (tk.TrangThaiTK)
@@ -380,7 +326,7 @@ namespace EnglishListeningSystem.Controllers
 
             // Chỉ cho phép khóa hoặc mở khóa học viên và giảng viên.
             TaiKhoan? taiKhoan = await _context.TaiKhoans.FindAsync(id);
-            if (taiKhoan == null || !LaVaiTroDuocQuanLy(taiKhoan.VaiTro))
+            if (taiKhoan == null || taiKhoan.ChoDuyet || !LaVaiTroDuocQuanLy(taiKhoan.VaiTro))
             {
                 return NotFound();
             }

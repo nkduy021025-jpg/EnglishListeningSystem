@@ -292,7 +292,7 @@ namespace EnglishListeningSystem.Controllers
             int viTriCauDaMo = 1;
             for (int i = 0; i < dsCauDaHoanThanh.Count && i < dsCau.Count - 1; i++)
             {
-                if (dsCau[i].MaCau != dsCauDaHoanThanh[i])
+                if (dsCau[i].MaCau != dsCauDaHoanThanh[i]) 
                 {
                     break;
                 }
@@ -365,7 +365,7 @@ namespace EnglishListeningSystem.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [RequestSizeLimit(32 * 1024)]
-        public async Task<IActionResult> KiemTraTranscript(int maCau,
+        public async Task<IActionResult> KiemTraTranscript(int maCau, 
             [Required(ErrorMessage = "Enter a transcript.")]
             [StringLength(KhoAmThanhBaiHoc.GioiHanTranscript, ErrorMessage = "Enter a transcript of up to 1,000 characters.")]
             string? noiDungNhap)
