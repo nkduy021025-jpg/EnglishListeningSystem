@@ -99,6 +99,7 @@ namespace EnglishListeningSystem.Models
                 entity.Property(e => e.VaiTro).IsRequired().HasMaxLength(20).HasDefaultValue("Student");
                 entity.Property(e => e.DiemTichLuy).HasDefaultValue(0);
                 entity.Property(e => e.TrangThaiTK).HasDefaultValue(true);
+                entity.Property(e => e.ChoDuyet).HasDefaultValue(false);
             });
 
             modelBuilder.Entity<DanhMuc>(entity =>

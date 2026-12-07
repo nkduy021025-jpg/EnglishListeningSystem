@@ -1,0 +1,887 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="78K_QCIM0_cvxAixvRdW">
+    <mxGraphModel dx="2827" dy="1619" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="RfOtExa82c3IiUZDtT3h-1" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-83" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;entryX=0.5;entryY=1;labelBackgroundColor=none;fontColor=default;entryDx=0;entryDy=0;" target="RfOtExa82c3IiUZDtT3h-84">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-2" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-83" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=0.25;exitY=0;entryX=1.00000000;entryY=0.50000000;entryPerimeter=0;labelBackgroundColor=none;fontColor=default;exitDx=0;exitDy=0;" target="RfOtExa82c3IiUZDtT3h-85">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-3" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-83" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=0.00000000;exitY=0.50000000;exitPerimeter=0;entryX=1.00000000;entryY=0.50000000;entryPerimeter=0;labelBackgroundColor=none;fontColor=default;" target="RfOtExa82c3IiUZDtT3h-86">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-5" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-83" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=0.00000000;exitY=0.85483871;exitPerimeter=0;entryX=1;entryY=0;labelBackgroundColor=none;fontColor=default;entryDx=0;entryDy=0;" target="RfOtExa82c3IiUZDtT3h-88">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-6" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-83" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=0.5;exitY=0;entryX=0.5;entryY=1;labelBackgroundColor=none;fontColor=default;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" target="RfOtExa82c3IiUZDtT3h-89">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-7" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-83" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=0.75;exitY=0;entryX=0.00000000;entryY=0.50000000;entryPerimeter=0;labelBackgroundColor=none;fontColor=default;exitDx=0;exitDy=0;" target="RfOtExa82c3IiUZDtT3h-90">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-8" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-83" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=1.00000000;exitY=0.58870968;exitPerimeter=0;entryX=0.00000000;entryY=0.50000000;entryPerimeter=0;labelBackgroundColor=none;fontColor=default;" target="RfOtExa82c3IiUZDtT3h-91">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-9" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-83" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=1.00000000;exitY=0.76612903;exitPerimeter=0;entryX=0;entryY=0;labelBackgroundColor=none;fontColor=default;entryDx=0;entryDy=0;" target="RfOtExa82c3IiUZDtT3h-92">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-10" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-93" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=0.00000000;exitY=0.23387097;exitPerimeter=0;entryX=0.5;entryY=1;labelBackgroundColor=none;fontColor=default;entryDx=0;entryDy=0;" target="RfOtExa82c3IiUZDtT3h-94">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-11" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-93" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=0.00000000;exitY=0.76612903;exitPerimeter=0;entryX=1.00000000;entryY=0.50000000;entryPerimeter=0;labelBackgroundColor=none;fontColor=default;" target="RfOtExa82c3IiUZDtT3h-95">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-12" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-93" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=1.00000000;exitY=0.23387097;exitPerimeter=0;entryX=0.00000000;entryY=0.50000000;entryPerimeter=0;labelBackgroundColor=none;fontColor=default;" target="RfOtExa82c3IiUZDtT3h-96">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-13" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-93" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=1.00000000;exitY=0.41129032;exitPerimeter=0;entryX=0.00000000;entryY=0.50000000;entryPerimeter=0;labelBackgroundColor=none;fontColor=default;" target="RfOtExa82c3IiUZDtT3h-97">
+          <mxGeometry relative="1" x="-0.0013" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-14" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-93" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=1.00000000;exitY=0.58870968;exitPerimeter=0;entryX=0.00000000;entryY=0.50000000;entryPerimeter=0;labelBackgroundColor=none;fontColor=default;" target="RfOtExa82c3IiUZDtT3h-98">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-15" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-93" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=0.75;exitY=1;entryX=0;entryY=0;labelBackgroundColor=none;fontColor=default;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" target="RfOtExa82c3IiUZDtT3h-99">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-16" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-100" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=0.75;exitY=0;entryX=0.5;entryY=1;labelBackgroundColor=none;fontColor=default;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" target="RfOtExa82c3IiUZDtT3h-101">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-17" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-100" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=0;exitY=0.5;entryX=1;entryY=0;labelBackgroundColor=none;fontColor=default;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" target="RfOtExa82c3IiUZDtT3h-102">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-18" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-100" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=0.75;exitY=1;entryX=0.5;entryY=0;labelBackgroundColor=none;fontColor=default;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" target="RfOtExa82c3IiUZDtT3h-103">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-19" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-100" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=0.25;exitY=1;entryX=0.5;entryY=0;labelBackgroundColor=none;fontColor=default;entryDx=0;entryDy=0;exitDx=0;exitDy=0;" target="RfOtExa82c3IiUZDtT3h-104">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-20" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-100" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=0.25;exitY=0;entryX=1;entryY=1;labelBackgroundColor=none;fontColor=default;entryDx=0;entryDy=0;exitDx=0;exitDy=0;" target="RfOtExa82c3IiUZDtT3h-105">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-21" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-106" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=0.00000000;exitY=0.40178571;exitPerimeter=0;entryX=1.00000000;entryY=0.50000000;entryPerimeter=0;labelBackgroundColor=none;fontColor=default;" target="RfOtExa82c3IiUZDtT3h-107">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-22" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-106" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=0.00000000;exitY=0.59821429;exitPerimeter=0;entryX=1.00000000;entryY=0.50000000;entryPerimeter=0;labelBackgroundColor=none;fontColor=default;" target="RfOtExa82c3IiUZDtT3h-108">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-23" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-106" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=0.25;exitY=0;entryX=0.5;entryY=1;labelBackgroundColor=none;fontColor=default;entryDx=0;entryDy=0;exitDx=0;exitDy=0;" target="RfOtExa82c3IiUZDtT3h-109">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-24" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-106" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=0.25;exitY=1;entryX=0.5;entryY=0;labelBackgroundColor=none;fontColor=default;entryDx=0;entryDy=0;exitDx=0;exitDy=0;" target="RfOtExa82c3IiUZDtT3h-110">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-25" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-111" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=0.25;exitY=1;entryX=0.5;entryY=0;labelBackgroundColor=none;fontColor=default;entryDx=0;entryDy=0;exitDx=0;exitDy=0;" target="RfOtExa82c3IiUZDtT3h-112">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-26" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-111" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=0.25;exitY=0;entryX=0.5;entryY=1;labelBackgroundColor=none;fontColor=default;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" target="RfOtExa82c3IiUZDtT3h-113">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-27" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-111" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=0.75;exitY=1;entryX=0.5;entryY=0;labelBackgroundColor=none;fontColor=default;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" target="RfOtExa82c3IiUZDtT3h-114">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-28" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-115" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=0.25;exitY=0;entryX=1;entryY=1;labelBackgroundColor=none;fontColor=default;entryDx=0;entryDy=0;exitDx=0;exitDy=0;" target="RfOtExa82c3IiUZDtT3h-116">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-29" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-115" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;entryX=0;entryY=0;labelBackgroundColor=none;fontColor=default;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" target="RfOtExa82c3IiUZDtT3h-117">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+            <mxPoint x="1440" y="1060" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-30" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-115" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=0.756;exitY=0.057;exitPerimeter=0;entryX=0;entryY=1;labelBackgroundColor=none;fontColor=default;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" target="RfOtExa82c3IiUZDtT3h-118">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-31" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-115" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=1.00000000;exitY=0.40178571;exitPerimeter=0;entryX=0.00000000;entryY=0.50000000;entryPerimeter=0;labelBackgroundColor=none;fontColor=default;" target="RfOtExa82c3IiUZDtT3h-119">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-32" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-115" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=1;exitY=1;entryX=0.5;entryY=0;labelBackgroundColor=none;fontColor=default;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" target="RfOtExa82c3IiUZDtT3h-120">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-33" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-115" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=0.25;exitY=1;entryX=1;entryY=0;labelBackgroundColor=none;fontColor=default;entryDx=0;entryDy=0;exitDx=0;exitDy=0;" target="RfOtExa82c3IiUZDtT3h-121">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-34" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-122" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=0.75;exitY=0;entryX=0.5;entryY=1;labelBackgroundColor=none;fontColor=default;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" target="RfOtExa82c3IiUZDtT3h-123">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-35" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-122" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=0.75;exitY=1;entryX=0;entryY=0.5;labelBackgroundColor=none;fontColor=default;entryDx=0;entryDy=0;exitDx=0;exitDy=0;" target="RfOtExa82c3IiUZDtT3h-124">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-36" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-122" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=0.25;exitY=0;entryX=1;entryY=1;labelBackgroundColor=none;fontColor=default;entryDx=0;entryDy=0;exitDx=0;exitDy=0;" target="RfOtExa82c3IiUZDtT3h-125">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-37" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-122" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=0.25;exitY=1;entryX=1;entryY=0;labelBackgroundColor=none;fontColor=default;entryDx=0;entryDy=0;exitDx=0;exitDy=0;" target="RfOtExa82c3IiUZDtT3h-126">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-38" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-127" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=0;exitY=0;entryX=1;entryY=0;labelBackgroundColor=none;fontColor=default;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" target="RfOtExa82c3IiUZDtT3h-128">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-39" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-127" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=0;exitY=1;entryX=0.5;entryY=0;labelBackgroundColor=none;fontColor=default;entryDx=0;entryDy=0;exitDx=0;exitDy=0;" target="RfOtExa82c3IiUZDtT3h-129">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-40" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-130" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=0.25;exitY=0;entryX=1;entryY=1;labelBackgroundColor=none;fontColor=default;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" target="RfOtExa82c3IiUZDtT3h-131">
+          <mxGeometry relative="1" x="0.2227" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-41" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-130" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=0.25;exitY=1;entryX=1;entryY=1;labelBackgroundColor=none;fontColor=default;entryDx=0;entryDy=0;exitDx=0;exitDy=0;" target="RfOtExa82c3IiUZDtT3h-132">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-42" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-130" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=0.75;exitY=0;entryX=0;entryY=1;labelBackgroundColor=none;fontColor=default;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" target="RfOtExa82c3IiUZDtT3h-133">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-43" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-130" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=1.007;exitY=0.066;exitPerimeter=0;entryX=0.00000000;entryY=0.50000000;entryPerimeter=0;labelBackgroundColor=none;fontColor=default;exitDx=0;exitDy=0;" target="RfOtExa82c3IiUZDtT3h-134">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-44" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-130" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=1.00000000;exitY=0.59821429;exitPerimeter=0;entryX=0.00000000;entryY=0.50000000;entryPerimeter=0;labelBackgroundColor=none;fontColor=default;" target="RfOtExa82c3IiUZDtT3h-135">
+          <mxGeometry relative="1" x="-0.0004" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-45" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-130" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=1.00000000;exitY=0.79464286;exitPerimeter=0;labelBackgroundColor=none;fontColor=default;" target="RfOtExa82c3IiUZDtT3h-136">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-46" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-137" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=1;exitY=0;entryX=0;entryY=1;labelBackgroundColor=none;fontColor=default;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" target="RfOtExa82c3IiUZDtT3h-138">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+            <mxPoint x="2366" y="1460" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-47" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-137" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=0.25;exitY=1;entryX=0.5;entryY=0;labelBackgroundColor=none;fontColor=default;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" target="RfOtExa82c3IiUZDtT3h-139">
+          <mxGeometry relative="1" x="-0.0076" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-48" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-137" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=0.75;exitY=1;entryX=0.5;entryY=0;labelBackgroundColor=none;fontColor=default;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" target="RfOtExa82c3IiUZDtT3h-140">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-49" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-137" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=0.778;exitY=-0.008;exitPerimeter=0;entryX=0.5;entryY=1;labelBackgroundColor=none;fontColor=default;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" target="RfOtExa82c3IiUZDtT3h-141">
+          <mxGeometry relative="1" x="-0.0136" as="geometry">
+            <Array as="points" />
+            <mxPoint x="2450" y="1460" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-50" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-137" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=1.00000000;exitY=0.40178571;exitPerimeter=0;entryX=0.00000000;entryY=0.50000000;entryPerimeter=0;labelBackgroundColor=none;fontColor=default;" target="RfOtExa82c3IiUZDtT3h-142">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-51" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-137" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=1.00000000;exitY=0.59821429;exitPerimeter=0;entryX=0.00000000;entryY=0.50000000;entryPerimeter=0;labelBackgroundColor=none;fontColor=default;" target="RfOtExa82c3IiUZDtT3h-143">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-52" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-137" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=none;strokeWidth=1.05;exitX=1.00000000;exitY=0.79464286;exitPerimeter=0;entryX=0;entryY=0;labelBackgroundColor=none;fontColor=default;entryDx=0;entryDy=0;" target="RfOtExa82c3IiUZDtT3h-144">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <object label="" tooltip="FK_LoTrinh_TaiKhoan LoTrinh.MaTK → TaiKhoan.MaTK ON DELETE CASCADE" id="RfOtExa82c3IiUZDtT3h-53">
+          <mxCell edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-83" style="html=1;edgeStyle=segmentEdgeStyle;rounded=0;endArrow=none;startArrow=ERmandOne;strokeWidth=1.55;exitX=0.12500000;exitY=1.00000000;exitPerimeter=0;entryX=0.50000000;entryY=0.00000000;entryPerimeter=0;startFill=0;labelBackgroundColor=none;fontColor=default;" target="RfOtExa82c3IiUZDtT3h-145">
+            <mxGeometry relative="1" x="0.5438" as="geometry">
+              <Array as="points">
+                <mxPoint x="1622" y="588" />
+                <mxPoint x="1068" y="588" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="" tooltip="FK_LoTrinh_TaiKhoan LoTrinh.MaTK → TaiKhoan.MaTK ON DELETE CASCADE" id="RfOtExa82c3IiUZDtT3h-54">
+          <mxCell edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-100" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=ERzeroToMany;strokeWidth=1.55;exitX=0.50000000;exitY=0.00000000;exitPerimeter=0;entryX=0.50000000;entryY=1.00000000;entryPerimeter=0;startFill=0;labelBackgroundColor=none;fontColor=default;" target="RfOtExa82c3IiUZDtT3h-145">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="" tooltip="FK_LoTrinh_DanhMuc LoTrinh.MaDM → DanhMuc.MaDM ON DELETE SET NULL" id="RfOtExa82c3IiUZDtT3h-55">
+          <mxCell edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-100" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=ERzeroToMany;strokeWidth=1.55;exitX=0.50000000;exitY=1.00000000;exitPerimeter=0;entryX=0.50000000;entryY=0.00000000;entryPerimeter=0;startFill=0;labelBackgroundColor=none;fontColor=default;" target="RfOtExa82c3IiUZDtT3h-146">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="" tooltip="FK_LoTrinh_DanhMuc LoTrinh.MaDM → DanhMuc.MaDM ON DELETE SET NULL" id="RfOtExa82c3IiUZDtT3h-56">
+          <mxCell edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-106" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=ERzeroToOne;strokeWidth=1.55;exitX=0.50000000;exitY=0.00000000;exitPerimeter=0;entryX=0.50000000;entryY=1.00000000;entryPerimeter=0;startFill=0;labelBackgroundColor=none;fontColor=default;" target="RfOtExa82c3IiUZDtT3h-146">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="" tooltip="FK_BaiHoc_DanhMuc BaiHoc.MaDM → DanhMuc.MaDM ON DELETE CASCADE" id="RfOtExa82c3IiUZDtT3h-57">
+          <mxCell edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-106" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=ERmandOne;strokeWidth=1.55;exitX=0.50000000;exitY=1.00000000;exitPerimeter=0;entryX=0;entryY=0.5;startFill=0;labelBackgroundColor=none;fontColor=default;entryDx=0;entryDy=0;" target="RfOtExa82c3IiUZDtT3h-147">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1065" y="1657" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="" tooltip="FK_BaiHoc_DanhMuc BaiHoc.MaDM → DanhMuc.MaDM ON DELETE CASCADE" id="RfOtExa82c3IiUZDtT3h-58">
+          <mxCell edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-93" style="html=1;edgeStyle=segmentEdgeStyle;rounded=0;endArrow=none;startArrow=ERzeroToMany;strokeWidth=1.55;exitX=0.12500000;exitY=0.00000000;exitPerimeter=0;entryX=1;entryY=0.5;startFill=0;labelBackgroundColor=none;fontColor=default;entryDx=0;entryDy=0;" target="RfOtExa82c3IiUZDtT3h-147">
+            <mxGeometry relative="1" x="0.3718" as="geometry">
+              <Array as="points">
+                <mxPoint x="1622" y="1657" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="" tooltip="FK_GhiChu_TaiKhoan GhiChu.MaTK → TaiKhoan.MaTK ON DELETE CASCADE" id="RfOtExa82c3IiUZDtT3h-59">
+          <mxCell edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-83" style="html=1;edgeStyle=segmentEdgeStyle;rounded=0;endArrow=none;startArrow=ERmandOne;strokeWidth=1.55;exitX=0.25480769;exitY=1.00000000;exitPerimeter=0;entryX=0.50000000;entryY=0.00000000;entryPerimeter=0;startFill=0;labelBackgroundColor=none;fontColor=default;" target="RfOtExa82c3IiUZDtT3h-148">
+            <mxGeometry relative="1" x="0.1783" as="geometry">
+              <Array as="points">
+                <mxPoint x="1649" y="615" />
+                <mxPoint x="1276" y="615" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="" tooltip="FK_GhiChu_TaiKhoan GhiChu.MaTK → TaiKhoan.MaTK ON DELETE CASCADE" id="RfOtExa82c3IiUZDtT3h-60">
+          <mxCell edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-111" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=ERzeroToMany;strokeWidth=1.55;exitX=0.50000000;exitY=0.00000000;exitPerimeter=0;entryX=0.50000000;entryY=1.00000000;entryPerimeter=0;startFill=0;labelBackgroundColor=none;fontColor=default;" target="RfOtExa82c3IiUZDtT3h-148">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="" tooltip="FK_GhiChu_BaiHoc GhiChu.MaBH → BaiHoc.MaBH ON DELETE CASCADE" id="RfOtExa82c3IiUZDtT3h-61">
+          <mxCell edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-111" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=ERzeroToMany;strokeWidth=1.55;exitX=0.50000000;exitY=1.00000000;exitPerimeter=0;entryX=0.50000000;entryY=0.00000000;entryPerimeter=0;startFill=0;labelBackgroundColor=none;fontColor=default;" target="RfOtExa82c3IiUZDtT3h-149">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="" tooltip="FK_GhiChu_BaiHoc GhiChu.MaBH → BaiHoc.MaBH ON DELETE CASCADE" id="RfOtExa82c3IiUZDtT3h-62">
+          <mxCell edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-93" style="html=1;edgeStyle=segmentEdgeStyle;rounded=0;endArrow=none;startArrow=ERmandOne;strokeWidth=1.55;exitX=0.25480769;exitY=0.00000000;exitPerimeter=0;entryX=0.50000000;entryY=1.00000000;entryPerimeter=0;startFill=0;labelBackgroundColor=none;fontColor=default;" target="RfOtExa82c3IiUZDtT3h-149">
+            <mxGeometry relative="1" x="0.3033" as="geometry">
+              <Array as="points">
+                <mxPoint x="1649" y="1590" />
+                <mxPoint x="1275" y="1590" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="" tooltip="FK_TuVung_TaiKhoan TuVung.MaTK → TaiKhoan.MaTK ON DELETE CASCADE" id="RfOtExa82c3IiUZDtT3h-63">
+          <mxCell edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-83" style="html=1;edgeStyle=segmentEdgeStyle;rounded=0;endArrow=none;startArrow=ERmandOne;strokeWidth=1.55;exitX=0.38461538;exitY=1.00000000;exitPerimeter=0;entryX=0.50000000;entryY=0.00000000;entryPerimeter=0;startFill=0;labelBackgroundColor=none;fontColor=default;" target="RfOtExa82c3IiUZDtT3h-150">
+            <mxGeometry relative="1" x="0.0019" as="geometry">
+              <Array as="points">
+                <mxPoint x="1676" y="642" />
+                <mxPoint x="1472" y="642" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="" tooltip="FK_TuVung_TaiKhoan TuVung.MaTK → TaiKhoan.MaTK ON DELETE CASCADE" id="RfOtExa82c3IiUZDtT3h-64">
+          <mxCell edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-115" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=ERzeroToMany;strokeWidth=1.55;exitX=0.50000000;exitY=0.00000000;exitPerimeter=0;entryX=0.50000000;entryY=1.00000000;entryPerimeter=0;endFill=0;startFill=0;labelBackgroundColor=none;fontColor=default;" target="RfOtExa82c3IiUZDtT3h-150">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="" tooltip="FK_TuVung_BaiHoc TuVung.MaBH → BaiHoc.MaBH ON DELETE SET NULL" id="RfOtExa82c3IiUZDtT3h-65">
+          <mxCell edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-115" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=ERzeroToMany;strokeWidth=1.55;exitX=0.50000000;exitY=1.00000000;exitPerimeter=0;entryX=0.50000000;entryY=0.00000000;entryPerimeter=0;startFill=0;labelBackgroundColor=none;fontColor=default;" target="RfOtExa82c3IiUZDtT3h-151">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="" tooltip="FK_TuVung_BaiHoc TuVung.MaBH → BaiHoc.MaBH ON DELETE SET NULL" id="RfOtExa82c3IiUZDtT3h-66">
+          <mxCell edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-93" style="html=1;edgeStyle=segmentEdgeStyle;rounded=0;endArrow=none;startArrow=ERzeroToOne;strokeWidth=1.55;exitX=0.38461538;exitY=0.00000000;exitPerimeter=0;entryX=0.50000000;entryY=1.00000000;entryPerimeter=0;startFill=0;labelBackgroundColor=none;fontColor=default;" target="RfOtExa82c3IiUZDtT3h-151">
+            <mxGeometry relative="1" x="0.0019" as="geometry">
+              <Array as="points">
+                <mxPoint x="1676" y="1560" />
+                <mxPoint x="1470" y="1560" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="" tooltip="FK_DanhGia_TaiKhoan_MaTK DanhGia.MaTK → TaiKhoan.MaTK ON DELETE CASCADE" id="RfOtExa82c3IiUZDtT3h-67">
+          <mxCell edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-83" style="html=1;edgeStyle=segmentEdgeStyle;rounded=0;endArrow=none;startArrow=ERmandOne;strokeWidth=1.55;exitX=0.61538462;exitY=1.00000000;exitPerimeter=0;entryX=0.50000000;entryY=0.00000000;entryPerimeter=0;startFill=0;labelBackgroundColor=none;fontColor=default;" target="RfOtExa82c3IiUZDtT3h-152">
+            <mxGeometry relative="1" x="0.0019" as="geometry">
+              <Array as="points">
+                <mxPoint x="1724" y="642" />
+                <mxPoint x="1866" y="642" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="" tooltip="FK_DanhGia_TaiKhoan_MaTK DanhGia.MaTK → TaiKhoan.MaTK ON DELETE CASCADE" id="RfOtExa82c3IiUZDtT3h-68">
+          <mxCell edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-122" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=ERzeroToMany;strokeWidth=1.55;exitX=0.50000000;exitY=0.00000000;exitPerimeter=0;entryX=0.50000000;entryY=1.00000000;entryPerimeter=0;startFill=0;labelBackgroundColor=none;fontColor=default;" target="RfOtExa82c3IiUZDtT3h-152">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="" tooltip="FK_DanhGia_BaiHoc_MaBH DanhGia.MaBH → BaiHoc.MaBH ON DELETE CASCADE" id="RfOtExa82c3IiUZDtT3h-69">
+          <mxCell edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-122" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=ERzeroToMany;strokeWidth=1.55;exitX=0.50000000;exitY=1.00000000;exitPerimeter=0;entryX=0.50000000;entryY=0.00000000;entryPerimeter=0;startFill=0;labelBackgroundColor=none;fontColor=default;" target="RfOtExa82c3IiUZDtT3h-153">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="" tooltip="FK_DanhGia_BaiHoc_MaBH DanhGia.MaBH → BaiHoc.MaBH ON DELETE CASCADE" id="RfOtExa82c3IiUZDtT3h-70">
+          <mxCell edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-93" style="html=1;edgeStyle=segmentEdgeStyle;rounded=0;endArrow=none;startArrow=ERmandOne;strokeWidth=1.55;exitX=0.61538462;exitY=0.00000000;exitPerimeter=0;entryX=0.50000000;entryY=1.00000000;entryPerimeter=0;startFill=0;labelBackgroundColor=none;fontColor=default;" target="RfOtExa82c3IiUZDtT3h-153">
+            <mxGeometry relative="1" x="0.0058" as="geometry">
+              <Array as="points">
+                <mxPoint x="1724" y="1560" />
+                <mxPoint x="1868" y="1560" />
+                <mxPoint x="1868" y="1467" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="" tooltip="FK_TienDoBaiHoc_TaiKhoan TienDoBaiHoc.MaTK → TaiKhoan.MaTK ON DELETE CASCADE" id="RfOtExa82c3IiUZDtT3h-71">
+          <mxCell edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-83" style="html=1;edgeStyle=segmentEdgeStyle;rounded=0;endArrow=none;startArrow=ERmandOne;strokeWidth=1.55;exitX=0.74519231;exitY=1.00000000;exitPerimeter=0;entryX=0.50000000;entryY=0.00000000;entryPerimeter=0;startFill=0;labelBackgroundColor=none;fontColor=default;" target="RfOtExa82c3IiUZDtT3h-154">
+            <mxGeometry relative="1" x="0.7087" as="geometry">
+              <Array as="points">
+                <mxPoint x="1751" y="615" />
+                <mxPoint x="2110" y="615" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="" tooltip="FK_TienDoBaiHoc_TaiKhoan TienDoBaiHoc.MaTK → TaiKhoan.MaTK ON DELETE CASCADE" id="RfOtExa82c3IiUZDtT3h-72">
+          <mxCell edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-127" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=ERzeroToMany;strokeWidth=1.55;exitX=0.50000000;exitY=0.00000000;exitPerimeter=0;entryX=0.50000000;entryY=1.00000000;entryPerimeter=0;startFill=0;labelBackgroundColor=none;fontColor=default;" target="RfOtExa82c3IiUZDtT3h-154">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="" tooltip="FK_TienDoBaiHoc_BaiHoc TienDoBaiHoc.MaBH → BaiHoc.MaBH ON DELETE CASCADE" id="RfOtExa82c3IiUZDtT3h-73">
+          <mxCell edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-127" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=ERzeroToMany;strokeWidth=1.55;exitX=0.50000000;exitY=1.00000000;exitPerimeter=0;entryX=0.50000000;entryY=0.00000000;entryPerimeter=0;startFill=0;labelBackgroundColor=none;fontColor=default;" target="RfOtExa82c3IiUZDtT3h-155">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&amp;nbsp;&amp;nbsp; " tooltip="FK_TienDoBaiHoc_BaiHoc TienDoBaiHoc.MaBH → BaiHoc.MaBH ON DELETE CASCADE" id="RfOtExa82c3IiUZDtT3h-74">
+          <mxCell edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-93" style="html=1;edgeStyle=segmentEdgeStyle;rounded=0;endArrow=none;startArrow=ERmandOne;strokeWidth=1.55;exitX=0.74519231;exitY=0.00000000;exitPerimeter=0;entryX=0.50000000;entryY=1.00000000;entryPerimeter=0;startFill=0;labelBackgroundColor=none;fontColor=default;" target="RfOtExa82c3IiUZDtT3h-155">
+            <mxGeometry relative="1" x="0.607" as="geometry">
+              <Array as="points">
+                <mxPoint x="1751" y="1590" />
+                <mxPoint x="2108" y="1590" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="" tooltip="FK_LamBai_TaiKhoan LamBai.MaTK → TaiKhoan.MaTK ON DELETE CASCADE" id="RfOtExa82c3IiUZDtT3h-75">
+          <mxCell edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-83" style="html=1;edgeStyle=segmentEdgeStyle;rounded=0;endArrow=none;startArrow=ERmandOne;strokeWidth=1.55;exitX=0.87500000;exitY=1.00000000;exitPerimeter=0;entryX=0.50000000;entryY=0.00000000;entryPerimeter=0;labelBackgroundColor=none;fontColor=default;startFill=0;" target="RfOtExa82c3IiUZDtT3h-156">
+            <mxGeometry relative="1" x="0.6165" as="geometry">
+              <Array as="points">
+                <mxPoint x="1778" y="588" />
+                <mxPoint x="2294" y="588" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="" tooltip="FK_LamBai_TaiKhoan LamBai.MaTK → TaiKhoan.MaTK ON DELETE CASCADE" id="RfOtExa82c3IiUZDtT3h-76">
+          <mxCell edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-130" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=ERzeroToMany;strokeWidth=1.55;exitX=0.50000000;exitY=0.00000000;exitPerimeter=0;entryX=0.50000000;entryY=1.00000000;entryPerimeter=0;labelBackgroundColor=none;fontColor=default;startFill=0;" target="RfOtExa82c3IiUZDtT3h-156">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="" tooltip="FK_LamBai_CauChep LamBai.MaCau → CauChep.MaCau ON DELETE CASCADE" id="RfOtExa82c3IiUZDtT3h-77">
+          <mxCell edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-130" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=ERzeroToMany;strokeWidth=1.55;exitX=0.50000000;exitY=1.00000000;exitPerimeter=0;entryX=0.50000000;entryY=0.00000000;entryPerimeter=0;labelBackgroundColor=none;fontColor=default;startFill=0;" target="RfOtExa82c3IiUZDtT3h-157">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="" tooltip="FK_LamBai_CauChep LamBai.MaCau → CauChep.MaCau ON DELETE CASCADE" id="RfOtExa82c3IiUZDtT3h-78">
+          <mxCell edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-137" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=ERmandOne;strokeWidth=1.55;exitX=0.50000000;exitY=0.00000000;exitPerimeter=0;entryX=0.50000000;entryY=1.00000000;entryPerimeter=0;labelBackgroundColor=none;fontColor=default;startFill=0;" target="RfOtExa82c3IiUZDtT3h-157">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="" tooltip="FK_CauChep_BaiHoc CauChep.MaBH → BaiHoc.MaBH ON DELETE CASCADE" id="RfOtExa82c3IiUZDtT3h-79">
+          <mxCell edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-137" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=ERzeroToMany;strokeWidth=1.55;exitX=0.50000000;exitY=1.00000000;exitPerimeter=0;entryX=1;entryY=0.5;labelBackgroundColor=none;fontColor=default;startFill=0;entryDx=0;entryDy=0;" target="RfOtExa82c3IiUZDtT3h-158">
+            <mxGeometry relative="1" x="0.027" as="geometry">
+              <Array as="points">
+                <mxPoint x="2300" y="1657" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="" tooltip="FK_CauChep_BaiHoc CauChep.MaBH → BaiHoc.MaBH ON DELETE CASCADE" id="RfOtExa82c3IiUZDtT3h-80">
+          <mxCell edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-93" style="html=1;edgeStyle=segmentEdgeStyle;rounded=0;endArrow=none;startArrow=ERmandOne;strokeWidth=1.55;exitX=0.87500000;exitY=0.00000000;exitPerimeter=0;entryX=0;entryY=0.5;labelBackgroundColor=none;fontColor=default;startFill=0;entryDx=0;entryDy=0;" target="RfOtExa82c3IiUZDtT3h-158">
+            <mxGeometry relative="1" x="0.4423" as="geometry">
+              <Array as="points">
+                <mxPoint x="1778" y="1657" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+        <object label="" tooltip="FK_BaiHoc_TaiKhoan BaiHoc.MaTK → TaiKhoan.MaTK ON DELETE SET NULL" id="RfOtExa82c3IiUZDtT3h-81">
+          <mxCell edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-83" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=ERzeroToOne;strokeWidth=1.55;exitX=0.50000000;exitY=1.00000000;exitPerimeter=0;entryX=0.50000000;entryY=0.00000000;entryPerimeter=0;startFill=0;labelBackgroundColor=none;fontColor=default;" target="RfOtExa82c3IiUZDtT3h-159">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="" tooltip="FK_BaiHoc_TaiKhoan BaiHoc.MaTK → TaiKhoan.MaTK ON DELETE SET NULL" id="RfOtExa82c3IiUZDtT3h-82">
+          <mxCell edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-93" style="html=1;noEdgeStyle=1;rounded=0;endArrow=none;startArrow=ERzeroToMany;strokeWidth=1.55;exitX=0.50000000;exitY=0.00000000;exitPerimeter=0;entryX=0.50000000;entryY=1.00000000;entryPerimeter=0;startFill=0;labelBackgroundColor=none;fontColor=default;" target="RfOtExa82c3IiUZDtT3h-159">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="TaiKhoan" tooltip="Tài khoản và quyền truy cập" id="RfOtExa82c3IiUZDtT3h-83">
+          <mxCell parent="1" style="rounded=0;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=25;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.6;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="62" width="208" x="1596" y="423" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;u&gt;MaTK&lt;/u&gt;" tooltip="TaiKhoan.MaTK · int · NOT NULL · AUTO_INCREMENT" id="RfOtExa82c3IiUZDtT3h-84">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="1545" y="310" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="TenDangNhap" tooltip="TaiKhoan.TenDangNhap · varchar(50) · NOT NULL" id="RfOtExa82c3IiUZDtT3h-85">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="1430" y="347" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="MatKhau" tooltip="TaiKhoan.MatKhau · varchar(255) · NOT NULL" id="RfOtExa82c3IiUZDtT3h-86">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="1399" y="404" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="HoTen" tooltip="TaiKhoan.HoTen · varchar(100) · NOT NULL" id="RfOtExa82c3IiUZDtT3h-87">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="1399" y="461" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="Email" tooltip="TaiKhoan.Email · varchar(150) · NULL" id="RfOtExa82c3IiUZDtT3h-88">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="1430" y="524" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="VaiTro" tooltip="TaiKhoan.VaiTro · varchar(20) · NOT NULL · DEFAULT &#39;Student&#39;" id="RfOtExa82c3IiUZDtT3h-89">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="1700" y="320" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="DiemTichLuy" tooltip="TaiKhoan.DiemTichLuy · int · NOT NULL · DEFAULT 0" id="RfOtExa82c3IiUZDtT3h-90">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="1830" y="352" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="TrangThaiTK" tooltip="TaiKhoan.TrangThaiTK · tinyint(1) · NOT NULL · DEFAULT TRUE" id="RfOtExa82c3IiUZDtT3h-91">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="1830" y="409" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="ChoDuyet" tooltip="TaiKhoan.ChoDuyet · tinyint(1) · NOT NULL · DEFAULT FALSE" id="RfOtExa82c3IiUZDtT3h-92">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="1820" y="485" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="BaiHoc" tooltip="Nội dung bài nghe" id="RfOtExa82c3IiUZDtT3h-93">
+          <mxCell parent="1" style="rounded=0;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=25;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.6;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="62" width="208" x="1596" y="1739" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;u&gt;MaBH&lt;/u&gt;" tooltip="BaiHoc.MaBH · int · NOT NULL · AUTO_INCREMENT" id="RfOtExa82c3IiUZDtT3h-94">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="1460" y="1680" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="TenBH" tooltip="BaiHoc.TenBH · varchar(200) · NOT NULL" id="RfOtExa82c3IiUZDtT3h-95">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="1423" y="1762" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="CapDo" tooltip="BaiHoc.CapDo · varchar(50) · NOT NULL" id="RfOtExa82c3IiUZDtT3h-96">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="1860" y="1680" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="AudioUrl" tooltip="BaiHoc.AudioUrl · varchar(255) · NULL" id="RfOtExa82c3IiUZDtT3h-97">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="1870" y="1739" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="YoutubeUrl" tooltip="BaiHoc.YoutubeUrl · varchar(255) · NULL" id="RfOtExa82c3IiUZDtT3h-98">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="1870" y="1791" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="NgayTao" tooltip="BaiHoc.NgayTao · datetime · NOT NULL · DEFAULT CURRENT_TIMESTAMP" id="RfOtExa82c3IiUZDtT3h-99">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="1760" y="1830" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="LoTrinh" tooltip="Lộ trình của học viên" id="RfOtExa82c3IiUZDtT3h-100">
+          <mxCell parent="1" style="rounded=0;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=19;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.6;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="56" width="150" x="992" y="893.5" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;u&gt;MaLT&lt;/u&gt;" tooltip="LoTrinh.MaLT · int · NOT NULL · AUTO_INCREMENT" id="RfOtExa82c3IiUZDtT3h-101">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="1117" y="821.5" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="TenLT" tooltip="LoTrinh.TenLT · varchar(150) · NOT NULL" id="RfOtExa82c3IiUZDtT3h-102">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="840" y="927.5" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="TrangThaiLT" tooltip="LoTrinh.TrangThaiLT · varchar(50) · NULL · DEFAULT &#39;Đang học&#39;" id="RfOtExa82c3IiUZDtT3h-103">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="1090" y="981.5" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="CauHienTai" tooltip="LoTrinh.CauHienTai · int · NOT NULL · DEFAULT 1" id="RfOtExa82c3IiUZDtT3h-104">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="910" y="989" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="NgayCapNhat" tooltip="LoTrinh.NgayCapNhat · datetime · NOT NULL · DEFAULT CURRENT_TIMESTAMP" id="RfOtExa82c3IiUZDtT3h-105">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="890" y="832.5" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="DanhMuc" tooltip="Danh mục bài học" id="RfOtExa82c3IiUZDtT3h-106">
+          <mxCell parent="1" style="rounded=0;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=19;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.6;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="56" width="150" x="990" y="1487.5" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;u&gt;MaDM&lt;/u&gt;" tooltip="DanhMuc.MaDM · int · NOT NULL · AUTO_INCREMENT" id="RfOtExa82c3IiUZDtT3h-107">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="830" y="1450" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="TenDM" tooltip="DanhMuc.TenDM · varchar(100) · NOT NULL" id="RfOtExa82c3IiUZDtT3h-108">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="830" y="1516" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="MoTa" tooltip="DanhMuc.MoTa · longtext · NULL" id="RfOtExa82c3IiUZDtT3h-109">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="912" y="1398" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="TrangThaiHienThi" tooltip="DanhMuc.TrangThaiHienThi · tinyint(1) · NOT NULL · DEFAULT TRUE" id="RfOtExa82c3IiUZDtT3h-110">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="154" x="908" y="1568" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="GhiChu" tooltip="Ghi chú của học viên theo bài" id="RfOtExa82c3IiUZDtT3h-111">
+          <mxCell parent="1" style="rounded=0;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=19;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.6;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="56" width="150" x="1201" y="1295" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;u&gt;MaGC&lt;/u&gt;" tooltip="GhiChu.MaGC · int · NOT NULL · AUTO_INCREMENT" id="RfOtExa82c3IiUZDtT3h-112">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="1117" y="1383" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="NoiDungGC" tooltip="GhiChu.NoiDungGC · longtext · NOT NULL" id="RfOtExa82c3IiUZDtT3h-113">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="1117" y="1226" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="NgayTaoGC" tooltip="GhiChu.NgayTaoGC · datetime · NOT NULL · DEFAULT CURRENT_TIMESTAMP" id="RfOtExa82c3IiUZDtT3h-114">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="1287" y="1380" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="TuVung" tooltip="Từ vựng đã lưu" id="RfOtExa82c3IiUZDtT3h-115">
+          <mxCell parent="1" style="rounded=0;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=19;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.6;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="56" width="150" x="1395" y="925.5" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;u&gt;MaTV&lt;/u&gt;" tooltip="TuVung.MaTV · int · NOT NULL · AUTO_INCREMENT" id="RfOtExa82c3IiUZDtT3h-116">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="1310" y="850" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="TuTiengAnh" tooltip="TuVung.TuTiengAnh · varchar(100) · NOT NULL" id="RfOtExa82c3IiUZDtT3h-117">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="1500" y="1048" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="PhienAm" tooltip="TuVung.PhienAm · varchar(100) · NULL" id="RfOtExa82c3IiUZDtT3h-118">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="1500" y="853.5" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="NghiaNguCanh" tooltip="TuVung.NghiaNguCanh · longtext · NOT NULL" id="RfOtExa82c3IiUZDtT3h-119">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="1546" y="916.5" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="ViDu" tooltip="TuVung.ViDu · longtext · NULL" id="RfOtExa82c3IiUZDtT3h-120">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="1540" y="989" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="TrangThaiOnTap" tooltip="TuVung.TrangThaiOnTap · tinyint(1) · NOT NULL · DEFAULT FALSE" id="RfOtExa82c3IiUZDtT3h-121">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="1300" y="989" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="DanhGia" tooltip="Số sao và nhận xét" id="RfOtExa82c3IiUZDtT3h-122">
+          <mxCell parent="1" style="rounded=0;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=19;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.6;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="56" width="150" x="1791" y="916.5" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;u&gt;MaDG&lt;/u&gt;" tooltip="DanhGia.MaDG · int · NOT NULL · AUTO_INCREMENT" id="RfOtExa82c3IiUZDtT3h-123">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="1880" y="821.5" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="SoSao" tooltip="DanhGia.SoSao · int · NOT NULL" id="RfOtExa82c3IiUZDtT3h-124">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="1910" y="981.5" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="NhanXet" tooltip="DanhGia.NhanXet · varchar(500) · NULL" id="RfOtExa82c3IiUZDtT3h-125">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="1709" y="832.5" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="NgayDanhGia" tooltip="DanhGia.NgayDanhGia · datetime(6) · NOT NULL · DEFAULT CURRENT_TIMESTAMP(6)" id="RfOtExa82c3IiUZDtT3h-126">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="1700" y="996" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="TienDoBaiHoc" tooltip="Tiến độ theo tài khoản và bài học" id="RfOtExa82c3IiUZDtT3h-127">
+          <mxCell parent="1" style="rounded=0;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=19;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.6;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="56" width="150" x="2034" y="1173.75" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="MucDoHoanThanh" tooltip="TienDoBaiHoc.MucDoHoanThanh · decimal(5,2) · NOT NULL · DEFAULT 0" id="RfOtExa82c3IiUZDtT3h-128">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="1870" y="1177.75" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="NgayCapNhat" tooltip="TienDoBaiHoc.NgayCapNhat · datetime · NOT NULL · DEFAULT CURRENT_TIMESTAMP" id="RfOtExa82c3IiUZDtT3h-129">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="1939" y="1248" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="LamBai" tooltip="Lần làm một câu chép" id="RfOtExa82c3IiUZDtT3h-130">
+          <mxCell parent="1" style="rounded=0;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=19;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.6;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="56" width="150" x="2220" y="972.5" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;u&gt;Lan&lt;/u&gt;" tooltip="LamBai.Lan · int · NOT NULL" id="RfOtExa82c3IiUZDtT3h-131">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="2125" y="906.5" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="TuVietSai" tooltip="LamBai.TuVietSai · longtext · NULL" id="RfOtExa82c3IiUZDtT3h-132">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="2125" y="1051.5" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="TuDung" tooltip="LamBai.TuDung · longtext · NULL" id="RfOtExa82c3IiUZDtT3h-133">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="2325" y="903.5" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="SoLanSai" tooltip="LamBai.SoLanSai · int · NOT NULL · DEFAULT 0" id="RfOtExa82c3IiUZDtT3h-134">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="2405" y="955.5" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="GoiYCaiThien" tooltip="LamBai.GoiYCaiThien · longtext · NULL" id="RfOtExa82c3IiUZDtT3h-135">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="2435" y="1013.5" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="NgayLam" tooltip="LamBai.NgayLam · datetime · NOT NULL · DEFAULT CURRENT_TIMESTAMP" id="RfOtExa82c3IiUZDtT3h-136">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="2325" y="1059.5" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="CauChep" tooltip="Câu chép trong bài nghe" id="RfOtExa82c3IiUZDtT3h-137">
+          <mxCell parent="1" style="rounded=0;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=19;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.6;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="56" width="150" x="2222" y="1476" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;u&gt;MaCau&lt;/u&gt;" tooltip="CauChep.MaCau · int · NOT NULL · AUTO_INCREMENT" id="RfOtExa82c3IiUZDtT3h-138">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="2450" y="1351" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="NoiDungChuan" tooltip="CauChep.NoiDungChuan · longtext · NOT NULL" id="RfOtExa82c3IiUZDtT3h-139">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="2140" y="1554" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="GoiY" tooltip="CauChep.GoiY · varchar(255) · NULL" id="RfOtExa82c3IiUZDtT3h-140">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="2314" y="1590" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="ThuTuCau" tooltip="CauChep.ThuTuCau · int · NOT NULL" id="RfOtExa82c3IiUZDtT3h-141">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="2314" y="1322" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="ThoiGianBatDau" tooltip="CauChep.ThoiGianBatDau · double · NOT NULL" id="RfOtExa82c3IiUZDtT3h-142">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="2440" y="1413" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="ThoiGianKetThuc" tooltip="CauChep.ThoiGianKetThuc · double · NOT NULL" id="RfOtExa82c3IiUZDtT3h-143">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="2420" y="1476" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="TrangThaiDuyet" tooltip="CauChep.TrangThaiDuyet · tinyint(1) · NOT NULL · DEFAULT TRUE" id="RfOtExa82c3IiUZDtT3h-144">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="2405" y="1541" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="Có&lt;br&gt;lộ trình" tooltip="FK_LoTrinh_TaiKhoan LoTrinh.MaTK → TaiKhoan.MaTK ON DELETE CASCADE" id="RfOtExa82c3IiUZDtT3h-145">
+          <mxCell parent="1" style="rhombus;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.4;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="74" width="148" x="994" y="700" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="Theo&lt;br&gt;danh mục" tooltip="FK_LoTrinh_DanhMuc LoTrinh.MaDM → DanhMuc.MaDM ON DELETE SET NULL" id="RfOtExa82c3IiUZDtT3h-146">
+          <mxCell parent="1" style="rhombus;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.4;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="74" width="148" x="992" y="1155.75" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="Chứa&lt;br&gt;bài học" tooltip="FK_BaiHoc_DanhMuc BaiHoc.MaDM → DanhMuc.MaDM ON DELETE CASCADE" id="RfOtExa82c3IiUZDtT3h-147">
+          <mxCell parent="1" style="rhombus;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.4;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="74" width="148" x="1275" y="1620" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="Tạo&lt;br&gt;ghi chú" tooltip="FK_GhiChu_TaiKhoan GhiChu.MaTK → TaiKhoan.MaTK ON DELETE CASCADE" id="RfOtExa82c3IiUZDtT3h-148">
+          <mxCell parent="1" style="rhombus;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.4;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="74" width="148" x="1202" y="1080" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="Có&lt;br&gt;ghi chú" tooltip="FK_GhiChu_BaiHoc GhiChu.MaBH → BaiHoc.MaBH ON DELETE CASCADE" id="RfOtExa82c3IiUZDtT3h-149">
+          <mxCell parent="1" style="rhombus;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.4;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="74" width="148" x="1201" y="1467" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="Lưu&lt;br&gt;từ vựng" tooltip="FK_TuVung_TaiKhoan TuVung.MaTK → TaiKhoan.MaTK ON DELETE CASCADE" id="RfOtExa82c3IiUZDtT3h-150">
+          <mxCell parent="1" style="rhombus;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.4;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="74" width="148" x="1397" y="690" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="Cho&lt;br&gt;ngữ cảnh" tooltip="FK_TuVung_BaiHoc TuVung.MaBH → BaiHoc.MaBH ON DELETE SET NULL" id="RfOtExa82c3IiUZDtT3h-151">
+          <mxCell parent="1" style="rhombus;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.4;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="74" width="148" x="1397" y="1226" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="Gửi&lt;br&gt;đánh giá" tooltip="FK_DanhGia_TaiKhoan_MaTK DanhGia.MaTK → TaiKhoan.MaTK ON DELETE CASCADE" id="RfOtExa82c3IiUZDtT3h-152">
+          <mxCell parent="1" style="rhombus;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.4;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="74" width="148" x="1791" y="710" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="Nhận&lt;br&gt;đánh giá" tooltip="FK_DanhGia_BaiHoc_MaBH DanhGia.MaBH → BaiHoc.MaBH ON DELETE CASCADE" id="RfOtExa82c3IiUZDtT3h-153">
+          <mxCell parent="1" style="rhombus;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.4;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="74" width="148" x="1791" y="1393" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="Có&lt;br&gt;tiến độ" tooltip="FK_TienDoBaiHoc_TaiKhoan TienDoBaiHoc.MaTK → TaiKhoan.MaTK ON DELETE CASCADE" id="RfOtExa82c3IiUZDtT3h-154">
+          <mxCell parent="1" style="rhombus;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.4;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="74" width="148" x="2036" y="710" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="Ghi nhận&lt;br&gt;tiến độ" tooltip="FK_TienDoBaiHoc_BaiHoc TienDoBaiHoc.MaBH → BaiHoc.MaBH ON DELETE CASCADE" id="RfOtExa82c3IiUZDtT3h-155">
+          <mxCell parent="1" style="rhombus;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.4;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="74" width="148" x="2036" y="1398" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="Làm bài" tooltip="FK_LamBai_TaiKhoan LamBai.MaTK → TaiKhoan.MaTK ON DELETE CASCADE" id="RfOtExa82c3IiUZDtT3h-156">
+          <mxCell parent="1" style="rhombus;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.4;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="74" width="148" x="2220" y="710" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="Trả lời&lt;br&gt;câu chép" tooltip="FK_LamBai_CauChep LamBai.MaCau → CauChep.MaCau ON DELETE CASCADE" id="RfOtExa82c3IiUZDtT3h-157">
+          <mxCell parent="1" style="rhombus;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.4;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="74" width="148" x="2222" y="1248" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="Có&lt;br&gt;câu chép" tooltip="FK_CauChep_BaiHoc CauChep.MaBH → BaiHoc.MaBH ON DELETE CASCADE" id="RfOtExa82c3IiUZDtT3h-158">
+          <mxCell parent="1" style="rhombus;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.4;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="74" width="148" x="2036" y="1620" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="Tạo&lt;br&gt;bài học" tooltip="FK_BaiHoc_TaiKhoan BaiHoc.MaTK → TaiKhoan.MaTK ON DELETE SET NULL" id="RfOtExa82c3IiUZDtT3h-159">
+          <mxCell parent="1" style="rhombus;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.4;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="74" width="148" x="1626" y="1262" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;u&gt;MaTK, MaBH&lt;/u&gt;" tooltip="TienDoBaiHoc.NgayCapNhat · datetime · NOT NULL · DEFAULT CURRENT_TIMESTAMP" id="RfOtExa82c3IiUZDtT3h-160">
+          <mxCell parent="1" style="ellipse;html=1;whiteSpace=wrap;overflow=visible;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;spacingTop=0;spacingBottom=0;strokeWidth=1.15;rounded=0;labelBackgroundColor=none;" vertex="1">
+            <mxGeometry height="52" width="146" x="1939" y="1103.75" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-161" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-127" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=1;entryY=1;entryDx=0;entryDy=0;exitX=0.25;exitY=0;exitDx=0;exitDy=0;fontColor=default;" target="RfOtExa82c3IiUZDtT3h-160" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="2400" y="1443.25" as="sourcePoint" />
+            <mxPoint x="2450" y="1393.25" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="RfOtExa82c3IiUZDtT3h-163" edge="1" parent="1" source="RfOtExa82c3IiUZDtT3h-87" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" target="RfOtExa82c3IiUZDtT3h-83" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1740" y="400" as="sourcePoint" />
+            <mxPoint x="1790" y="350" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

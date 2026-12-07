@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ERD English Listening System</title>
+<style>
+:root{color:#19382f;background:#f8f5ee;font:16px Arial,sans-serif}
+body{margin:0}
+h1{font-size:25px;margin:0 0 12px}
+nav{padding:22px 24px 18px;border-bottom:1px solid #e4ddd0}
+nav ul{display:flex;list-style:none;gap:8px 24px;flex-wrap:wrap;padding:0;margin:0}
+a{color:#19382f;text-underline-offset:3px}
+section{scroll-margin-top:12px;margin:16px 0 26px}
+.viewport{overflow:auto;border-block:1px solid #e4ddd0}
+.viewport:focus-visible{outline:2px solid #142f28;outline-offset:-2px}
+svg{display:block;width:max(100%, var(--min-width));height:auto}
+@page{size:A3 landscape;margin:10mm}
+@media print{nav{display:none}section{break-after:page;margin:0}section:last-child{break-after:auto}.viewport{overflow:visible;border:0}svg{width:100%;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<nav aria-label="Mục lục ERD"><h1>ERD English Listening System</h1><ul><li><a href="#erd-chen">ERD tổng thể</a></li><li><a href="#erd-noi-dung">Tài khoản và nội dung học</a></li><li><a href="#erd-hoat-dong">Hoạt động học tập</a></li></ul></nav>
+<main>
+<section id="erd-chen" aria-label="ERD tổng thể"><div class="viewport" role="region" aria-label="Cuộn để xem erd tổng thể" tabindex="0" style="--min-width:1900px">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="erd-chen-title erd-chen-desc" viewBox="0 0 3240 1725" width="3240" height="1725" style="font-family:Arial,sans-serif"><title id="erd-chen-title">ERD English Listening System</title><desc id="erd-chen-desc">10 thực thể, 52 thuộc tính và 15 quan hệ theo ký pháp Chen</desc><rect width="100%" height="100%" fill="#f8f5ee"/>
+<polyline points="1516,265 1476,149 1465,149" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-TaiKhoan.MaTK"></polyline>
+<polyline points="1516,276 1476,206 1465,206" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-TaiKhoan.TenDangNhap"></polyline>
+<polyline points="1516,287 1476,263 1465,263" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-TaiKhoan.MatKhau"></polyline>
+<polyline points="1516,298 1476,320 1465,320" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-TaiKhoan.HoTen"></polyline>
+<polyline points="1516,309 1476,377 1465,377" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-TaiKhoan.Email"></polyline>
+<polyline points="1724,270.5 1764,177.5 1775,177.5" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-TaiKhoan.VaiTro"></polyline>
+<polyline points="1724,281.5 1764,234.5 1775,234.5" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-TaiKhoan.DiemTichLuy"></polyline>
+<polyline points="1724,292.5 1764,291.5 1775,291.5" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-TaiKhoan.TrangThaiTK"></polyline>
+<polyline points="1724,303.5 1764,348.5 1775,348.5" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-TaiKhoan.ChoDuyet"></polyline>
+<polyline points="1516,1448.5 1476,1434.5 1465,1434.5" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-BaiHoc.MaBH"></polyline>
+<polyline points="1516,1481.5 1476,1605.5 1465,1605.5" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-BaiHoc.TenBH"></polyline>
+<polyline points="1724,1448.5 1764,1434.5 1775,1434.5" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-BaiHoc.CapDo"></polyline>
+<polyline points="1724,1459.5 1764,1491.5 1775,1491.5" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-BaiHoc.AudioUrl"></polyline>
+<polyline points="1724,1470.5 1764,1548.5 1775,1548.5" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-BaiHoc.YoutubeUrl"></polyline>
+<polyline points="1724,1481.5 1764,1605.5 1775,1605.5" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-BaiHoc.NgayTao"></polyline>
+<polyline points="203,673.5 195,604.5 184,604.5" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-LoTrinh.MaLT"></polyline>
+<polyline points="203,706.5 195,775.5 184,775.5" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-LoTrinh.TenLT"></polyline>
+<polyline points="353,679 361,633 372,633" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-LoTrinh.TrangThaiLT"></polyline>
+<polyline points="353,690 361,690 372,690" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-LoTrinh.CauHienTai"></polyline>
+<polyline points="353,701 361,747 372,747" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-LoTrinh.NgayCapNhat"></polyline>
+<polyline points="203,1053.5 195,1030.5 184,1030.5" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-DanhMuc.MaDM"></polyline>
+<polyline points="203,1064.5 195,1087.5 184,1087.5" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-DanhMuc.TenDM"></polyline>
+<polyline points="353,1053.5 361,1030.5 372,1030.5" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-DanhMuc.MoTa"></polyline>
+<polyline points="353,1064.5 361,1087.5 368,1087.5" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-DanhMuc.TrangThaiHienThi"></polyline>
+<polyline points="679,851 671,805 660,805" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-GhiChu.MaGC"></polyline>
+<polyline points="829,856.5 837,833.5 848,833.5" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-GhiChu.NoiDungGC"></polyline>
+<polyline points="829,867.5 837,890.5 848,890.5" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-GhiChu.NgayTaoGC"></polyline>
+<polyline points="1189,845.5 1181,776.5 1170,776.5" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-TuVung.MaTV"></polyline>
+<polyline points="1189,878.5 1181,947.5 1170,947.5" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-TuVung.TuTiengAnh"></polyline>
+<polyline points="1339,845.5 1347,776.5 1358,776.5" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-TuVung.PhienAm"></polyline>
+<polyline points="1339,856.5 1347,833.5 1358,833.5" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-TuVung.NghiaNguCanh"></polyline>
+<polyline points="1339,867.5 1347,890.5 1358,890.5" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-TuVung.ViDu"></polyline>
+<polyline points="1339,878.5 1347,947.5 1358,947.5" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-TuVung.TrangThaiOnTap"></polyline>
+<polyline points="1901,851 1893,805 1882,805" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-DanhGia.MaDG"></polyline>
+<polyline points="2051,851 2059,805 2070,805" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-DanhGia.SoSao"></polyline>
+<polyline points="2051,862 2059,862 2070,862" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-DanhGia.NhanXet"></polyline>
+<polyline points="2051,873 2059,919 2070,919" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-DanhGia.NgayDanhGia"></polyline>
+<polyline points="2561,856.5 2569,833.5 2580,833.5" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-TienDoBaiHoc.MucDoHoanThanh"></polyline>
+<polyline points="2561,867.5 2569,890.5 2580,890.5" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-TienDoBaiHoc.NgayCapNhat"></polyline>
+<polyline points="2887,695.5 2879,718.5 2868,718.5" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-LamBai.Lan"></polyline>
+<polyline points="2887,706.5 2879,775.5 2868,775.5" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-LamBai.TuVietSai"></polyline>
+<polyline points="3037,673.5 3045,604.5 3056,604.5" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-LamBai.TuDung"></polyline>
+<polyline points="3037,684.5 3045,661.5 3056,661.5" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-LamBai.SoLanSai"></polyline>
+<polyline points="3037,695.5 3045,718.5 3056,718.5" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-LamBai.GoiYCaiThien"></polyline>
+<polyline points="3037,706.5 3045,775.5 3056,775.5" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-LamBai.NgayLam"></polyline>
+<polyline points="2887,1042.5 2879,973.5 2868,973.5" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-CauChep.MaCau"></polyline>
+<polyline points="2887,1064.5 2879,1087.5 2868,1087.5" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-CauChep.NoiDungChuan"></polyline>
+<polyline points="2887,1075.5 2879,1144.5 2868,1144.5" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-CauChep.GoiY"></polyline>
+<polyline points="3037,1042.5 3045,973.5 3056,973.5" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-CauChep.ThuTuCau"></polyline>
+<polyline points="3037,1053.5 3045,1030.5 3056,1030.5" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-CauChep.ThoiGianBatDau"></polyline>
+<polyline points="3037,1064.5 3045,1087.5 3056,1087.5" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-CauChep.ThoiGianKetThuc"></polyline>
+<polyline points="3037,1075.5 3045,1144.5 3056,1144.5" fill="none" stroke="#597267" stroke-width="1.05" stroke-linejoin="round" stroke-dasharray="none" data-id="attr-CauChep.TrangThaiDuyet"></polyline>
+<polyline points="1542,318 1542,421 278,421 278,503" fill="none" stroke="#48645a" stroke-width="1.55" stroke-linejoin="round" stroke-dasharray="none" data-id="rel-LoTrinh.MaTK-TaiKhoan"><title>FK_LoTrinh_TaiKhoan
+LoTrinh.MaTK → TaiKhoan.MaTK
+ON DELETE CASCADE</title></polyline>
+<polyline points="278,662 278,577" fill="none" stroke="#48645a" stroke-width="1.55" stroke-linejoin="round" stroke-dasharray="none" data-id="rel-LoTrinh.MaTK-LoTrinh"><title>FK_LoTrinh_TaiKhoan
+LoTrinh.MaTK → TaiKhoan.MaTK
+ON DELETE CASCADE</title></polyline>
+<polyline points="278,718 278,837" fill="none" stroke="#5c4c3f" stroke-width="1.55" stroke-linejoin="round" stroke-dasharray="7 4" data-id="rel-LoTrinh.MaDM-LoTrinh"><title>FK_LoTrinh_DanhMuc
+LoTrinh.MaDM → DanhMuc.MaDM
+ON DELETE SET NULL</title></polyline>
+<polyline points="278,1031 278,911" fill="none" stroke="#5c4c3f" stroke-width="1.55" stroke-linejoin="round" stroke-dasharray="7 4" data-id="rel-LoTrinh.MaDM-DanhMuc"><title>FK_LoTrinh_DanhMuc
+LoTrinh.MaDM → DanhMuc.MaDM
+ON DELETE SET NULL</title></polyline>
+<polyline points="278,1087 278,1173" fill="none" stroke="#48645a" stroke-width="1.55" stroke-linejoin="round" stroke-dasharray="none" data-id="rel-BaiHoc.MaDM-DanhMuc"><title>FK_BaiHoc_DanhMuc
+BaiHoc.MaDM → DanhMuc.MaDM
+ON DELETE CASCADE</title></polyline>
+<polyline points="1542,1434 1542,1366 278,1366 278,1247" fill="none" stroke="#48645a" stroke-width="1.55" stroke-linejoin="round" stroke-dasharray="none" data-id="rel-BaiHoc.MaDM-BaiHoc"><title>FK_BaiHoc_DanhMuc
+BaiHoc.MaDM → DanhMuc.MaDM
+ON DELETE CASCADE</title></polyline>
+<polyline points="1569,318 1569,448 754,448 754,503" fill="none" stroke="#48645a" stroke-width="1.55" stroke-linejoin="round" stroke-dasharray="none" data-id="rel-GhiChu.MaTK-TaiKhoan"><title>FK_GhiChu_TaiKhoan
+GhiChu.MaTK → TaiKhoan.MaTK
+ON DELETE CASCADE</title></polyline>
+<polyline points="754,834 754,577" fill="none" stroke="#48645a" stroke-width="1.55" stroke-linejoin="round" stroke-dasharray="none" data-id="rel-GhiChu.MaTK-GhiChu"><title>FK_GhiChu_TaiKhoan
+GhiChu.MaTK → TaiKhoan.MaTK
+ON DELETE CASCADE</title></polyline>
+<polyline points="754,890 754,1173" fill="none" stroke="#48645a" stroke-width="1.55" stroke-linejoin="round" stroke-dasharray="none" data-id="rel-GhiChu.MaBH-GhiChu"><title>FK_GhiChu_BaiHoc
+GhiChu.MaBH → BaiHoc.MaBH
+ON DELETE CASCADE</title></polyline>
+<polyline points="1569,1434 1569,1339 754,1339 754,1247" fill="none" stroke="#48645a" stroke-width="1.55" stroke-linejoin="round" stroke-dasharray="none" data-id="rel-GhiChu.MaBH-BaiHoc"><title>FK_GhiChu_BaiHoc
+GhiChu.MaBH → BaiHoc.MaBH
+ON DELETE CASCADE</title></polyline>
+<polyline points="1596,318 1596,475 1264,475 1264,503" fill="none" stroke="#48645a" stroke-width="1.55" stroke-linejoin="round" stroke-dasharray="none" data-id="rel-TuVung.MaTK-TaiKhoan"><title>FK_TuVung_TaiKhoan
+TuVung.MaTK → TaiKhoan.MaTK
+ON DELETE CASCADE</title></polyline>
+<polyline points="1264,834 1264,577" fill="none" stroke="#48645a" stroke-width="1.55" stroke-linejoin="round" stroke-dasharray="none" data-id="rel-TuVung.MaTK-TuVung"><title>FK_TuVung_TaiKhoan
+TuVung.MaTK → TaiKhoan.MaTK
+ON DELETE CASCADE</title></polyline>
+<polyline points="1264,890 1264,1173" fill="none" stroke="#5c4c3f" stroke-width="1.55" stroke-linejoin="round" stroke-dasharray="7 4" data-id="rel-TuVung.MaBH-TuVung"><title>FK_TuVung_BaiHoc
+TuVung.MaBH → BaiHoc.MaBH
+ON DELETE SET NULL</title></polyline>
+<polyline points="1596,1434 1596,1312 1264,1312 1264,1247" fill="none" stroke="#5c4c3f" stroke-width="1.55" stroke-linejoin="round" stroke-dasharray="7 4" data-id="rel-TuVung.MaBH-BaiHoc"><title>FK_TuVung_BaiHoc
+TuVung.MaBH → BaiHoc.MaBH
+ON DELETE SET NULL</title></polyline>
+<polyline points="1644,318 1644,475 1976,475 1976,503" fill="none" stroke="#48645a" stroke-width="1.55" stroke-linejoin="round" stroke-dasharray="none" data-id="rel-DanhGia.MaTK-TaiKhoan"><title>FK_DanhGia_TaiKhoan_MaTK
+DanhGia.MaTK → TaiKhoan.MaTK
+ON DELETE CASCADE</title></polyline>
+<polyline points="1976,834 1976,577" fill="none" stroke="#48645a" stroke-width="1.55" stroke-linejoin="round" stroke-dasharray="none" data-id="rel-DanhGia.MaTK-DanhGia"><title>FK_DanhGia_TaiKhoan_MaTK
+DanhGia.MaTK → TaiKhoan.MaTK
+ON DELETE CASCADE</title></polyline>
+<polyline points="1976,890 1976,1173" fill="none" stroke="#48645a" stroke-width="1.55" stroke-linejoin="round" stroke-dasharray="none" data-id="rel-DanhGia.MaBH-DanhGia"><title>FK_DanhGia_BaiHoc_MaBH
+DanhGia.MaBH → BaiHoc.MaBH
+ON DELETE CASCADE</title></polyline>
+<polyline points="1644,1434 1644,1312 1976,1312 1976,1247" fill="none" stroke="#48645a" stroke-width="1.55" stroke-linejoin="round" stroke-dasharray="none" data-id="rel-DanhGia.MaBH-BaiHoc"><title>FK_DanhGia_BaiHoc_MaBH
+DanhGia.MaBH → BaiHoc.MaBH
+ON DELETE CASCADE</title></polyline>
+<polyline points="1671,318 1671,448 2486,448 2486,503" fill="none" stroke="#48645a" stroke-width="1.55" stroke-linejoin="round" stroke-dasharray="none" data-id="rel-TienDoBaiHoc.MaTK-TaiKhoan"><title>FK_TienDoBaiHoc_TaiKhoan
+TienDoBaiHoc.MaTK → TaiKhoan.MaTK
+ON DELETE CASCADE</title></polyline>
+<polyline points="2486,834 2486,577" fill="none" stroke="#48645a" stroke-width="1.55" stroke-linejoin="round" stroke-dasharray="none" data-id="rel-TienDoBaiHoc.MaTK-TienDoBaiHoc"><title>FK_TienDoBaiHoc_TaiKhoan
+TienDoBaiHoc.MaTK → TaiKhoan.MaTK
+ON DELETE CASCADE</title></polyline>
+<polyline points="2486,890 2486,1173" fill="none" stroke="#48645a" stroke-width="1.55" stroke-linejoin="round" stroke-dasharray="none" data-id="rel-TienDoBaiHoc.MaBH-TienDoBaiHoc"><title>FK_TienDoBaiHoc_BaiHoc
+TienDoBaiHoc.MaBH → BaiHoc.MaBH
+ON DELETE CASCADE</title></polyline>
+<polyline points="1671,1434 1671,1339 2486,1339 2486,1247" fill="none" stroke="#48645a" stroke-width="1.55" stroke-linejoin="round" stroke-dasharray="none" data-id="rel-TienDoBaiHoc.MaBH-BaiHoc"><title>FK_TienDoBaiHoc_BaiHoc
+TienDoBaiHoc.MaBH → BaiHoc.MaBH
+ON DELETE CASCADE</title></polyline>
+<polyline points="1698,318 1698,421 2962,421 2962,503" fill="none" stroke="#48645a" stroke-width="1.55" stroke-linejoin="round" stroke-dasharray="none" data-id="rel-LamBai.MaTK-TaiKhoan"><title>FK_LamBai_TaiKhoan
+LamBai.MaTK → TaiKhoan.MaTK
+ON DELETE CASCADE</title></polyline>
+<polyline points="2962,662 2962,577" fill="none" stroke="#48645a" stroke-width="1.55" stroke-linejoin="round" stroke-dasharray="none" data-id="rel-LamBai.MaTK-LamBai"><title>FK_LamBai_TaiKhoan
+LamBai.MaTK → TaiKhoan.MaTK
+ON DELETE CASCADE</title></polyline>
+<polyline points="2962,718 2962,837" fill="none" stroke="#48645a" stroke-width="1.55" stroke-linejoin="round" stroke-dasharray="none" data-id="rel-LamBai.MaCau-LamBai"><title>FK_LamBai_CauChep
+LamBai.MaCau → CauChep.MaCau
+ON DELETE CASCADE</title></polyline>
+<polyline points="2962,1031 2962,911" fill="none" stroke="#48645a" stroke-width="1.55" stroke-linejoin="round" stroke-dasharray="none" data-id="rel-LamBai.MaCau-CauChep"><title>FK_LamBai_CauChep
+LamBai.MaCau → CauChep.MaCau
+ON DELETE CASCADE</title></polyline>
+<polyline points="2962,1087 2962,1173" fill="none" stroke="#48645a" stroke-width="1.55" stroke-linejoin="round" stroke-dasharray="none" data-id="rel-CauChep.MaBH-CauChep"><title>FK_CauChep_BaiHoc
+CauChep.MaBH → BaiHoc.MaBH
+ON DELETE CASCADE</title></polyline>
+<polyline points="1698,1434 1698,1366 2962,1366 2962,1247" fill="none" stroke="#48645a" stroke-width="1.55" stroke-linejoin="round" stroke-dasharray="none" data-id="rel-CauChep.MaBH-BaiHoc"><title>FK_CauChep_BaiHoc
+CauChep.MaBH → BaiHoc.MaBH
+ON DELETE CASCADE</title></polyline>
+<polyline points="1620,318 1620,825" fill="none" stroke="#5c4c3f" stroke-width="1.55" stroke-linejoin="round" stroke-dasharray="7 4" data-id="rel-BaiHoc.MaTK-TaiKhoan"><title>FK_BaiHoc_TaiKhoan
+BaiHoc.MaTK → TaiKhoan.MaTK
+ON DELETE SET NULL</title></polyline>
+<polyline points="1620,1434 1620,899" fill="none" stroke="#5c4c3f" stroke-width="1.55" stroke-linejoin="round" stroke-dasharray="7 4" data-id="rel-BaiHoc.MaTK-BaiHoc"><title>FK_BaiHoc_TaiKhoan
+BaiHoc.MaTK → TaiKhoan.MaTK
+ON DELETE SET NULL</title></polyline>
+<g data-id="title-bg"><rect x="0" y="0" width="3240" height="108" fill="#142f28" stroke="none" stroke-width="1.2"/></g>
+<g data-id="TaiKhoan"><title>Tài khoản và quyền truy cập</title><rect x="1516" y="256" width="208" height="62" fill="#142f28" stroke="#142f28" stroke-width="1.6"/><text x="1620" y="287" text-anchor="middle" dominant-baseline="central" font-size="25" font-weight="700" fill="#fffcf6" text-decoration="none">TaiKhoan</text></g>
+<g data-id="TaiKhoan.MaTK"><title>TaiKhoan.MaTK · int · NOT NULL · AUTO_INCREMENT</title><ellipse cx="1392" cy="149" rx="73" ry="26" fill="#e4ece3" stroke="#597267" stroke-width="1.15"/><text x="1392" y="142" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="underline">MaTK</text><text x="1392" y="158" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">int · PK</text></g>
+<g data-id="TaiKhoan.TenDangNhap"><title>TaiKhoan.TenDangNhap · varchar(50) · NOT NULL</title><ellipse cx="1392" cy="206" rx="73" ry="26" fill="#fffcf6" stroke="#597267" stroke-width="1.15"/><text x="1392" y="199" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">TenDangNhap</text><text x="1392" y="215" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">varchar(50)</text></g>
+<g data-id="TaiKhoan.MatKhau"><title>TaiKhoan.MatKhau · varchar(255) · NOT NULL</title><ellipse cx="1392" cy="263" rx="73" ry="26" fill="#fffcf6" stroke="#597267" stroke-width="1.15"/><text x="1392" y="256" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">MatKhau</text><text x="1392" y="272" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">varchar(255)</text></g>
+<g data-id="TaiKhoan.HoTen"><title>TaiKhoan.HoTen · varchar(100) · NOT NULL</title><ellipse cx="1392" cy="320" rx="73" ry="26" fill="#fffcf6" stroke="#597267" stroke-width="1.15"/><text x="1392" y="313" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">HoTen</text><text x="1392" y="329" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">varchar(100)</text></g>
+<g data-id="TaiKhoan.Email"><title>TaiKhoan.Email · varchar(150) · NULL</title><ellipse cx="1392" cy="377" rx="73" ry="26" fill="#fffcf6" stroke="#597267" stroke-width="1.15"/><text x="1392" y="370" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">Email</text><text x="1392" y="386" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">varchar(150) · NULL</text></g>
+<g data-id="TaiKhoan.VaiTro"><title>TaiKhoan.VaiTro · varchar(20) · NOT NULL · DEFAULT 'Student'</title><ellipse cx="1848" cy="177.5" rx="73" ry="26" fill="#fffcf6" stroke="#597267" stroke-width="1.15"/><text x="1848" y="170.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">VaiTro</text><text x="1848" y="186.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">varchar(20)</text></g>
+<g data-id="TaiKhoan.DiemTichLuy"><title>TaiKhoan.DiemTichLuy · int · NOT NULL · DEFAULT 0</title><ellipse cx="1848" cy="234.5" rx="73" ry="26" fill="#fffcf6" stroke="#597267" stroke-width="1.15"/><text x="1848" y="227.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">DiemTichLuy</text><text x="1848" y="243.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">int</text></g>
+<g data-id="TaiKhoan.TrangThaiTK"><title>TaiKhoan.TrangThaiTK · tinyint(1) · NOT NULL · DEFAULT TRUE</title><ellipse cx="1848" cy="291.5" rx="73" ry="26" fill="#fffcf6" stroke="#597267" stroke-width="1.15"/><text x="1848" y="284.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">TrangThaiTK</text><text x="1848" y="300.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">tinyint(1)</text></g>
+<g data-id="TaiKhoan.ChoDuyet"><title>TaiKhoan.ChoDuyet · tinyint(1) · NOT NULL · DEFAULT FALSE</title><ellipse cx="1848" cy="348.5" rx="73" ry="26" fill="#fffcf6" stroke="#597267" stroke-width="1.15"/><text x="1848" y="341.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">ChoDuyet</text><text x="1848" y="357.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">tinyint(1)</text></g>
+<g data-id="BaiHoc"><title>Nội dung bài nghe</title><rect x="1516" y="1434" width="208" height="62" fill="#142f28" stroke="#142f28" stroke-width="1.6"/><text x="1620" y="1465" text-anchor="middle" dominant-baseline="central" font-size="25" font-weight="700" fill="#fffcf6" text-decoration="none">BaiHoc</text></g>
+<g data-id="BaiHoc.MaBH"><title>BaiHoc.MaBH · int · NOT NULL · AUTO_INCREMENT</title><ellipse cx="1392" cy="1434.5" rx="73" ry="26" fill="#e4ece3" stroke="#597267" stroke-width="1.15"/><text x="1392" y="1427.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="underline">MaBH</text><text x="1392" y="1443.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">int · PK</text></g>
+<g data-id="BaiHoc.TenBH"><title>BaiHoc.TenBH · varchar(200) · NOT NULL</title><ellipse cx="1392" cy="1605.5" rx="73" ry="26" fill="#fffcf6" stroke="#597267" stroke-width="1.15"/><text x="1392" y="1598.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">TenBH</text><text x="1392" y="1614.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">varchar(200)</text></g>
+<g data-id="BaiHoc.CapDo"><title>BaiHoc.CapDo · varchar(50) · NOT NULL</title><ellipse cx="1848" cy="1434.5" rx="73" ry="26" fill="#fffcf6" stroke="#597267" stroke-width="1.15"/><text x="1848" y="1427.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">CapDo</text><text x="1848" y="1443.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">varchar(50)</text></g>
+<g data-id="BaiHoc.AudioUrl"><title>BaiHoc.AudioUrl · varchar(255) · NULL</title><ellipse cx="1848" cy="1491.5" rx="73" ry="26" fill="#fffcf6" stroke="#597267" stroke-width="1.15"/><text x="1848" y="1484.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">AudioUrl</text><text x="1848" y="1500.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">varchar(255) · NULL</text></g>
+<g data-id="BaiHoc.YoutubeUrl"><title>BaiHoc.YoutubeUrl · varchar(255) · NULL</title><ellipse cx="1848" cy="1548.5" rx="73" ry="26" fill="#fffcf6" stroke="#597267" stroke-width="1.15"/><text x="1848" y="1541.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">YoutubeUrl</text><text x="1848" y="1557.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">varchar(255) · NULL</text></g>
+<g data-id="BaiHoc.NgayTao"><title>BaiHoc.NgayTao · datetime · NOT NULL · DEFAULT CURRENT_TIMESTAMP</title><ellipse cx="1848" cy="1605.5" rx="73" ry="26" fill="#fffcf6" stroke="#597267" stroke-width="1.15"/><text x="1848" y="1598.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">NgayTao</text><text x="1848" y="1614.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">datetime</text></g>
+<g data-id="LoTrinh"><title>Lộ trình của học viên</title><rect x="203" y="662" width="150" height="56" fill="#e4ece3" stroke="#142f28" stroke-width="1.6"/><text x="278" y="690" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#19382f" text-decoration="none">LoTrinh</text></g>
+<g data-id="LoTrinh.MaLT"><title>LoTrinh.MaLT · int · NOT NULL · AUTO_INCREMENT</title><ellipse cx="111" cy="604.5" rx="73" ry="26" fill="#e4ece3" stroke="#597267" stroke-width="1.15"/><text x="111" y="597.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="underline">MaLT</text><text x="111" y="613.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">int · PK</text></g>
+<g data-id="LoTrinh.TenLT"><title>LoTrinh.TenLT · varchar(150) · NOT NULL</title><ellipse cx="111" cy="775.5" rx="73" ry="26" fill="#fffcf6" stroke="#597267" stroke-width="1.15"/><text x="111" y="768.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">TenLT</text><text x="111" y="784.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">varchar(150)</text></g>
+<g data-id="LoTrinh.TrangThaiLT"><title>LoTrinh.TrangThaiLT · varchar(50) · NULL · DEFAULT 'Đang học'</title><ellipse cx="445" cy="633" rx="73" ry="26" fill="#fffcf6" stroke="#597267" stroke-width="1.15"/><text x="445" y="626" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">TrangThaiLT</text><text x="445" y="642" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">varchar(50) · NULL</text></g>
+<g data-id="LoTrinh.CauHienTai"><title>LoTrinh.CauHienTai · int · NOT NULL · DEFAULT 1</title><ellipse cx="445" cy="690" rx="73" ry="26" fill="#fffcf6" stroke="#597267" stroke-width="1.15"/><text x="445" y="683" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">CauHienTai</text><text x="445" y="699" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">int</text></g>
+<g data-id="LoTrinh.NgayCapNhat"><title>LoTrinh.NgayCapNhat · datetime · NOT NULL · DEFAULT CURRENT_TIMESTAMP</title><ellipse cx="445" cy="747" rx="73" ry="26" fill="#fffcf6" stroke="#597267" stroke-width="1.15"/><text x="445" y="740" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">NgayCapNhat</text><text x="445" y="756" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">datetime</text></g>
+<g data-id="DanhMuc"><title>Danh mục bài học</title><rect x="203" y="1031" width="150" height="56" fill="#e4ece3" stroke="#142f28" stroke-width="1.6"/><text x="278" y="1059" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#19382f" text-decoration="none">DanhMuc</text></g>
+<g data-id="DanhMuc.MaDM"><title>DanhMuc.MaDM · int · NOT NULL · AUTO_INCREMENT</title><ellipse cx="111" cy="1030.5" rx="73" ry="26" fill="#e4ece3" stroke="#597267" stroke-width="1.15"/><text x="111" y="1023.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="underline">MaDM</text><text x="111" y="1039.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">int · PK</text></g>
+<g data-id="DanhMuc.TenDM"><title>DanhMuc.TenDM · varchar(100) · NOT NULL</title><ellipse cx="111" cy="1087.5" rx="73" ry="26" fill="#fffcf6" stroke="#597267" stroke-width="1.15"/><text x="111" y="1080.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">TenDM</text><text x="111" y="1096.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">varchar(100)</text></g>
+<g data-id="DanhMuc.MoTa"><title>DanhMuc.MoTa · longtext · NULL</title><ellipse cx="445" cy="1030.5" rx="73" ry="26" fill="#fffcf6" stroke="#597267" stroke-width="1.15"/><text x="445" y="1023.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">MoTa</text><text x="445" y="1039.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">longtext · NULL</text></g>
+<g data-id="DanhMuc.TrangThaiHienThi"><title>DanhMuc.TrangThaiHienThi · tinyint(1) · NOT NULL · DEFAULT TRUE</title><ellipse cx="445" cy="1087.5" rx="77" ry="26" fill="#fffcf6" stroke="#597267" stroke-width="1.15"/><text x="445" y="1080.5" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">TrangThaiHienThi</text><text x="445" y="1096.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">tinyint(1)</text></g>
+<g data-id="GhiChu"><title>Ghi chú của học viên theo bài</title><rect x="679" y="834" width="150" height="56" fill="#e4ece3" stroke="#142f28" stroke-width="1.6"/><text x="754" y="862" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#19382f" text-decoration="none">GhiChu</text></g>
+<g data-id="GhiChu.MaGC"><title>GhiChu.MaGC · int · NOT NULL · AUTO_INCREMENT</title><ellipse cx="587" cy="805" rx="73" ry="26" fill="#e4ece3" stroke="#597267" stroke-width="1.15"/><text x="587" y="798" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="underline">MaGC</text><text x="587" y="814" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">int · PK</text></g>
+<g data-id="GhiChu.NoiDungGC"><title>GhiChu.NoiDungGC · longtext · NOT NULL</title><ellipse cx="921" cy="833.5" rx="73" ry="26" fill="#fffcf6" stroke="#597267" stroke-width="1.15"/><text x="921" y="826.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">NoiDungGC</text><text x="921" y="842.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">longtext</text></g>
+<g data-id="GhiChu.NgayTaoGC"><title>GhiChu.NgayTaoGC · datetime · NOT NULL · DEFAULT CURRENT_TIMESTAMP</title><ellipse cx="921" cy="890.5" rx="73" ry="26" fill="#fffcf6" stroke="#597267" stroke-width="1.15"/><text x="921" y="883.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">NgayTaoGC</text><text x="921" y="899.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">datetime</text></g>
+<g data-id="TuVung"><title>Từ vựng đã lưu</title><rect x="1189" y="834" width="150" height="56" fill="#e4ece3" stroke="#142f28" stroke-width="1.6"/><text x="1264" y="862" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#19382f" text-decoration="none">TuVung</text></g>
+<g data-id="TuVung.MaTV"><title>TuVung.MaTV · int · NOT NULL · AUTO_INCREMENT</title><ellipse cx="1097" cy="776.5" rx="73" ry="26" fill="#e4ece3" stroke="#597267" stroke-width="1.15"/><text x="1097" y="769.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="underline">MaTV</text><text x="1097" y="785.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">int · PK</text></g>
+<g data-id="TuVung.TuTiengAnh"><title>TuVung.TuTiengAnh · varchar(100) · NOT NULL</title><ellipse cx="1097" cy="947.5" rx="73" ry="26" fill="#fffcf6" stroke="#597267" stroke-width="1.15"/><text x="1097" y="940.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">TuTiengAnh</text><text x="1097" y="956.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">varchar(100)</text></g>
+<g data-id="TuVung.PhienAm"><title>TuVung.PhienAm · varchar(100) · NULL</title><ellipse cx="1431" cy="776.5" rx="73" ry="26" fill="#fffcf6" stroke="#597267" stroke-width="1.15"/><text x="1431" y="769.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">PhienAm</text><text x="1431" y="785.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">varchar(100) · NULL</text></g>
+<g data-id="TuVung.NghiaNguCanh"><title>TuVung.NghiaNguCanh · longtext · NOT NULL</title><ellipse cx="1431" cy="833.5" rx="73" ry="26" fill="#fffcf6" stroke="#597267" stroke-width="1.15"/><text x="1431" y="826.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">NghiaNguCanh</text><text x="1431" y="842.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">longtext</text></g>
+<g data-id="TuVung.ViDu"><title>TuVung.ViDu · longtext · NULL</title><ellipse cx="1431" cy="890.5" rx="73" ry="26" fill="#fffcf6" stroke="#597267" stroke-width="1.15"/><text x="1431" y="883.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">ViDu</text><text x="1431" y="899.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">longtext · NULL</text></g>
+<g data-id="TuVung.TrangThaiOnTap"><title>TuVung.TrangThaiOnTap · tinyint(1) · NOT NULL · DEFAULT FALSE</title><ellipse cx="1431" cy="947.5" rx="73" ry="26" fill="#fffcf6" stroke="#597267" stroke-width="1.15"/><text x="1431" y="940.5" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">TrangThaiOnTap</text><text x="1431" y="956.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">tinyint(1)</text></g>
+<g data-id="DanhGia"><title>Số sao và nhận xét</title><rect x="1901" y="834" width="150" height="56" fill="#e4ece3" stroke="#142f28" stroke-width="1.6"/><text x="1976" y="862" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#19382f" text-decoration="none">DanhGia</text></g>
+<g data-id="DanhGia.MaDG"><title>DanhGia.MaDG · int · NOT NULL · AUTO_INCREMENT</title><ellipse cx="1809" cy="805" rx="73" ry="26" fill="#e4ece3" stroke="#597267" stroke-width="1.15"/><text x="1809" y="798" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="underline">MaDG</text><text x="1809" y="814" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">int · PK</text></g>
+<g data-id="DanhGia.SoSao"><title>DanhGia.SoSao · int · NOT NULL</title><ellipse cx="2143" cy="805" rx="73" ry="26" fill="#fffcf6" stroke="#597267" stroke-width="1.15"/><text x="2143" y="798" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">SoSao</text><text x="2143" y="814" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">int</text></g>
+<g data-id="DanhGia.NhanXet"><title>DanhGia.NhanXet · varchar(500) · NULL</title><ellipse cx="2143" cy="862" rx="73" ry="26" fill="#fffcf6" stroke="#597267" stroke-width="1.15"/><text x="2143" y="855" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">NhanXet</text><text x="2143" y="871" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">varchar(500) · NULL</text></g>
+<g data-id="DanhGia.NgayDanhGia"><title>DanhGia.NgayDanhGia · datetime(6) · NOT NULL · DEFAULT CURRENT_TIMESTAMP(6)</title><ellipse cx="2143" cy="919" rx="73" ry="26" fill="#fffcf6" stroke="#597267" stroke-width="1.15"/><text x="2143" y="912" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">NgayDanhGia</text><text x="2143" y="928" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">datetime(6)</text></g>
+<g data-id="TienDoBaiHoc"><title>Tiến độ theo tài khoản và bài học · Khóa chính ghép: (MaTK, MaBH)</title><rect x="2411" y="834" width="150" height="56" fill="#e4ece3" stroke="#142f28" stroke-width="1.6"/><text x="2486" y="862" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#19382f" text-decoration="none">TienDoBaiHoc</text></g>
+<g data-id="TienDoBaiHoc.MucDoHoanThanh"><title>TienDoBaiHoc.MucDoHoanThanh · decimal(5,2) · NOT NULL · DEFAULT 0</title><ellipse cx="2653" cy="833.5" rx="73" ry="26" fill="#fffcf6" stroke="#597267" stroke-width="1.15"/><text x="2653" y="826.5" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">MucDoHoanThanh</text><text x="2653" y="842.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">decimal(5,2)</text></g>
+<g data-id="TienDoBaiHoc.NgayCapNhat"><title>TienDoBaiHoc.NgayCapNhat · datetime · NOT NULL · DEFAULT CURRENT_TIMESTAMP</title><ellipse cx="2653" cy="890.5" rx="73" ry="26" fill="#fffcf6" stroke="#597267" stroke-width="1.15"/><text x="2653" y="883.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">NgayCapNhat</text><text x="2653" y="899.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">datetime</text></g>
+<g data-id="LamBai"><title>Lần làm một câu chép · Khóa chính ghép: (MaTK, MaCau, Lan)</title><rect x="2887" y="662" width="150" height="56" fill="#e4ece3" stroke="#142f28" stroke-width="1.6"/><text x="2962" y="690" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#19382f" text-decoration="none">LamBai</text></g>
+<g data-id="LamBai.Lan"><title>LamBai.Lan · int · NOT NULL · Thành phần của khóa chính ghép</title><ellipse cx="2795" cy="718.5" rx="73" ry="26" fill="#e4ece3" stroke="#597267" stroke-width="1.15"/><text x="2795" y="711.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="underline">Lan</text><text x="2795" y="727.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">int · PK</text></g>
+<g data-id="LamBai.TuVietSai"><title>LamBai.TuVietSai · longtext · NULL</title><ellipse cx="2795" cy="775.5" rx="73" ry="26" fill="#fffcf6" stroke="#597267" stroke-width="1.15"/><text x="2795" y="768.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">TuVietSai</text><text x="2795" y="784.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">longtext · NULL</text></g>
+<g data-id="LamBai.TuDung"><title>LamBai.TuDung · longtext · NULL</title><ellipse cx="3129" cy="604.5" rx="73" ry="26" fill="#fffcf6" stroke="#597267" stroke-width="1.15"/><text x="3129" y="597.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">TuDung</text><text x="3129" y="613.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">longtext · NULL</text></g>
+<g data-id="LamBai.SoLanSai"><title>LamBai.SoLanSai · int · NOT NULL · DEFAULT 0</title><ellipse cx="3129" cy="661.5" rx="73" ry="26" fill="#fffcf6" stroke="#597267" stroke-width="1.15"/><text x="3129" y="654.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">SoLanSai</text><text x="3129" y="670.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">int</text></g>
+<g data-id="LamBai.GoiYCaiThien"><title>LamBai.GoiYCaiThien · longtext · NULL</title><ellipse cx="3129" cy="718.5" rx="73" ry="26" fill="#fffcf6" stroke="#597267" stroke-width="1.15"/><text x="3129" y="711.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">GoiYCaiThien</text><text x="3129" y="727.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">longtext · NULL</text></g>
+<g data-id="LamBai.NgayLam"><title>LamBai.NgayLam · datetime · NOT NULL · DEFAULT CURRENT_TIMESTAMP</title><ellipse cx="3129" cy="775.5" rx="73" ry="26" fill="#fffcf6" stroke="#597267" stroke-width="1.15"/><text x="3129" y="768.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">NgayLam</text><text x="3129" y="784.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">datetime</text></g>
+<g data-id="CauChep"><title>Câu chép trong bài nghe</title><rect x="2887" y="1031" width="150" height="56" fill="#e4ece3" stroke="#142f28" stroke-width="1.6"/><text x="2962" y="1059" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="700" fill="#19382f" text-decoration="none">CauChep</text></g>
+<g data-id="CauChep.MaCau"><title>CauChep.MaCau · int · NOT NULL · AUTO_INCREMENT</title><ellipse cx="2795" cy="973.5" rx="73" ry="26" fill="#e4ece3" stroke="#597267" stroke-width="1.15"/><text x="2795" y="966.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="underline">MaCau</text><text x="2795" y="982.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">int · PK</text></g>
+<g data-id="CauChep.NoiDungChuan"><title>CauChep.NoiDungChuan · longtext · NOT NULL</title><ellipse cx="2795" cy="1087.5" rx="73" ry="26" fill="#fffcf6" stroke="#597267" stroke-width="1.15"/><text x="2795" y="1080.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">NoiDungChuan</text><text x="2795" y="1096.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">longtext</text></g>
+<g data-id="CauChep.GoiY"><title>CauChep.GoiY · varchar(255) · NULL</title><ellipse cx="2795" cy="1144.5" rx="73" ry="26" fill="#fffcf6" stroke="#597267" stroke-width="1.15"/><text x="2795" y="1137.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">GoiY</text><text x="2795" y="1153.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">varchar(255) · NULL</text></g>
+<g data-id="CauChep.ThuTuCau"><title>CauChep.ThuTuCau · int · NOT NULL</title><ellipse cx="3129" cy="973.5" rx="73" ry="26" fill="#fffcf6" stroke="#597267" stroke-width="1.15"/><text x="3129" y="966.5" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">ThuTuCau</text><text x="3129" y="982.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">int</text></g>
+<g data-id="CauChep.ThoiGianBatDau"><title>CauChep.ThoiGianBatDau · double · NOT NULL</title><ellipse cx="3129" cy="1030.5" rx="73" ry="26" fill="#fffcf6" stroke="#597267" stroke-width="1.15"/><text x="3129" y="1023.5" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">ThoiGianBatDau</text><text x="3129" y="1039.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">double</text></g>
+<g data-id="CauChep.ThoiGianKetThuc"><title>CauChep.ThoiGianKetThuc · double · NOT NULL</title><ellipse cx="3129" cy="1087.5" rx="73" ry="26" fill="#fffcf6" stroke="#597267" stroke-width="1.15"/><text x="3129" y="1080.5" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">ThoiGianKetThuc</text><text x="3129" y="1096.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">double</text></g>
+<g data-id="CauChep.TrangThaiDuyet"><title>CauChep.TrangThaiDuyet · tinyint(1) · NOT NULL · DEFAULT TRUE</title><ellipse cx="3129" cy="1144.5" rx="73" ry="26" fill="#fffcf6" stroke="#597267" stroke-width="1.15"/><text x="3129" y="1137.5" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">TrangThaiDuyet</text><text x="3129" y="1153.5" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#445d53" text-decoration="none">tinyint(1)</text></g>
+<g data-id="rel-LoTrinh.MaTK"><title>FK_LoTrinh_TaiKhoan
+LoTrinh.MaTK → TaiKhoan.MaTK
+ON DELETE CASCADE</title><polygon points="278,503 352,540 278,577 204,540" fill="#fffcf6" stroke="#48645a" stroke-width="1.4"/><text x="278" y="532" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#19382f" text-decoration="none">Có</text><text x="278" y="548" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#19382f" text-decoration="none">lộ trình</text></g>
+<g data-id="rel-LoTrinh.MaDM"><title>FK_LoTrinh_DanhMuc
+LoTrinh.MaDM → DanhMuc.MaDM
+ON DELETE SET NULL</title><polygon points="278,837 352,874 278,911 204,874" fill="#ffe8d7" stroke="#5c4c3f" stroke-width="1.4"/><text x="278" y="866" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#19382f" text-decoration="none">Theo</text><text x="278" y="882" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#19382f" text-decoration="none">danh mục</text></g>
+<g data-id="rel-BaiHoc.MaDM"><title>FK_BaiHoc_DanhMuc
+BaiHoc.MaDM → DanhMuc.MaDM
+ON DELETE CASCADE</title><polygon points="278,1173 352,1210 278,1247 204,1210" fill="#fffcf6" stroke="#48645a" stroke-width="1.4"/><text x="278" y="1202" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#19382f" text-decoration="none">Chứa</text><text x="278" y="1218" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#19382f" text-decoration="none">bài học</text></g>
+<g data-id="rel-GhiChu.MaTK"><title>FK_GhiChu_TaiKhoan
+GhiChu.MaTK → TaiKhoan.MaTK
+ON DELETE CASCADE</title><polygon points="754,503 828,540 754,577 680,540" fill="#fffcf6" stroke="#48645a" stroke-width="1.4"/><text x="754" y="532" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#19382f" text-decoration="none">Tạo</text><text x="754" y="548" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#19382f" text-decoration="none">ghi chú</text></g>
+<g data-id="rel-GhiChu.MaBH"><title>FK_GhiChu_BaiHoc
+GhiChu.MaBH → BaiHoc.MaBH
+ON DELETE CASCADE</title><polygon points="754,1173 828,1210 754,1247 680,1210" fill="#fffcf6" stroke="#48645a" stroke-width="1.4"/><text x="754" y="1202" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#19382f" text-decoration="none">Có</text><text x="754" y="1218" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#19382f" text-decoration="none">ghi chú</text></g>
+<g data-id="rel-TuVung.MaTK"><title>FK_TuVung_TaiKhoan
+TuVung.MaTK → TaiKhoan.MaTK
+ON DELETE CASCADE</title><polygon points="1264,503 1338,540 1264,577 1190,540" fill="#fffcf6" stroke="#48645a" stroke-width="1.4"/><text x="1264" y="532" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#19382f" text-decoration="none">Lưu</text><text x="1264" y="548" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#19382f" text-decoration="none">từ vựng</text></g>
+<g data-id="rel-TuVung.MaBH"><title>FK_TuVung_BaiHoc
+TuVung.MaBH → BaiHoc.MaBH
+ON DELETE SET NULL</title><polygon points="1264,1173 1338,1210 1264,1247 1190,1210" fill="#ffe8d7" stroke="#5c4c3f" stroke-width="1.4"/><text x="1264" y="1202" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#19382f" text-decoration="none">Cho</text><text x="1264" y="1218" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#19382f" text-decoration="none">ngữ cảnh</text></g>
+<g data-id="rel-DanhGia.MaTK"><title>FK_DanhGia_TaiKhoan_MaTK
+DanhGia.MaTK → TaiKhoan.MaTK
+ON DELETE CASCADE</title><polygon points="1976,503 2050,540 1976,577 1902,540" fill="#fffcf6" stroke="#48645a" stroke-width="1.4"/><text x="1976" y="532" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#19382f" text-decoration="none">Gửi</text><text x="1976" y="548" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#19382f" text-decoration="none">đánh giá</text></g>
+<g data-id="rel-DanhGia.MaBH"><title>FK_DanhGia_BaiHoc_MaBH
+DanhGia.MaBH → BaiHoc.MaBH
+ON DELETE CASCADE</title><polygon points="1976,1173 2050,1210 1976,1247 1902,1210" fill="#fffcf6" stroke="#48645a" stroke-width="1.4"/><text x="1976" y="1202" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#19382f" text-decoration="none">Nhận</text><text x="1976" y="1218" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#19382f" text-decoration="none">đánh giá</text></g>
+<g data-id="rel-TienDoBaiHoc.MaTK"><title>FK_TienDoBaiHoc_TaiKhoan
+TienDoBaiHoc.MaTK → TaiKhoan.MaTK
+ON DELETE CASCADE</title><polygon points="2486,503 2560,540 2486,577 2412,540" fill="#fffcf6" stroke="#48645a" stroke-width="1.4"/><text x="2486" y="532" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#19382f" text-decoration="none">Có</text><text x="2486" y="548" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#19382f" text-decoration="none">tiến độ</text></g>
+<g data-id="rel-TienDoBaiHoc.MaBH"><title>FK_TienDoBaiHoc_BaiHoc
+TienDoBaiHoc.MaBH → BaiHoc.MaBH
+ON DELETE CASCADE</title><polygon points="2486,1173 2560,1210 2486,1247 2412,1210" fill="#fffcf6" stroke="#48645a" stroke-width="1.4"/><text x="2486" y="1202" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#19382f" text-decoration="none">Ghi nhận</text><text x="2486" y="1218" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#19382f" text-decoration="none">tiến độ</text></g>
+<g data-id="rel-LamBai.MaTK"><title>FK_LamBai_TaiKhoan
+LamBai.MaTK → TaiKhoan.MaTK
+ON DELETE CASCADE</title><polygon points="2962,503 3036,540 2962,577 2888,540" fill="#fffcf6" stroke="#48645a" stroke-width="1.4"/><text x="2962" y="540" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#19382f" text-decoration="none">Làm bài</text></g>
+<g data-id="rel-LamBai.MaCau"><title>FK_LamBai_CauChep
+LamBai.MaCau → CauChep.MaCau
+ON DELETE CASCADE</title><polygon points="2962,837 3036,874 2962,911 2888,874" fill="#fffcf6" stroke="#48645a" stroke-width="1.4"/><text x="2962" y="866" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#19382f" text-decoration="none">Trả lời</text><text x="2962" y="882" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#19382f" text-decoration="none">câu chép</text></g>
+<g data-id="rel-CauChep.MaBH"><title>FK_CauChep_BaiHoc
+CauChep.MaBH → BaiHoc.MaBH
+ON DELETE CASCADE</title><polygon points="2962,1173 3036,1210 2962,1247 2888,1210" fill="#fffcf6" stroke="#48645a" stroke-width="1.4"/><text x="2962" y="1202" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#19382f" text-decoration="none">Có</text><text x="2962" y="1218" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#19382f" text-decoration="none">câu chép</text></g>
+<g data-id="rel-BaiHoc.MaTK"><title>FK_BaiHoc_TaiKhoan
+BaiHoc.MaTK → TaiKhoan.MaTK
+ON DELETE SET NULL</title><polygon points="1620,825 1694,862 1620,899 1546,862" fill="#ffe8d7" stroke="#5c4c3f" stroke-width="1.4"/><text x="1620" y="854" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#19382f" text-decoration="none">Tạo</text><text x="1620" y="870" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700" fill="#19382f" text-decoration="none">bài học</text></g>
+<g data-id="legend-bg"><rect x="40" y="1650" width="3160" height="45" fill="#e4ece3" stroke="none" stroke-width="1.2"/></g>
+<g data-id="page-title"><text x="40" y="40.5" text-anchor="start" dominant-baseline="central" font-size="35" font-weight="700" fill="#fffcf6" text-decoration="none">ERD English Listening System</text></g>
+<g data-id="page-subtitle"><text x="42" y="79" text-anchor="start" dominant-baseline="central" font-size="17" font-weight="400" fill="#fffcf6" text-decoration="none">10 thực thể, 52 thuộc tính và 15 quan hệ theo ký pháp Chen</text></g>
+<g data-id="page-marker"><text x="3019" y="40" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="700" fill="#ffbd8e" text-decoration="none">MÔ HÌNH DỮ LIỆU  /  01</text></g>
+<g data-id="card-LoTrinh.MaTK-TaiKhoan"><rect x="284" y="429" width="33" height="20" fill="#f8f5ee" stroke="none" stroke-width="1.2"/><text x="284" y="439" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">1</text></g>
+<g data-id="card-LoTrinh.MaTK-LoTrinh"><rect x="284" y="637" width="33" height="20" fill="#f8f5ee" stroke="none" stroke-width="1.2"/><text x="284" y="647" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">0..N</text></g>
+<g data-id="card-LoTrinh.MaDM-LoTrinh"><rect x="284" y="723" width="33" height="20" fill="#f8f5ee" stroke="none" stroke-width="1.2"/><text x="284" y="733" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">0..N</text></g>
+<g data-id="card-LoTrinh.MaDM-DanhMuc"><rect x="284" y="1006" width="33" height="20" fill="#f8f5ee" stroke="none" stroke-width="1.2"/><text x="284" y="1016" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">0..1</text></g>
+<g data-id="card-BaiHoc.MaDM-DanhMuc"><rect x="284" y="1092" width="33" height="20" fill="#f8f5ee" stroke="none" stroke-width="1.2"/><text x="284" y="1102" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">1</text></g>
+<g data-id="card-BaiHoc.MaDM-BaiHoc"><rect x="284" y="1338" width="33" height="20" fill="#f8f5ee" stroke="none" stroke-width="1.2"/><text x="284" y="1348" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">0..N</text></g>
+<g data-id="card-GhiChu.MaTK-TaiKhoan"><rect x="760" y="456" width="33" height="20" fill="#f8f5ee" stroke="none" stroke-width="1.2"/><text x="760" y="466" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">1</text></g>
+<g data-id="card-GhiChu.MaTK-GhiChu"><rect x="760" y="809" width="33" height="20" fill="#f8f5ee" stroke="none" stroke-width="1.2"/><text x="760" y="819" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">0..N</text></g>
+<g data-id="card-GhiChu.MaBH-GhiChu"><rect x="760" y="895" width="33" height="20" fill="#f8f5ee" stroke="none" stroke-width="1.2"/><text x="760" y="905" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">0..N</text></g>
+<g data-id="card-GhiChu.MaBH-BaiHoc"><rect x="760" y="1311" width="33" height="20" fill="#f8f5ee" stroke="none" stroke-width="1.2"/><text x="760" y="1321" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">1</text></g>
+<g data-id="card-TuVung.MaTK-TaiKhoan"><rect x="1270" y="483" width="33" height="20" fill="#f8f5ee" stroke="none" stroke-width="1.2"/><text x="1270" y="493" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">1</text></g>
+<g data-id="card-TuVung.MaTK-TuVung"><rect x="1270" y="809" width="33" height="20" fill="#f8f5ee" stroke="none" stroke-width="1.2"/><text x="1270" y="819" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">0..N</text></g>
+<g data-id="card-TuVung.MaBH-TuVung"><rect x="1270" y="895" width="33" height="20" fill="#f8f5ee" stroke="none" stroke-width="1.2"/><text x="1270" y="905" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">0..N</text></g>
+<g data-id="card-TuVung.MaBH-BaiHoc"><rect x="1270" y="1284" width="33" height="20" fill="#f8f5ee" stroke="none" stroke-width="1.2"/><text x="1270" y="1294" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">0..1</text></g>
+<g data-id="card-DanhGia.MaTK-TaiKhoan"><rect x="1982" y="483" width="33" height="20" fill="#f8f5ee" stroke="none" stroke-width="1.2"/><text x="1982" y="493" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">1</text></g>
+<g data-id="card-DanhGia.MaTK-DanhGia"><rect x="1982" y="809" width="33" height="20" fill="#f8f5ee" stroke="none" stroke-width="1.2"/><text x="1982" y="819" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">0..N</text></g>
+<g data-id="card-DanhGia.MaBH-DanhGia"><rect x="1982" y="895" width="33" height="20" fill="#f8f5ee" stroke="none" stroke-width="1.2"/><text x="1982" y="905" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">0..N</text></g>
+<g data-id="card-DanhGia.MaBH-BaiHoc"><rect x="1982" y="1284" width="33" height="20" fill="#f8f5ee" stroke="none" stroke-width="1.2"/><text x="1982" y="1294" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">1</text></g>
+<g data-id="card-TienDoBaiHoc.MaTK-TaiKhoan"><rect x="2492" y="456" width="33" height="20" fill="#f8f5ee" stroke="none" stroke-width="1.2"/><text x="2492" y="466" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">1</text></g>
+<g data-id="card-TienDoBaiHoc.MaTK-TienDoBaiHoc"><rect x="2492" y="809" width="33" height="20" fill="#f8f5ee" stroke="none" stroke-width="1.2"/><text x="2492" y="819" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">0..N</text></g>
+<g data-id="card-TienDoBaiHoc.MaBH-TienDoBaiHoc"><rect x="2492" y="895" width="33" height="20" fill="#f8f5ee" stroke="none" stroke-width="1.2"/><text x="2492" y="905" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">0..N</text></g>
+<g data-id="card-TienDoBaiHoc.MaBH-BaiHoc"><rect x="2492" y="1311" width="33" height="20" fill="#f8f5ee" stroke="none" stroke-width="1.2"/><text x="2492" y="1321" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">1</text></g>
+<g data-id="card-LamBai.MaTK-TaiKhoan"><rect x="2968" y="429" width="33" height="20" fill="#f8f5ee" stroke="none" stroke-width="1.2"/><text x="2968" y="439" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">1</text></g>
+<g data-id="card-LamBai.MaTK-LamBai"><rect x="2968" y="637" width="33" height="20" fill="#f8f5ee" stroke="none" stroke-width="1.2"/><text x="2968" y="647" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">0..N</text></g>
+<g data-id="card-LamBai.MaCau-LamBai"><rect x="2968" y="723" width="33" height="20" fill="#f8f5ee" stroke="none" stroke-width="1.2"/><text x="2968" y="733" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">0..N</text></g>
+<g data-id="card-LamBai.MaCau-CauChep"><rect x="2968" y="1006" width="33" height="20" fill="#f8f5ee" stroke="none" stroke-width="1.2"/><text x="2968" y="1016" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">1</text></g>
+<g data-id="card-CauChep.MaBH-CauChep"><rect x="2968" y="1092" width="33" height="20" fill="#f8f5ee" stroke="none" stroke-width="1.2"/><text x="2968" y="1102" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">0..N</text></g>
+<g data-id="card-CauChep.MaBH-BaiHoc"><rect x="2968" y="1338" width="33" height="20" fill="#f8f5ee" stroke="none" stroke-width="1.2"/><text x="2968" y="1348" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">1</text></g>
+<g data-id="card-BaiHoc.MaTK-TaiKhoan"><rect x="1626" y="787" width="33" height="20" fill="#f8f5ee" stroke="none" stroke-width="1.2"/><text x="1626" y="797" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">0..1</text></g>
+<g data-id="card-BaiHoc.MaTK-BaiHoc"><rect x="1626" y="917" width="33" height="20" fill="#f8f5ee" stroke="none" stroke-width="1.2"/><text x="1626" y="927" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">0..N</text></g>
+<g data-id="legend-one"><text x="60" y="1672.5" text-anchor="start" dominant-baseline="central" font-size="17" font-weight="400" fill="#19382f" text-decoration="none">1 = đúng một   ·   0..1 = có thể bỏ trống   ·   0..N = từ không đến nhiều</text></g>
+<g data-id="legend-two"><text x="826" y="1672.5" text-anchor="start" dominant-baseline="central" font-size="17" font-weight="400" fill="#19382f" text-decoration="none">Gạch chân = khóa chính hoặc thành phần của khóa ghép</text></g>
+<g data-id="legend-three"><text x="1614" y="1672.5" text-anchor="start" dominant-baseline="central" font-size="17" font-weight="400" fill="#19382f" text-decoration="none">Nét liền = ON DELETE CASCADE   ·   Nét đứt = ON DELETE SET NULL</text></g>
+<g data-id="legend-four"><text x="2392" y="1672.5" text-anchor="start" dominant-baseline="central" font-size="17" font-weight="400" fill="#19382f" text-decoration="none">Tra cột khóa ngoại và khóa ghép ở hai trang chi tiết MySQL.</text></g>
+</svg>
+</div></section>
+<section id="erd-noi-dung" aria-label="Tài khoản và nội dung học"><div class="viewport" role="region" aria-label="Cuộn để xem tài khoản và nội dung học" tabindex="0" style="--min-width:1450px">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="erd-noi-dung-title erd-noi-dung-desc" viewBox="0 0 2096 1156" width="2096" height="1156" style="font-family:Arial,sans-serif"><title id="erd-noi-dung-title">Tài khoản và nội dung học</title><desc id="erd-noi-dung-desc">Cột, kiểu MySQL, giá trị mặc định, khóa và ràng buộc</desc><rect width="100%" height="100%" fill="#f8f5ee"/>
+<g data-id="title-bg"><rect x="0" y="0" width="2096" height="108" fill="#142f28" stroke="none" stroke-width="1.2"/></g>
+<g data-id="TaiKhoan"><rect x="40" y="136" width="660" height="381" fill="#fffcf6" stroke="#597267" stroke-width="1.2"/></g>
+<g data-id="TaiKhoan-header"><rect x="40" y="136" width="660" height="48" fill="#142f28" stroke="none" stroke-width="1.2"/></g>
+<g data-id="TaiKhoan-column-head"><rect x="41" y="184" width="658" height="30" fill="#e4ece3" stroke="none" stroke-width="1.2"/></g>
+<g data-id="TaiKhoan-shade-1"><rect x="41" y="241" width="658" height="27" fill="#f8f5ee" stroke="none" stroke-width="1.2"/></g>
+<g data-id="TaiKhoan-shade-3"><rect x="41" y="295" width="658" height="27" fill="#f8f5ee" stroke="none" stroke-width="1.2"/></g>
+<g data-id="TaiKhoan-shade-5"><rect x="41" y="349" width="658" height="27" fill="#f8f5ee" stroke="none" stroke-width="1.2"/></g>
+<g data-id="TaiKhoan-shade-7"><rect x="41" y="403" width="658" height="27" fill="#f8f5ee" stroke="none" stroke-width="1.2"/></g>
+<g data-id="TaiKhoan-rule-line"><rect x="41" y="457" width="658" height="1" fill="#e4ddd0" stroke="none" stroke-width="1.2"/></g>
+<g data-id="BaiHoc"><rect x="718" y="136" width="660" height="400" fill="#fffcf6" stroke="#597267" stroke-width="1.2"/></g>
+<g data-id="BaiHoc-header"><rect x="718" y="136" width="660" height="48" fill="#142f28" stroke="none" stroke-width="1.2"/></g>
+<g data-id="BaiHoc-column-head"><rect x="719" y="184" width="658" height="30" fill="#e4ece3" stroke="none" stroke-width="1.2"/></g>
+<g data-id="BaiHoc-shade-1"><rect x="719" y="241" width="658" height="27" fill="#f8f5ee" stroke="none" stroke-width="1.2"/></g>
+<g data-id="BaiHoc-shade-3"><rect x="719" y="295" width="658" height="27" fill="#f8f5ee" stroke="none" stroke-width="1.2"/></g>
+<g data-id="BaiHoc-shade-5"><rect x="719" y="349" width="658" height="27" fill="#f8f5ee" stroke="none" stroke-width="1.2"/></g>
+<g data-id="BaiHoc-shade-7"><rect x="719" y="403" width="658" height="27" fill="#f8f5ee" stroke="none" stroke-width="1.2"/></g>
+<g data-id="BaiHoc-rule-line"><rect x="719" y="430" width="658" height="1" fill="#e4ddd0" stroke="none" stroke-width="1.2"/></g>
+<g data-id="CauChep"><rect x="1396" y="136" width="660" height="354" fill="#fffcf6" stroke="#597267" stroke-width="1.2"/></g>
+<g data-id="CauChep-header"><rect x="1396" y="136" width="660" height="48" fill="#142f28" stroke="none" stroke-width="1.2"/></g>
+<g data-id="CauChep-column-head"><rect x="1397" y="184" width="658" height="30" fill="#e4ece3" stroke="none" stroke-width="1.2"/></g>
+<g data-id="CauChep-shade-1"><rect x="1397" y="241" width="658" height="27" fill="#f8f5ee" stroke="none" stroke-width="1.2"/></g>
+<g data-id="CauChep-shade-3"><rect x="1397" y="295" width="658" height="27" fill="#f8f5ee" stroke="none" stroke-width="1.2"/></g>
+<g data-id="CauChep-shade-5"><rect x="1397" y="349" width="658" height="27" fill="#f8f5ee" stroke="none" stroke-width="1.2"/></g>
+<g data-id="CauChep-shade-7"><rect x="1397" y="403" width="658" height="27" fill="#f8f5ee" stroke="none" stroke-width="1.2"/></g>
+<g data-id="CauChep-rule-line"><rect x="1397" y="430" width="658" height="1" fill="#e4ddd0" stroke="none" stroke-width="1.2"/></g>
+<g data-id="DanhMuc"><rect x="40" y="588" width="660" height="198" fill="#fffcf6" stroke="#597267" stroke-width="1.2"/></g>
+<g data-id="DanhMuc-header"><rect x="40" y="588" width="660" height="48" fill="#142f28" stroke="none" stroke-width="1.2"/></g>
+<g data-id="DanhMuc-column-head"><rect x="41" y="636" width="658" height="30" fill="#e4ece3" stroke="none" stroke-width="1.2"/></g>
+<g data-id="DanhMuc-shade-1"><rect x="41" y="693" width="658" height="27" fill="#f8f5ee" stroke="none" stroke-width="1.2"/></g>
+<g data-id="DanhMuc-shade-3"><rect x="41" y="747" width="658" height="27" fill="#f8f5ee" stroke="none" stroke-width="1.2"/></g>
+<g data-id="LoTrinh"><rect x="718" y="588" width="660" height="373" fill="#fffcf6" stroke="#597267" stroke-width="1.2"/></g>
+<g data-id="LoTrinh-header"><rect x="718" y="588" width="660" height="48" fill="#142f28" stroke="none" stroke-width="1.2"/></g>
+<g data-id="LoTrinh-column-head"><rect x="719" y="636" width="658" height="30" fill="#e4ece3" stroke="none" stroke-width="1.2"/></g>
+<g data-id="LoTrinh-shade-1"><rect x="719" y="693" width="658" height="27" fill="#f8f5ee" stroke="none" stroke-width="1.2"/></g>
+<g data-id="LoTrinh-shade-3"><rect x="719" y="747" width="658" height="27" fill="#f8f5ee" stroke="none" stroke-width="1.2"/></g>
+<g data-id="LoTrinh-shade-5"><rect x="719" y="801" width="658" height="27" fill="#f8f5ee" stroke="none" stroke-width="1.2"/></g>
+<g data-id="LoTrinh-rule-line"><rect x="719" y="855" width="658" height="1" fill="#e4ddd0" stroke="none" stroke-width="1.2"/></g>
+<g data-id="notes-bg"><rect x="1396" y="588" width="660" height="202" fill="#e4ece3" stroke="#597267" stroke-width="1.2"/></g>
+<g data-id="page-title"><text x="40" y="40.5" text-anchor="start" dominant-baseline="central" font-size="35" font-weight="700" fill="#fffcf6" text-decoration="none">Tài khoản và nội dung học</text></g>
+<g data-id="page-subtitle"><text x="42" y="79" text-anchor="start" dominant-baseline="central" font-size="17" font-weight="400" fill="#fffcf6" text-decoration="none">Cột, kiểu MySQL, giá trị mặc định, khóa và ràng buộc</text></g>
+<g data-id="page-marker"><text x="1875" y="40" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="700" fill="#ffbd8e" text-decoration="none">CHI TIẾT MYSQL  /  02</text></g>
+<g data-id="TaiKhoan-title"><text x="56" y="160" text-anchor="start" dominant-baseline="central" font-size="22" font-weight="700" fill="#fffcf6" text-decoration="none">TaiKhoan</text></g>
+<g data-id="TaiKhoan-description"><text x="270" y="160" text-anchor="start" dominant-baseline="central" font-size="15" font-weight="400" fill="#fffcf6" text-decoration="none">Tài khoản và quyền truy cập</text></g>
+<g data-id="TaiKhoan-col-h-0"><text x="56" y="199" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Cột</text></g>
+<g data-id="TaiKhoan-col-h-1"><text x="231" y="199" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Kiểu MySQL</text></g>
+<g data-id="TaiKhoan-col-h-2"><text x="361" y="199" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Nullability</text></g>
+<g data-id="TaiKhoan-col-h-3"><text x="448" y="199" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Khóa / AI</text></g>
+<g data-id="TaiKhoan-col-h-4"><text x="548" y="199" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Mặc định</text></g>
+<g data-id="TaiKhoan-MaTK-0"><text x="56" y="227.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">MaTK</text></g>
+<g data-id="TaiKhoan-MaTK-1"><text x="231" y="227.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">int</text></g>
+<g data-id="TaiKhoan-MaTK-2"><text x="361" y="227.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="TaiKhoan-MaTK-3"><text x="448" y="227.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">PK · AI</text></g>
+<g data-id="TaiKhoan-MaTK-4"><text x="548" y="227.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="TaiKhoan-TenDangNhap-0"><text x="56" y="254.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">TenDangNhap</text></g>
+<g data-id="TaiKhoan-TenDangNhap-1"><text x="231" y="254.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">varchar(50)</text></g>
+<g data-id="TaiKhoan-TenDangNhap-2"><text x="361" y="254.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="TaiKhoan-TenDangNhap-3"><text x="448" y="254.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">UQ</text></g>
+<g data-id="TaiKhoan-TenDangNhap-4"><text x="548" y="254.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="TaiKhoan-MatKhau-0"><text x="56" y="281.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">MatKhau</text></g>
+<g data-id="TaiKhoan-MatKhau-1"><text x="231" y="281.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">varchar(255)</text></g>
+<g data-id="TaiKhoan-MatKhau-2"><text x="361" y="281.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="TaiKhoan-MatKhau-3"><text x="448" y="281.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="TaiKhoan-MatKhau-4"><text x="548" y="281.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="TaiKhoan-HoTen-0"><text x="56" y="308.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">HoTen</text></g>
+<g data-id="TaiKhoan-HoTen-1"><text x="231" y="308.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">varchar(100)</text></g>
+<g data-id="TaiKhoan-HoTen-2"><text x="361" y="308.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="TaiKhoan-HoTen-3"><text x="448" y="308.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="TaiKhoan-HoTen-4"><text x="548" y="308.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="TaiKhoan-Email-0"><text x="56" y="335.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">Email</text></g>
+<g data-id="TaiKhoan-Email-1"><text x="231" y="335.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">varchar(150)</text></g>
+<g data-id="TaiKhoan-Email-2"><text x="361" y="335.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NULL</text></g>
+<g data-id="TaiKhoan-Email-3"><text x="448" y="335.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">UQ</text></g>
+<g data-id="TaiKhoan-Email-4"><text x="548" y="335.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="TaiKhoan-VaiTro-0"><text x="56" y="362.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">VaiTro</text></g>
+<g data-id="TaiKhoan-VaiTro-1"><text x="231" y="362.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">varchar(20)</text></g>
+<g data-id="TaiKhoan-VaiTro-2"><text x="361" y="362.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="TaiKhoan-VaiTro-3"><text x="448" y="362.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="TaiKhoan-VaiTro-4"><text x="548" y="362.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">'Student'</text></g>
+<g data-id="TaiKhoan-DiemTichLuy-0"><text x="56" y="389.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">DiemTichLuy</text></g>
+<g data-id="TaiKhoan-DiemTichLuy-1"><text x="231" y="389.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">int</text></g>
+<g data-id="TaiKhoan-DiemTichLuy-2"><text x="361" y="389.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="TaiKhoan-DiemTichLuy-3"><text x="448" y="389.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="TaiKhoan-DiemTichLuy-4"><text x="548" y="389.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">0</text></g>
+<g data-id="TaiKhoan-TrangThaiTK-0"><text x="56" y="416.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">TrangThaiTK</text></g>
+<g data-id="TaiKhoan-TrangThaiTK-1"><text x="231" y="416.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">tinyint(1)</text></g>
+<g data-id="TaiKhoan-TrangThaiTK-2"><text x="361" y="416.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="TaiKhoan-TrangThaiTK-3"><text x="448" y="416.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="TaiKhoan-TrangThaiTK-4"><text x="548" y="416.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">TRUE</text></g>
+<g data-id="TaiKhoan-ChoDuyet-0"><text x="56" y="443.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">ChoDuyet</text></g>
+<g data-id="TaiKhoan-ChoDuyet-1"><text x="231" y="443.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">tinyint(1)</text></g>
+<g data-id="TaiKhoan-ChoDuyet-2"><text x="361" y="443.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="TaiKhoan-ChoDuyet-3"><text x="448" y="443.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="TaiKhoan-ChoDuyet-4"><text x="548" y="443.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">FALSE</text></g>
+<g data-id="TaiKhoan-constraint-0"><text x="56" y="474.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">UNIQUE (Email)</text></g>
+<g data-id="TaiKhoan-constraint-1"><text x="56" y="497.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">UNIQUE (TenDangNhap)</text></g>
+<g data-id="BaiHoc-title"><text x="734" y="160" text-anchor="start" dominant-baseline="central" font-size="22" font-weight="700" fill="#fffcf6" text-decoration="none">BaiHoc</text></g>
+<g data-id="BaiHoc-description"><text x="948" y="160" text-anchor="start" dominant-baseline="central" font-size="15" font-weight="400" fill="#fffcf6" text-decoration="none">Nội dung bài nghe</text></g>
+<g data-id="BaiHoc-col-h-0"><text x="734" y="199" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Cột</text></g>
+<g data-id="BaiHoc-col-h-1"><text x="909" y="199" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Kiểu MySQL</text></g>
+<g data-id="BaiHoc-col-h-2"><text x="1039" y="199" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Nullability</text></g>
+<g data-id="BaiHoc-col-h-3"><text x="1126" y="199" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Khóa / AI</text></g>
+<g data-id="BaiHoc-col-h-4"><text x="1226" y="199" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Mặc định</text></g>
+<g data-id="BaiHoc-MaBH-0"><text x="734" y="227.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">MaBH</text></g>
+<g data-id="BaiHoc-MaBH-1"><text x="909" y="227.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">int</text></g>
+<g data-id="BaiHoc-MaBH-2"><text x="1039" y="227.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="BaiHoc-MaBH-3"><text x="1126" y="227.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">PK · AI</text></g>
+<g data-id="BaiHoc-MaBH-4"><text x="1226" y="227.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="BaiHoc-MaDM-0"><text x="734" y="254.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">MaDM</text></g>
+<g data-id="BaiHoc-MaDM-1"><text x="909" y="254.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">int</text></g>
+<g data-id="BaiHoc-MaDM-2"><text x="1039" y="254.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="BaiHoc-MaDM-3"><text x="1126" y="254.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">FK</text></g>
+<g data-id="BaiHoc-MaDM-4"><text x="1226" y="254.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="BaiHoc-MaTK-0"><text x="734" y="281.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">MaTK</text></g>
+<g data-id="BaiHoc-MaTK-1"><text x="909" y="281.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">int</text></g>
+<g data-id="BaiHoc-MaTK-2"><text x="1039" y="281.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NULL</text></g>
+<g data-id="BaiHoc-MaTK-3"><text x="1126" y="281.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">FK</text></g>
+<g data-id="BaiHoc-MaTK-4"><text x="1226" y="281.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="BaiHoc-TenBH-0"><text x="734" y="308.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">TenBH</text></g>
+<g data-id="BaiHoc-TenBH-1"><text x="909" y="308.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">varchar(200)</text></g>
+<g data-id="BaiHoc-TenBH-2"><text x="1039" y="308.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="BaiHoc-TenBH-3"><text x="1126" y="308.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="BaiHoc-TenBH-4"><text x="1226" y="308.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="BaiHoc-CapDo-0"><text x="734" y="335.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">CapDo</text></g>
+<g data-id="BaiHoc-CapDo-1"><text x="909" y="335.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">varchar(50)</text></g>
+<g data-id="BaiHoc-CapDo-2"><text x="1039" y="335.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="BaiHoc-CapDo-3"><text x="1126" y="335.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="BaiHoc-CapDo-4"><text x="1226" y="335.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="BaiHoc-AudioUrl-0"><text x="734" y="362.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">AudioUrl</text></g>
+<g data-id="BaiHoc-AudioUrl-1"><text x="909" y="362.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">varchar(255)</text></g>
+<g data-id="BaiHoc-AudioUrl-2"><text x="1039" y="362.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NULL</text></g>
+<g data-id="BaiHoc-AudioUrl-3"><text x="1126" y="362.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="BaiHoc-AudioUrl-4"><text x="1226" y="362.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="BaiHoc-YoutubeUrl-0"><text x="734" y="389.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">YoutubeUrl</text></g>
+<g data-id="BaiHoc-YoutubeUrl-1"><text x="909" y="389.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">varchar(255)</text></g>
+<g data-id="BaiHoc-YoutubeUrl-2"><text x="1039" y="389.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NULL</text></g>
+<g data-id="BaiHoc-YoutubeUrl-3"><text x="1126" y="389.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="BaiHoc-YoutubeUrl-4"><text x="1226" y="389.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="BaiHoc-NgayTao-0"><text x="734" y="416.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">NgayTao</text></g>
+<g data-id="BaiHoc-NgayTao-1"><text x="909" y="416.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">datetime</text></g>
+<g data-id="BaiHoc-NgayTao-2"><text x="1039" y="416.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="BaiHoc-NgayTao-3"><text x="1126" y="416.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="BaiHoc-NgayTao-4"><text x="1226" y="416.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">CURRENT_TIMESTAMP</text></g>
+<g data-id="BaiHoc-constraint-0"><text x="734" y="447.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">FK MaDM → DanhMuc.MaDM · ON DELETE CASCADE</text></g>
+<g data-id="BaiHoc-constraint-1"><text x="734" y="470.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">FK MaTK → TaiKhoan.MaTK · ON DELETE SET NULL</text></g>
+<g data-id="BaiHoc-constraint-2"><text x="734" y="493.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">INDEX (MaDM)</text></g>
+<g data-id="BaiHoc-constraint-3"><text x="734" y="516.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">INDEX (MaTK)</text></g>
+<g data-id="CauChep-title"><text x="1412" y="160" text-anchor="start" dominant-baseline="central" font-size="22" font-weight="700" fill="#fffcf6" text-decoration="none">CauChep</text></g>
+<g data-id="CauChep-description"><text x="1626" y="160" text-anchor="start" dominant-baseline="central" font-size="15" font-weight="400" fill="#fffcf6" text-decoration="none">Câu chép trong bài nghe</text></g>
+<g data-id="CauChep-col-h-0"><text x="1412" y="199" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Cột</text></g>
+<g data-id="CauChep-col-h-1"><text x="1587" y="199" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Kiểu MySQL</text></g>
+<g data-id="CauChep-col-h-2"><text x="1717" y="199" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Nullability</text></g>
+<g data-id="CauChep-col-h-3"><text x="1804" y="199" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Khóa / AI</text></g>
+<g data-id="CauChep-col-h-4"><text x="1904" y="199" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Mặc định</text></g>
+<g data-id="CauChep-MaCau-0"><text x="1412" y="227.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">MaCau</text></g>
+<g data-id="CauChep-MaCau-1"><text x="1587" y="227.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">int</text></g>
+<g data-id="CauChep-MaCau-2"><text x="1717" y="227.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="CauChep-MaCau-3"><text x="1804" y="227.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">PK · AI</text></g>
+<g data-id="CauChep-MaCau-4"><text x="1904" y="227.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="CauChep-MaBH-0"><text x="1412" y="254.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">MaBH</text></g>
+<g data-id="CauChep-MaBH-1"><text x="1587" y="254.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">int</text></g>
+<g data-id="CauChep-MaBH-2"><text x="1717" y="254.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="CauChep-MaBH-3"><text x="1804" y="254.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">FK</text></g>
+<g data-id="CauChep-MaBH-4"><text x="1904" y="254.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="CauChep-NoiDungChuan-0"><text x="1412" y="281.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">NoiDungChuan</text></g>
+<g data-id="CauChep-NoiDungChuan-1"><text x="1587" y="281.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">longtext</text></g>
+<g data-id="CauChep-NoiDungChuan-2"><text x="1717" y="281.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="CauChep-NoiDungChuan-3"><text x="1804" y="281.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="CauChep-NoiDungChuan-4"><text x="1904" y="281.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="CauChep-GoiY-0"><text x="1412" y="308.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">GoiY</text></g>
+<g data-id="CauChep-GoiY-1"><text x="1587" y="308.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">varchar(255)</text></g>
+<g data-id="CauChep-GoiY-2"><text x="1717" y="308.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NULL</text></g>
+<g data-id="CauChep-GoiY-3"><text x="1804" y="308.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="CauChep-GoiY-4"><text x="1904" y="308.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="CauChep-ThuTuCau-0"><text x="1412" y="335.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">ThuTuCau</text></g>
+<g data-id="CauChep-ThuTuCau-1"><text x="1587" y="335.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">int</text></g>
+<g data-id="CauChep-ThuTuCau-2"><text x="1717" y="335.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="CauChep-ThuTuCau-3"><text x="1804" y="335.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="CauChep-ThuTuCau-4"><text x="1904" y="335.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="CauChep-ThoiGianBatDau-0"><text x="1412" y="362.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">ThoiGianBatDau</text></g>
+<g data-id="CauChep-ThoiGianBatDau-1"><text x="1587" y="362.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">double</text></g>
+<g data-id="CauChep-ThoiGianBatDau-2"><text x="1717" y="362.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="CauChep-ThoiGianBatDau-3"><text x="1804" y="362.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="CauChep-ThoiGianBatDau-4"><text x="1904" y="362.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="CauChep-ThoiGianKetThuc-0"><text x="1412" y="389.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">ThoiGianKetThuc</text></g>
+<g data-id="CauChep-ThoiGianKetThuc-1"><text x="1587" y="389.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">double</text></g>
+<g data-id="CauChep-ThoiGianKetThuc-2"><text x="1717" y="389.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="CauChep-ThoiGianKetThuc-3"><text x="1804" y="389.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="CauChep-ThoiGianKetThuc-4"><text x="1904" y="389.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="CauChep-TrangThaiDuyet-0"><text x="1412" y="416.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">TrangThaiDuyet</text></g>
+<g data-id="CauChep-TrangThaiDuyet-1"><text x="1587" y="416.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">tinyint(1)</text></g>
+<g data-id="CauChep-TrangThaiDuyet-2"><text x="1717" y="416.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="CauChep-TrangThaiDuyet-3"><text x="1804" y="416.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="CauChep-TrangThaiDuyet-4"><text x="1904" y="416.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">TRUE</text></g>
+<g data-id="CauChep-constraint-0"><text x="1412" y="447.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">FK MaBH → BaiHoc.MaBH · ON DELETE CASCADE</text></g>
+<g data-id="CauChep-constraint-1"><text x="1412" y="470.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">INDEX (MaBH)</text></g>
+<g data-id="DanhMuc-title"><text x="56" y="612" text-anchor="start" dominant-baseline="central" font-size="22" font-weight="700" fill="#fffcf6" text-decoration="none">DanhMuc</text></g>
+<g data-id="DanhMuc-description"><text x="270" y="612" text-anchor="start" dominant-baseline="central" font-size="15" font-weight="400" fill="#fffcf6" text-decoration="none">Danh mục bài học</text></g>
+<g data-id="DanhMuc-col-h-0"><text x="56" y="651" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Cột</text></g>
+<g data-id="DanhMuc-col-h-1"><text x="231" y="651" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Kiểu MySQL</text></g>
+<g data-id="DanhMuc-col-h-2"><text x="361" y="651" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Nullability</text></g>
+<g data-id="DanhMuc-col-h-3"><text x="448" y="651" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Khóa / AI</text></g>
+<g data-id="DanhMuc-col-h-4"><text x="548" y="651" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Mặc định</text></g>
+<g data-id="DanhMuc-MaDM-0"><text x="56" y="679.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">MaDM</text></g>
+<g data-id="DanhMuc-MaDM-1"><text x="231" y="679.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">int</text></g>
+<g data-id="DanhMuc-MaDM-2"><text x="361" y="679.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="DanhMuc-MaDM-3"><text x="448" y="679.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">PK · AI</text></g>
+<g data-id="DanhMuc-MaDM-4"><text x="548" y="679.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="DanhMuc-TenDM-0"><text x="56" y="706.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">TenDM</text></g>
+<g data-id="DanhMuc-TenDM-1"><text x="231" y="706.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">varchar(100)</text></g>
+<g data-id="DanhMuc-TenDM-2"><text x="361" y="706.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="DanhMuc-TenDM-3"><text x="448" y="706.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="DanhMuc-TenDM-4"><text x="548" y="706.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="DanhMuc-MoTa-0"><text x="56" y="733.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">MoTa</text></g>
+<g data-id="DanhMuc-MoTa-1"><text x="231" y="733.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">longtext</text></g>
+<g data-id="DanhMuc-MoTa-2"><text x="361" y="733.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NULL</text></g>
+<g data-id="DanhMuc-MoTa-3"><text x="448" y="733.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="DanhMuc-MoTa-4"><text x="548" y="733.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="DanhMuc-TrangThaiHienThi-0"><text x="56" y="760.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">TrangThaiHienThi</text></g>
+<g data-id="DanhMuc-TrangThaiHienThi-1"><text x="231" y="760.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">tinyint(1)</text></g>
+<g data-id="DanhMuc-TrangThaiHienThi-2"><text x="361" y="760.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="DanhMuc-TrangThaiHienThi-3"><text x="448" y="760.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="DanhMuc-TrangThaiHienThi-4"><text x="548" y="760.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">TRUE</text></g>
+<g data-id="LoTrinh-title"><text x="734" y="612" text-anchor="start" dominant-baseline="central" font-size="22" font-weight="700" fill="#fffcf6" text-decoration="none">LoTrinh</text></g>
+<g data-id="LoTrinh-description"><text x="948" y="612" text-anchor="start" dominant-baseline="central" font-size="15" font-weight="400" fill="#fffcf6" text-decoration="none">Lộ trình của học viên</text></g>
+<g data-id="LoTrinh-col-h-0"><text x="734" y="651" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Cột</text></g>
+<g data-id="LoTrinh-col-h-1"><text x="909" y="651" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Kiểu MySQL</text></g>
+<g data-id="LoTrinh-col-h-2"><text x="1039" y="651" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Nullability</text></g>
+<g data-id="LoTrinh-col-h-3"><text x="1126" y="651" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Khóa / AI</text></g>
+<g data-id="LoTrinh-col-h-4"><text x="1226" y="651" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Mặc định</text></g>
+<g data-id="LoTrinh-MaLT-0"><text x="734" y="679.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">MaLT</text></g>
+<g data-id="LoTrinh-MaLT-1"><text x="909" y="679.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">int</text></g>
+<g data-id="LoTrinh-MaLT-2"><text x="1039" y="679.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="LoTrinh-MaLT-3"><text x="1126" y="679.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">PK · AI</text></g>
+<g data-id="LoTrinh-MaLT-4"><text x="1226" y="679.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="LoTrinh-MaTK-0"><text x="734" y="706.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">MaTK</text></g>
+<g data-id="LoTrinh-MaTK-1"><text x="909" y="706.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">int</text></g>
+<g data-id="LoTrinh-MaTK-2"><text x="1039" y="706.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="LoTrinh-MaTK-3"><text x="1126" y="706.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">FK</text></g>
+<g data-id="LoTrinh-MaTK-4"><text x="1226" y="706.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="LoTrinh-MaDM-0"><text x="734" y="733.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">MaDM</text></g>
+<g data-id="LoTrinh-MaDM-1"><text x="909" y="733.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">int</text></g>
+<g data-id="LoTrinh-MaDM-2"><text x="1039" y="733.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NULL</text></g>
+<g data-id="LoTrinh-MaDM-3"><text x="1126" y="733.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">FK</text></g>
+<g data-id="LoTrinh-MaDM-4"><text x="1226" y="733.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="LoTrinh-TenLT-0"><text x="734" y="760.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">TenLT</text></g>
+<g data-id="LoTrinh-TenLT-1"><text x="909" y="760.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">varchar(150)</text></g>
+<g data-id="LoTrinh-TenLT-2"><text x="1039" y="760.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="LoTrinh-TenLT-3"><text x="1126" y="760.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="LoTrinh-TenLT-4"><text x="1226" y="760.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="LoTrinh-TrangThaiLT-0"><text x="734" y="787.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">TrangThaiLT</text></g>
+<g data-id="LoTrinh-TrangThaiLT-1"><text x="909" y="787.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">varchar(50)</text></g>
+<g data-id="LoTrinh-TrangThaiLT-2"><text x="1039" y="787.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NULL</text></g>
+<g data-id="LoTrinh-TrangThaiLT-3"><text x="1126" y="787.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="LoTrinh-TrangThaiLT-4"><text x="1226" y="787.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">'Đang học'</text></g>
+<g data-id="LoTrinh-CauHienTai-0"><text x="734" y="814.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">CauHienTai</text></g>
+<g data-id="LoTrinh-CauHienTai-1"><text x="909" y="814.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">int</text></g>
+<g data-id="LoTrinh-CauHienTai-2"><text x="1039" y="814.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="LoTrinh-CauHienTai-3"><text x="1126" y="814.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="LoTrinh-CauHienTai-4"><text x="1226" y="814.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">1</text></g>
+<g data-id="LoTrinh-NgayCapNhat-0"><text x="734" y="841.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">NgayCapNhat</text></g>
+<g data-id="LoTrinh-NgayCapNhat-1"><text x="909" y="841.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">datetime</text></g>
+<g data-id="LoTrinh-NgayCapNhat-2"><text x="1039" y="841.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="LoTrinh-NgayCapNhat-3"><text x="1126" y="841.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="LoTrinh-NgayCapNhat-4"><text x="1226" y="841.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">CURRENT_TIMESTAMP</text></g>
+<g data-id="LoTrinh-constraint-0"><text x="734" y="872.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">FK MaTK → TaiKhoan.MaTK · ON DELETE CASCADE</text></g>
+<g data-id="LoTrinh-constraint-1"><text x="734" y="895.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">FK MaDM → DanhMuc.MaDM · ON DELETE SET NULL</text></g>
+<g data-id="LoTrinh-constraint-2"><text x="734" y="918.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">INDEX (MaDM)</text></g>
+<g data-id="LoTrinh-constraint-3"><text x="734" y="941.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">INDEX (MaTK)</text></g>
+<g data-id="notes-title"><text x="1412" y="621.5" text-anchor="start" dominant-baseline="central" font-size="20" font-weight="700" fill="#19382f" text-decoration="none">Quy ước và ràng buộc</text></g>
+<g data-id="notes-0"><text x="1412" y="656.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">PK = khóa chính · FK = khóa ngoại · UQ = UNIQUE · AI = AUTO_INCREMENT</text></g>
+<g data-id="notes-1"><text x="1412" y="679.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">— = không khai báo giá trị mặc định hoặc khóa tương ứng.</text></g>
+<g data-id="notes-2"><text x="1412" y="702.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">ON DELETE mô tả hành vi khi xóa bản ghi được tham chiếu.</text></g>
+<g data-id="notes-3"><text x="1412" y="725.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">TaiKhoan.ChoDuyet ghi nhận trạng thái chờ duyệt của giảng viên.</text></g>
+<g data-id="notes-4"><text x="1412" y="748.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">LoTrinh.MaDM cho phép NULL khi lộ trình chưa gắn với danh mục.</text></g>
+<g data-id="source"><text x="42" y="1123" text-anchor="start" dominant-baseline="central" font-size="15" font-weight="400" fill="#445d53" text-decoration="none">Nguồn: ApplicationDbContextModelSnapshot.cs và các migration EF Core đến 20261203130040.</text></g>
+</svg>
+</div></section>
+<section id="erd-hoat-dong" aria-label="Hoạt động học tập"><div class="viewport" role="region" aria-label="Cuộn để xem hoạt động học tập" tabindex="0" style="--min-width:1450px">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="erd-hoat-dong-title erd-hoat-dong-desc" viewBox="0 0 2096 1156" width="2096" height="1156" style="font-family:Arial,sans-serif"><title id="erd-hoat-dong-title">Hoạt động học tập</title><desc id="erd-hoat-dong-desc">Cột, kiểu MySQL, giá trị mặc định, khóa và ràng buộc</desc><rect width="100%" height="100%" fill="#f8f5ee"/>
+<g data-id="title-bg"><rect x="0" y="0" width="2096" height="108" fill="#142f28" stroke="none" stroke-width="1.2"/></g>
+<g data-id="LamBai"><rect x="40" y="136" width="660" height="400" fill="#fffcf6" stroke="#597267" stroke-width="1.2"/></g>
+<g data-id="LamBai-header"><rect x="40" y="136" width="660" height="48" fill="#142f28" stroke="none" stroke-width="1.2"/></g>
+<g data-id="LamBai-column-head"><rect x="41" y="184" width="658" height="30" fill="#e4ece3" stroke="none" stroke-width="1.2"/></g>
+<g data-id="LamBai-shade-1"><rect x="41" y="241" width="658" height="27" fill="#f8f5ee" stroke="none" stroke-width="1.2"/></g>
+<g data-id="LamBai-shade-3"><rect x="41" y="295" width="658" height="27" fill="#f8f5ee" stroke="none" stroke-width="1.2"/></g>
+<g data-id="LamBai-shade-5"><rect x="41" y="349" width="658" height="27" fill="#f8f5ee" stroke="none" stroke-width="1.2"/></g>
+<g data-id="LamBai-shade-7"><rect x="41" y="403" width="658" height="27" fill="#f8f5ee" stroke="none" stroke-width="1.2"/></g>
+<g data-id="LamBai-rule-line"><rect x="41" y="430" width="658" height="1" fill="#e4ddd0" stroke="none" stroke-width="1.2"/></g>
+<g data-id="TienDoBaiHoc"><rect x="718" y="136" width="660" height="292" fill="#fffcf6" stroke="#597267" stroke-width="1.2"/></g>
+<g data-id="TienDoBaiHoc-header"><rect x="718" y="136" width="660" height="48" fill="#142f28" stroke="none" stroke-width="1.2"/></g>
+<g data-id="TienDoBaiHoc-column-head"><rect x="719" y="184" width="658" height="30" fill="#e4ece3" stroke="none" stroke-width="1.2"/></g>
+<g data-id="TienDoBaiHoc-shade-1"><rect x="719" y="241" width="658" height="27" fill="#f8f5ee" stroke="none" stroke-width="1.2"/></g>
+<g data-id="TienDoBaiHoc-shade-3"><rect x="719" y="295" width="658" height="27" fill="#f8f5ee" stroke="none" stroke-width="1.2"/></g>
+<g data-id="TienDoBaiHoc-rule-line"><rect x="719" y="322" width="658" height="1" fill="#e4ddd0" stroke="none" stroke-width="1.2"/></g>
+<g data-id="DanhGia"><rect x="1396" y="136" width="660" height="369" fill="#fffcf6" stroke="#597267" stroke-width="1.2"/></g>
+<g data-id="DanhGia-header"><rect x="1396" y="136" width="660" height="48" fill="#142f28" stroke="none" stroke-width="1.2"/></g>
+<g data-id="DanhGia-column-head"><rect x="1397" y="184" width="658" height="30" fill="#e4ece3" stroke="none" stroke-width="1.2"/></g>
+<g data-id="DanhGia-shade-1"><rect x="1397" y="241" width="658" height="27" fill="#f8f5ee" stroke="none" stroke-width="1.2"/></g>
+<g data-id="DanhGia-shade-3"><rect x="1397" y="295" width="658" height="27" fill="#f8f5ee" stroke="none" stroke-width="1.2"/></g>
+<g data-id="DanhGia-shade-5"><rect x="1397" y="349" width="658" height="27" fill="#f8f5ee" stroke="none" stroke-width="1.2"/></g>
+<g data-id="DanhGia-rule-line"><rect x="1397" y="376" width="658" height="1" fill="#e4ddd0" stroke="none" stroke-width="1.2"/></g>
+<g data-id="GhiChu"><rect x="40" y="588" width="660" height="319" fill="#fffcf6" stroke="#597267" stroke-width="1.2"/></g>
+<g data-id="GhiChu-header"><rect x="40" y="588" width="660" height="48" fill="#142f28" stroke="none" stroke-width="1.2"/></g>
+<g data-id="GhiChu-column-head"><rect x="41" y="636" width="658" height="30" fill="#e4ece3" stroke="none" stroke-width="1.2"/></g>
+<g data-id="GhiChu-shade-1"><rect x="41" y="693" width="658" height="27" fill="#f8f5ee" stroke="none" stroke-width="1.2"/></g>
+<g data-id="GhiChu-shade-3"><rect x="41" y="747" width="658" height="27" fill="#f8f5ee" stroke="none" stroke-width="1.2"/></g>
+<g data-id="GhiChu-rule-line"><rect x="41" y="801" width="658" height="1" fill="#e4ddd0" stroke="none" stroke-width="1.2"/></g>
+<g data-id="TuVung"><rect x="718" y="588" width="660" height="400" fill="#fffcf6" stroke="#597267" stroke-width="1.2"/></g>
+<g data-id="TuVung-header"><rect x="718" y="588" width="660" height="48" fill="#142f28" stroke="none" stroke-width="1.2"/></g>
+<g data-id="TuVung-column-head"><rect x="719" y="636" width="658" height="30" fill="#e4ece3" stroke="none" stroke-width="1.2"/></g>
+<g data-id="TuVung-shade-1"><rect x="719" y="693" width="658" height="27" fill="#f8f5ee" stroke="none" stroke-width="1.2"/></g>
+<g data-id="TuVung-shade-3"><rect x="719" y="747" width="658" height="27" fill="#f8f5ee" stroke="none" stroke-width="1.2"/></g>
+<g data-id="TuVung-shade-5"><rect x="719" y="801" width="658" height="27" fill="#f8f5ee" stroke="none" stroke-width="1.2"/></g>
+<g data-id="TuVung-shade-7"><rect x="719" y="855" width="658" height="27" fill="#f8f5ee" stroke="none" stroke-width="1.2"/></g>
+<g data-id="TuVung-rule-line"><rect x="719" y="882" width="658" height="1" fill="#e4ddd0" stroke="none" stroke-width="1.2"/></g>
+<g data-id="notes-bg"><rect x="1396" y="588" width="660" height="202" fill="#e4ece3" stroke="#597267" stroke-width="1.2"/></g>
+<g data-id="page-title"><text x="40" y="40.5" text-anchor="start" dominant-baseline="central" font-size="35" font-weight="700" fill="#fffcf6" text-decoration="none">Hoạt động học tập</text></g>
+<g data-id="page-subtitle"><text x="42" y="79" text-anchor="start" dominant-baseline="central" font-size="17" font-weight="400" fill="#fffcf6" text-decoration="none">Cột, kiểu MySQL, giá trị mặc định, khóa và ràng buộc</text></g>
+<g data-id="page-marker"><text x="1875" y="40" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="700" fill="#ffbd8e" text-decoration="none">CHI TIẾT MYSQL  /  03</text></g>
+<g data-id="LamBai-title"><text x="56" y="160" text-anchor="start" dominant-baseline="central" font-size="22" font-weight="700" fill="#fffcf6" text-decoration="none">LamBai</text></g>
+<g data-id="LamBai-description"><text x="270" y="160" text-anchor="start" dominant-baseline="central" font-size="15" font-weight="400" fill="#fffcf6" text-decoration="none">Lần làm một câu chép</text></g>
+<g data-id="LamBai-col-h-0"><text x="56" y="199" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Cột</text></g>
+<g data-id="LamBai-col-h-1"><text x="231" y="199" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Kiểu MySQL</text></g>
+<g data-id="LamBai-col-h-2"><text x="361" y="199" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Nullability</text></g>
+<g data-id="LamBai-col-h-3"><text x="448" y="199" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Khóa / AI</text></g>
+<g data-id="LamBai-col-h-4"><text x="548" y="199" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Mặc định</text></g>
+<g data-id="LamBai-MaTK-0"><text x="56" y="227.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">MaTK</text></g>
+<g data-id="LamBai-MaTK-1"><text x="231" y="227.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">int</text></g>
+<g data-id="LamBai-MaTK-2"><text x="361" y="227.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="LamBai-MaTK-3"><text x="448" y="227.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">PK · FK</text></g>
+<g data-id="LamBai-MaTK-4"><text x="548" y="227.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="LamBai-MaCau-0"><text x="56" y="254.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">MaCau</text></g>
+<g data-id="LamBai-MaCau-1"><text x="231" y="254.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">int</text></g>
+<g data-id="LamBai-MaCau-2"><text x="361" y="254.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="LamBai-MaCau-3"><text x="448" y="254.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">PK · FK</text></g>
+<g data-id="LamBai-MaCau-4"><text x="548" y="254.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="LamBai-Lan-0"><text x="56" y="281.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">Lan</text></g>
+<g data-id="LamBai-Lan-1"><text x="231" y="281.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">int</text></g>
+<g data-id="LamBai-Lan-2"><text x="361" y="281.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="LamBai-Lan-3"><text x="448" y="281.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">PK</text></g>
+<g data-id="LamBai-Lan-4"><text x="548" y="281.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="LamBai-TuVietSai-0"><text x="56" y="308.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">TuVietSai</text></g>
+<g data-id="LamBai-TuVietSai-1"><text x="231" y="308.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">longtext</text></g>
+<g data-id="LamBai-TuVietSai-2"><text x="361" y="308.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NULL</text></g>
+<g data-id="LamBai-TuVietSai-3"><text x="448" y="308.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="LamBai-TuVietSai-4"><text x="548" y="308.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="LamBai-TuDung-0"><text x="56" y="335.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">TuDung</text></g>
+<g data-id="LamBai-TuDung-1"><text x="231" y="335.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">longtext</text></g>
+<g data-id="LamBai-TuDung-2"><text x="361" y="335.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NULL</text></g>
+<g data-id="LamBai-TuDung-3"><text x="448" y="335.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="LamBai-TuDung-4"><text x="548" y="335.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="LamBai-SoLanSai-0"><text x="56" y="362.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">SoLanSai</text></g>
+<g data-id="LamBai-SoLanSai-1"><text x="231" y="362.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">int</text></g>
+<g data-id="LamBai-SoLanSai-2"><text x="361" y="362.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="LamBai-SoLanSai-3"><text x="448" y="362.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="LamBai-SoLanSai-4"><text x="548" y="362.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">0</text></g>
+<g data-id="LamBai-GoiYCaiThien-0"><text x="56" y="389.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">GoiYCaiThien</text></g>
+<g data-id="LamBai-GoiYCaiThien-1"><text x="231" y="389.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">longtext</text></g>
+<g data-id="LamBai-GoiYCaiThien-2"><text x="361" y="389.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NULL</text></g>
+<g data-id="LamBai-GoiYCaiThien-3"><text x="448" y="389.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="LamBai-GoiYCaiThien-4"><text x="548" y="389.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="LamBai-NgayLam-0"><text x="56" y="416.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">NgayLam</text></g>
+<g data-id="LamBai-NgayLam-1"><text x="231" y="416.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">datetime</text></g>
+<g data-id="LamBai-NgayLam-2"><text x="361" y="416.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="LamBai-NgayLam-3"><text x="448" y="416.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="LamBai-NgayLam-4"><text x="548" y="416.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">CURRENT_TIMESTAMP</text></g>
+<g data-id="LamBai-constraint-0"><text x="56" y="447.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">PRIMARY KEY (MaTK, MaCau, Lan)</text></g>
+<g data-id="LamBai-constraint-1"><text x="56" y="470.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">FK MaTK → TaiKhoan.MaTK · ON DELETE CASCADE</text></g>
+<g data-id="LamBai-constraint-2"><text x="56" y="493.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">FK MaCau → CauChep.MaCau · ON DELETE CASCADE</text></g>
+<g data-id="LamBai-constraint-3"><text x="56" y="516.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">INDEX (MaCau)</text></g>
+<g data-id="TienDoBaiHoc-title"><text x="734" y="160" text-anchor="start" dominant-baseline="central" font-size="22" font-weight="700" fill="#fffcf6" text-decoration="none">TienDoBaiHoc</text></g>
+<g data-id="TienDoBaiHoc-description"><text x="948" y="160" text-anchor="start" dominant-baseline="central" font-size="15" font-weight="400" fill="#fffcf6" text-decoration="none">Tiến độ theo tài khoản và bài học</text></g>
+<g data-id="TienDoBaiHoc-col-h-0"><text x="734" y="199" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Cột</text></g>
+<g data-id="TienDoBaiHoc-col-h-1"><text x="909" y="199" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Kiểu MySQL</text></g>
+<g data-id="TienDoBaiHoc-col-h-2"><text x="1039" y="199" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Nullability</text></g>
+<g data-id="TienDoBaiHoc-col-h-3"><text x="1126" y="199" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Khóa / AI</text></g>
+<g data-id="TienDoBaiHoc-col-h-4"><text x="1226" y="199" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Mặc định</text></g>
+<g data-id="TienDoBaiHoc-MaTK-0"><text x="734" y="227.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">MaTK</text></g>
+<g data-id="TienDoBaiHoc-MaTK-1"><text x="909" y="227.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">int</text></g>
+<g data-id="TienDoBaiHoc-MaTK-2"><text x="1039" y="227.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="TienDoBaiHoc-MaTK-3"><text x="1126" y="227.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">PK · FK</text></g>
+<g data-id="TienDoBaiHoc-MaTK-4"><text x="1226" y="227.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="TienDoBaiHoc-MaBH-0"><text x="734" y="254.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">MaBH</text></g>
+<g data-id="TienDoBaiHoc-MaBH-1"><text x="909" y="254.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">int</text></g>
+<g data-id="TienDoBaiHoc-MaBH-2"><text x="1039" y="254.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="TienDoBaiHoc-MaBH-3"><text x="1126" y="254.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">PK · FK</text></g>
+<g data-id="TienDoBaiHoc-MaBH-4"><text x="1226" y="254.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="TienDoBaiHoc-MucDoHoanThanh-0"><text x="734" y="281.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">MucDoHoanThanh</text></g>
+<g data-id="TienDoBaiHoc-MucDoHoanThanh-1"><text x="909" y="281.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">decimal(5,2)</text></g>
+<g data-id="TienDoBaiHoc-MucDoHoanThanh-2"><text x="1039" y="281.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="TienDoBaiHoc-MucDoHoanThanh-3"><text x="1126" y="281.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="TienDoBaiHoc-MucDoHoanThanh-4"><text x="1226" y="281.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">0</text></g>
+<g data-id="TienDoBaiHoc-NgayCapNhat-0"><text x="734" y="308.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">NgayCapNhat</text></g>
+<g data-id="TienDoBaiHoc-NgayCapNhat-1"><text x="909" y="308.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">datetime</text></g>
+<g data-id="TienDoBaiHoc-NgayCapNhat-2"><text x="1039" y="308.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="TienDoBaiHoc-NgayCapNhat-3"><text x="1126" y="308.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="TienDoBaiHoc-NgayCapNhat-4"><text x="1226" y="308.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">CURRENT_TIMESTAMP</text></g>
+<g data-id="TienDoBaiHoc-constraint-0"><text x="734" y="339.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">PRIMARY KEY (MaTK, MaBH)</text></g>
+<g data-id="TienDoBaiHoc-constraint-1"><text x="734" y="362.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">FK MaTK → TaiKhoan.MaTK · ON DELETE CASCADE</text></g>
+<g data-id="TienDoBaiHoc-constraint-2"><text x="734" y="385.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">FK MaBH → BaiHoc.MaBH · ON DELETE CASCADE</text></g>
+<g data-id="TienDoBaiHoc-constraint-3"><text x="734" y="408.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">INDEX (MaBH)</text></g>
+<g data-id="DanhGia-title"><text x="1412" y="160" text-anchor="start" dominant-baseline="central" font-size="22" font-weight="700" fill="#fffcf6" text-decoration="none">DanhGia</text></g>
+<g data-id="DanhGia-description"><text x="1626" y="160" text-anchor="start" dominant-baseline="central" font-size="15" font-weight="400" fill="#fffcf6" text-decoration="none">Số sao và nhận xét</text></g>
+<g data-id="DanhGia-col-h-0"><text x="1412" y="199" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Cột</text></g>
+<g data-id="DanhGia-col-h-1"><text x="1587" y="199" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Kiểu MySQL</text></g>
+<g data-id="DanhGia-col-h-2"><text x="1717" y="199" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Nullability</text></g>
+<g data-id="DanhGia-col-h-3"><text x="1804" y="199" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Khóa / AI</text></g>
+<g data-id="DanhGia-col-h-4"><text x="1904" y="199" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Mặc định</text></g>
+<g data-id="DanhGia-MaDG-0"><text x="1412" y="227.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">MaDG</text></g>
+<g data-id="DanhGia-MaDG-1"><text x="1587" y="227.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">int</text></g>
+<g data-id="DanhGia-MaDG-2"><text x="1717" y="227.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="DanhGia-MaDG-3"><text x="1804" y="227.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">PK · AI</text></g>
+<g data-id="DanhGia-MaDG-4"><text x="1904" y="227.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="DanhGia-MaTK-0"><text x="1412" y="254.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">MaTK</text></g>
+<g data-id="DanhGia-MaTK-1"><text x="1587" y="254.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">int</text></g>
+<g data-id="DanhGia-MaTK-2"><text x="1717" y="254.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="DanhGia-MaTK-3"><text x="1804" y="254.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">FK</text></g>
+<g data-id="DanhGia-MaTK-4"><text x="1904" y="254.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="DanhGia-MaBH-0"><text x="1412" y="281.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">MaBH</text></g>
+<g data-id="DanhGia-MaBH-1"><text x="1587" y="281.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">int</text></g>
+<g data-id="DanhGia-MaBH-2"><text x="1717" y="281.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="DanhGia-MaBH-3"><text x="1804" y="281.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">FK</text></g>
+<g data-id="DanhGia-MaBH-4"><text x="1904" y="281.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="DanhGia-SoSao-0"><text x="1412" y="308.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">SoSao</text></g>
+<g data-id="DanhGia-SoSao-1"><text x="1587" y="308.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">int</text></g>
+<g data-id="DanhGia-SoSao-2"><text x="1717" y="308.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="DanhGia-SoSao-3"><text x="1804" y="308.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="DanhGia-SoSao-4"><text x="1904" y="308.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="DanhGia-NhanXet-0"><text x="1412" y="335.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">NhanXet</text></g>
+<g data-id="DanhGia-NhanXet-1"><text x="1587" y="335.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">varchar(500)</text></g>
+<g data-id="DanhGia-NhanXet-2"><text x="1717" y="335.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NULL</text></g>
+<g data-id="DanhGia-NhanXet-3"><text x="1804" y="335.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="DanhGia-NhanXet-4"><text x="1904" y="335.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="DanhGia-NgayDanhGia-0"><text x="1412" y="362.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">NgayDanhGia</text></g>
+<g data-id="DanhGia-NgayDanhGia-1"><text x="1587" y="362.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">datetime(6)</text></g>
+<g data-id="DanhGia-NgayDanhGia-2"><text x="1717" y="362.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="DanhGia-NgayDanhGia-3"><text x="1804" y="362.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="DanhGia-NgayDanhGia-4"><text x="1904" y="362.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">CURRENT_TIMESTAMP(6)</text></g>
+<g data-id="DanhGia-constraint-0"><text x="1412" y="393.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">FK MaTK → TaiKhoan.MaTK · ON DELETE CASCADE</text></g>
+<g data-id="DanhGia-constraint-1"><text x="1412" y="416.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">FK MaBH → BaiHoc.MaBH · ON DELETE CASCADE</text></g>
+<g data-id="DanhGia-constraint-2"><text x="1412" y="439.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">INDEX (MaBH)</text></g>
+<g data-id="DanhGia-constraint-3"><text x="1412" y="462.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">UNIQUE (MaTK, MaBH)</text></g>
+<g data-id="DanhGia-constraint-4"><text x="1412" y="485.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">CHECK CK_DanhGia_SoSao · SoSao BETWEEN 1 AND 5</text></g>
+<g data-id="GhiChu-title"><text x="56" y="612" text-anchor="start" dominant-baseline="central" font-size="22" font-weight="700" fill="#fffcf6" text-decoration="none">GhiChu</text></g>
+<g data-id="GhiChu-description"><text x="270" y="612" text-anchor="start" dominant-baseline="central" font-size="15" font-weight="400" fill="#fffcf6" text-decoration="none">Ghi chú của học viên theo bài</text></g>
+<g data-id="GhiChu-col-h-0"><text x="56" y="651" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Cột</text></g>
+<g data-id="GhiChu-col-h-1"><text x="231" y="651" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Kiểu MySQL</text></g>
+<g data-id="GhiChu-col-h-2"><text x="361" y="651" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Nullability</text></g>
+<g data-id="GhiChu-col-h-3"><text x="448" y="651" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Khóa / AI</text></g>
+<g data-id="GhiChu-col-h-4"><text x="548" y="651" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Mặc định</text></g>
+<g data-id="GhiChu-MaGC-0"><text x="56" y="679.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">MaGC</text></g>
+<g data-id="GhiChu-MaGC-1"><text x="231" y="679.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">int</text></g>
+<g data-id="GhiChu-MaGC-2"><text x="361" y="679.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="GhiChu-MaGC-3"><text x="448" y="679.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">PK · AI</text></g>
+<g data-id="GhiChu-MaGC-4"><text x="548" y="679.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="GhiChu-MaTK-0"><text x="56" y="706.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">MaTK</text></g>
+<g data-id="GhiChu-MaTK-1"><text x="231" y="706.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">int</text></g>
+<g data-id="GhiChu-MaTK-2"><text x="361" y="706.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="GhiChu-MaTK-3"><text x="448" y="706.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">FK</text></g>
+<g data-id="GhiChu-MaTK-4"><text x="548" y="706.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="GhiChu-MaBH-0"><text x="56" y="733.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">MaBH</text></g>
+<g data-id="GhiChu-MaBH-1"><text x="231" y="733.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">int</text></g>
+<g data-id="GhiChu-MaBH-2"><text x="361" y="733.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="GhiChu-MaBH-3"><text x="448" y="733.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">FK</text></g>
+<g data-id="GhiChu-MaBH-4"><text x="548" y="733.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="GhiChu-NoiDungGC-0"><text x="56" y="760.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">NoiDungGC</text></g>
+<g data-id="GhiChu-NoiDungGC-1"><text x="231" y="760.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">longtext</text></g>
+<g data-id="GhiChu-NoiDungGC-2"><text x="361" y="760.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="GhiChu-NoiDungGC-3"><text x="448" y="760.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="GhiChu-NoiDungGC-4"><text x="548" y="760.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="GhiChu-NgayTaoGC-0"><text x="56" y="787.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">NgayTaoGC</text></g>
+<g data-id="GhiChu-NgayTaoGC-1"><text x="231" y="787.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">datetime</text></g>
+<g data-id="GhiChu-NgayTaoGC-2"><text x="361" y="787.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="GhiChu-NgayTaoGC-3"><text x="448" y="787.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="GhiChu-NgayTaoGC-4"><text x="548" y="787.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">CURRENT_TIMESTAMP</text></g>
+<g data-id="GhiChu-constraint-0"><text x="56" y="818.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">FK MaTK → TaiKhoan.MaTK · ON DELETE CASCADE</text></g>
+<g data-id="GhiChu-constraint-1"><text x="56" y="841.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">FK MaBH → BaiHoc.MaBH · ON DELETE CASCADE</text></g>
+<g data-id="GhiChu-constraint-2"><text x="56" y="864.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">INDEX (MaBH)</text></g>
+<g data-id="GhiChu-constraint-3"><text x="56" y="887.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">INDEX (MaTK)</text></g>
+<g data-id="TuVung-title"><text x="734" y="612" text-anchor="start" dominant-baseline="central" font-size="22" font-weight="700" fill="#fffcf6" text-decoration="none">TuVung</text></g>
+<g data-id="TuVung-description"><text x="948" y="612" text-anchor="start" dominant-baseline="central" font-size="15" font-weight="400" fill="#fffcf6" text-decoration="none">Từ vựng đã lưu</text></g>
+<g data-id="TuVung-col-h-0"><text x="734" y="651" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Cột</text></g>
+<g data-id="TuVung-col-h-1"><text x="909" y="651" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Kiểu MySQL</text></g>
+<g data-id="TuVung-col-h-2"><text x="1039" y="651" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Nullability</text></g>
+<g data-id="TuVung-col-h-3"><text x="1126" y="651" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Khóa / AI</text></g>
+<g data-id="TuVung-col-h-4"><text x="1226" y="651" text-anchor="start" dominant-baseline="central" font-size="13" font-weight="700" fill="#19382f" text-decoration="none">Mặc định</text></g>
+<g data-id="TuVung-MaTV-0"><text x="734" y="679.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">MaTV</text></g>
+<g data-id="TuVung-MaTV-1"><text x="909" y="679.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">int</text></g>
+<g data-id="TuVung-MaTV-2"><text x="1039" y="679.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="TuVung-MaTV-3"><text x="1126" y="679.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">PK · AI</text></g>
+<g data-id="TuVung-MaTV-4"><text x="1226" y="679.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="TuVung-MaTK-0"><text x="734" y="706.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">MaTK</text></g>
+<g data-id="TuVung-MaTK-1"><text x="909" y="706.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">int</text></g>
+<g data-id="TuVung-MaTK-2"><text x="1039" y="706.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="TuVung-MaTK-3"><text x="1126" y="706.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">FK</text></g>
+<g data-id="TuVung-MaTK-4"><text x="1226" y="706.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="TuVung-MaBH-0"><text x="734" y="733.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">MaBH</text></g>
+<g data-id="TuVung-MaBH-1"><text x="909" y="733.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">int</text></g>
+<g data-id="TuVung-MaBH-2"><text x="1039" y="733.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NULL</text></g>
+<g data-id="TuVung-MaBH-3"><text x="1126" y="733.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">FK</text></g>
+<g data-id="TuVung-MaBH-4"><text x="1226" y="733.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="TuVung-TuTiengAnh-0"><text x="734" y="760.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">TuTiengAnh</text></g>
+<g data-id="TuVung-TuTiengAnh-1"><text x="909" y="760.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">varchar(100)</text></g>
+<g data-id="TuVung-TuTiengAnh-2"><text x="1039" y="760.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="TuVung-TuTiengAnh-3"><text x="1126" y="760.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="TuVung-TuTiengAnh-4"><text x="1226" y="760.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="TuVung-PhienAm-0"><text x="734" y="787.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">PhienAm</text></g>
+<g data-id="TuVung-PhienAm-1"><text x="909" y="787.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">varchar(100)</text></g>
+<g data-id="TuVung-PhienAm-2"><text x="1039" y="787.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NULL</text></g>
+<g data-id="TuVung-PhienAm-3"><text x="1126" y="787.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="TuVung-PhienAm-4"><text x="1226" y="787.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="TuVung-NghiaNguCanh-0"><text x="734" y="814.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">NghiaNguCanh</text></g>
+<g data-id="TuVung-NghiaNguCanh-1"><text x="909" y="814.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">longtext</text></g>
+<g data-id="TuVung-NghiaNguCanh-2"><text x="1039" y="814.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="TuVung-NghiaNguCanh-3"><text x="1126" y="814.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="TuVung-NghiaNguCanh-4"><text x="1226" y="814.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="TuVung-ViDu-0"><text x="734" y="841.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">ViDu</text></g>
+<g data-id="TuVung-ViDu-1"><text x="909" y="841.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">longtext</text></g>
+<g data-id="TuVung-ViDu-2"><text x="1039" y="841.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NULL</text></g>
+<g data-id="TuVung-ViDu-3"><text x="1126" y="841.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="TuVung-ViDu-4"><text x="1226" y="841.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="TuVung-TrangThaiOnTap-0"><text x="734" y="868.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="700" fill="#19382f" text-decoration="none">TrangThaiOnTap</text></g>
+<g data-id="TuVung-TrangThaiOnTap-1"><text x="909" y="868.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">tinyint(1)</text></g>
+<g data-id="TuVung-TrangThaiOnTap-2"><text x="1039" y="868.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">NOT NULL</text></g>
+<g data-id="TuVung-TrangThaiOnTap-3"><text x="1126" y="868.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">—</text></g>
+<g data-id="TuVung-TrangThaiOnTap-4"><text x="1226" y="868.5" text-anchor="start" dominant-baseline="central" font-size="12" font-weight="400" fill="#19382f" text-decoration="none">FALSE</text></g>
+<g data-id="TuVung-constraint-0"><text x="734" y="899.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">FK MaTK → TaiKhoan.MaTK · ON DELETE CASCADE</text></g>
+<g data-id="TuVung-constraint-1"><text x="734" y="922.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">FK MaBH → BaiHoc.MaBH · ON DELETE SET NULL</text></g>
+<g data-id="TuVung-constraint-2"><text x="734" y="945.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">INDEX (MaBH)</text></g>
+<g data-id="TuVung-constraint-3"><text x="734" y="968.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">INDEX (MaTK)</text></g>
+<g data-id="notes-title"><text x="1412" y="621.5" text-anchor="start" dominant-baseline="central" font-size="20" font-weight="700" fill="#19382f" text-decoration="none">Quy ước và ràng buộc</text></g>
+<g data-id="notes-0"><text x="1412" y="656.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">PK = khóa chính · FK = khóa ngoại · UQ = UNIQUE · AI = AUTO_INCREMENT</text></g>
+<g data-id="notes-1"><text x="1412" y="679.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">— = không khai báo giá trị mặc định hoặc khóa tương ứng.</text></g>
+<g data-id="notes-2"><text x="1412" y="702.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">ON DELETE mô tả hành vi khi xóa bản ghi được tham chiếu.</text></g>
+<g data-id="notes-3"><text x="1412" y="725.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">DanhGia có tối đa một bản ghi cho mỗi cặp (MaTK, MaBH).</text></g>
+<g data-id="notes-4"><text x="1412" y="748.5" text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#19382f" text-decoration="none">LamBai dùng Lan để phân biệt các lần làm của cùng tài khoản và câu.</text></g>
+<g data-id="source"><text x="42" y="1123" text-anchor="start" dominant-baseline="central" font-size="15" font-weight="400" fill="#445d53" text-decoration="none">Nguồn: ApplicationDbContextModelSnapshot.cs và các migration EF Core đến 20261203130040.</text></g>
+</svg>
+</div></section>
+</main>
+</body>
+</html>

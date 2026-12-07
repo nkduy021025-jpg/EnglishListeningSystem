@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ERD EnglishListeningSystem</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f8f5ee; color: #19382f; font: 15px/1.55 Arial, sans-serif; }
+  main { max-width: 1740px; margin: auto; padding: 24px clamp(12px, 2.5vw, 40px) 36px; }
+  h1 { font-size: clamp(24px, 3vw, 34px); margin: 0 0 10px; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0 0 18px; }
+  a { color: #19382f; text-underline-offset: 4px; }
+  section { margin-bottom: 24px; }
+  .canvas { width: 100%; overflow-x: auto; background: white; border: 1px solid #cbd5cc; border-radius: 8px; }
+  svg { display: block; width: 100%; height: auto; font-family: Arial, sans-serif; }
+  :focus-visible { outline: 2px solid #19382f; outline-offset: 3px; }
+  footer { color: #4a5c53; }
+  @media print { @page { size: landscape; margin: 8mm; } body, main { margin: 0; padding: 0; background: white; }
+    header, footer { display: none; } .canvas { overflow: visible; border: 0; } svg { min-width: 0 !important; }
+    section { margin: 0; break-after: page; break-inside: avoid; } section:last-of-type { break-after: auto; } }
+</style>
+</head>
+<body><main>
+<header><h1>ERD cơ sở dữ liệu</h1><nav aria-label="Các trang sơ đồ"><a href="#quan-he">Quan hệ</a><a href="#cot-noi-dung">Tài khoản và nội dung học</a><a href="#cot-hoc-tap">Hoạt động học tập</a></nav></header>
+<section id="quan-he" aria-label="Quan hệ"><div class="canvas" tabindex="0" aria-label="Cuộn ngang để xem toàn bộ sơ đồ"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1640 1172" role="img" aria-labelledby="english-listening-system-erd-title english-listening-system-erd-desc" style="min-width:1640px">
+<title id="english-listening-system-erd-title">Quan hệ</title>
+<desc id="english-listening-system-erd-desc">ERD Chen của EnglishListeningSystem với lực lượng kết hợp của từng khóa ngoại.</desc>
+<rect width="1640" height="1172" fill="#ffffff"/>
+<rect x="44" y="1080" width="1552" height="52" rx="10" fill="#edf3ee" stroke="#cbd5cc"/>
+<path d="M 1176 174 L 886 174" fill="none" stroke="#4a5c53" stroke-width="1.4" stroke-linecap="round"><title>LoTrinh.MaDM → DanhMuc.MaDM · ON DELETE SET NULL</title></path>
+<path d="M 754 174 L 464 174" fill="none" stroke="#4a5c53" stroke-width="1.4" stroke-linecap="round"><title>LoTrinh.MaDM → DanhMuc.MaDM · ON DELETE SET NULL</title></path>
+<path d="M 330 568 L 330 375" fill="none" stroke="#4a5c53" stroke-width="1.4" stroke-linecap="round"><title>LoTrinh.MaTK → TaiKhoan.MaTK · ON DELETE CASCADE</title></path>
+<path d="M 330 313 L 330 206" fill="none" stroke="#4a5c53" stroke-width="1.4" stroke-linecap="round"><title>LoTrinh.MaTK → TaiKhoan.MaTK · ON DELETE CASCADE</title></path>
+<path d="M 1310 206 L 1310 313" fill="none" stroke="#4a5c53" stroke-width="1.4" stroke-linecap="round"><title>BaiHoc.MaDM → DanhMuc.MaDM · ON DELETE CASCADE</title></path>
+<path d="M 1310 375 L 1310 568" fill="none" stroke="#4a5c53" stroke-width="1.4" stroke-linecap="round"><title>BaiHoc.MaDM → DanhMuc.MaDM · ON DELETE CASCADE</title></path>
+<path d="M 414 568 L 414 286 Q 414 278 422 278 L 754 278" fill="none" stroke="#4a5c53" stroke-width="1.4" stroke-linecap="round"><title>BaiHoc.MaTK → TaiKhoan.MaTK · ON DELETE SET NULL</title></path>
+<path d="M 886 278 L 1218 278 Q 1226 278 1226 286 L 1226 568" fill="none" stroke="#4a5c53" stroke-width="1.4" stroke-linecap="round"><title>BaiHoc.MaTK → TaiKhoan.MaTK · ON DELETE SET NULL</title></path>
+<path d="M 464 574 L 485 574 Q 493 574 493 566 L 493 400 Q 493 392 501 392 L 539 392" fill="none" stroke="#4a5c53" stroke-width="1.4" stroke-linecap="round"><title>TienDoBaiHoc.MaTK → TaiKhoan.MaTK · ON DELETE CASCADE</title></path>
+<path d="M 671 392 L 728 392" fill="none" stroke="#4a5c53" stroke-width="1.4" stroke-linecap="round"><title>TienDoBaiHoc.MaTK → TaiKhoan.MaTK · ON DELETE CASCADE</title></path>
+<path d="M 1176 574 L 1155 574 Q 1147 574 1147 566 L 1147 400 Q 1147 392 1139 392 L 1101 392" fill="none" stroke="#4a5c53" stroke-width="1.4" stroke-linecap="round"><title>TienDoBaiHoc.MaBH → BaiHoc.MaBH · ON DELETE CASCADE</title></path>
+<path d="M 969 392 L 912 392" fill="none" stroke="#4a5c53" stroke-width="1.4" stroke-linecap="round"><title>TienDoBaiHoc.MaBH → BaiHoc.MaBH · ON DELETE CASCADE</title></path>
+<path d="M 464 591 L 517 591 Q 525 591 525 583 L 525 531 Q 525 524 532 524 L 539 524" fill="none" stroke="#4a5c53" stroke-width="1.4" stroke-linecap="round"><title>DanhGia.MaTK → TaiKhoan.MaTK · ON DELETE CASCADE</title></path>
+<path d="M 671 524 L 728 524" fill="none" stroke="#4a5c53" stroke-width="1.4" stroke-linecap="round"><title>DanhGia.MaTK → TaiKhoan.MaTK · ON DELETE CASCADE</title></path>
+<path d="M 1176 591 L 1123 591 Q 1115 591 1115 583 L 1115 531 Q 1115 524 1108 524 L 1101 524" fill="none" stroke="#4a5c53" stroke-width="1.4" stroke-linecap="round"><title>DanhGia.MaBH → BaiHoc.MaBH · ON DELETE CASCADE</title></path>
+<path d="M 969 524 L 912 524" fill="none" stroke="#4a5c53" stroke-width="1.4" stroke-linecap="round"><title>DanhGia.MaBH → BaiHoc.MaBH · ON DELETE CASCADE</title></path>
+<path d="M 464 609 L 517 609 Q 525 609 525 617 L 525 669 Q 525 676 532 676 L 539 676" fill="none" stroke="#4a5c53" stroke-width="1.4" stroke-linecap="round"><title>GhiChu.MaTK → TaiKhoan.MaTK · ON DELETE CASCADE</title></path>
+<path d="M 671 676 L 728 676" fill="none" stroke="#4a5c53" stroke-width="1.4" stroke-linecap="round"><title>GhiChu.MaTK → TaiKhoan.MaTK · ON DELETE CASCADE</title></path>
+<path d="M 1176 609 L 1123 609 Q 1115 609 1115 617 L 1115 669 Q 1115 676 1108 676 L 1101 676" fill="none" stroke="#4a5c53" stroke-width="1.4" stroke-linecap="round"><title>GhiChu.MaBH → BaiHoc.MaBH · ON DELETE CASCADE</title></path>
+<path d="M 969 676 L 912 676" fill="none" stroke="#4a5c53" stroke-width="1.4" stroke-linecap="round"><title>GhiChu.MaBH → BaiHoc.MaBH · ON DELETE CASCADE</title></path>
+<path d="M 464 626 L 485 626 Q 493 626 493 634 L 493 800 Q 493 808 501 808 L 539 808" fill="none" stroke="#4a5c53" stroke-width="1.4" stroke-linecap="round"><title>TuVung.MaTK → TaiKhoan.MaTK · ON DELETE CASCADE</title></path>
+<path d="M 671 808 L 728 808" fill="none" stroke="#4a5c53" stroke-width="1.4" stroke-linecap="round"><title>TuVung.MaTK → TaiKhoan.MaTK · ON DELETE CASCADE</title></path>
+<path d="M 1176 626 L 1155 626 Q 1147 626 1147 634 L 1147 800 Q 1147 808 1139 808 L 1101 808" fill="none" stroke="#4a5c53" stroke-width="1.4" stroke-linecap="round"><title>TuVung.MaBH → BaiHoc.MaBH · ON DELETE SET NULL</title></path>
+<path d="M 969 808 L 912 808" fill="none" stroke="#4a5c53" stroke-width="1.4" stroke-linecap="round"><title>TuVung.MaBH → BaiHoc.MaBH · ON DELETE SET NULL</title></path>
+<path d="M 372 632 L 372 873" fill="none" stroke="#4a5c53" stroke-width="1.4" stroke-linecap="round"><title>LamBai.MaTK → TaiKhoan.MaTK · ON DELETE CASCADE</title></path>
+<path d="M 372 935 L 372 992 Q 372 1000 380 1000 L 476 1000" fill="none" stroke="#4a5c53" stroke-width="1.4" stroke-linecap="round"><title>LamBai.MaTK → TaiKhoan.MaTK · ON DELETE CASCADE</title></path>
+<path d="M 1268 632 L 1268 873" fill="none" stroke="#4a5c53" stroke-width="1.4" stroke-linecap="round"><title>CauChep.MaBH → BaiHoc.MaBH · ON DELETE CASCADE</title></path>
+<path d="M 1268 935 L 1268 992 Q 1268 1000 1260 1000 L 1164 1000" fill="none" stroke="#4a5c53" stroke-width="1.4" stroke-linecap="round"><title>CauChep.MaBH → BaiHoc.MaBH · ON DELETE CASCADE</title></path>
+<path d="M 980 1000 L 886 1000" fill="none" stroke="#4a5c53" stroke-width="1.4" stroke-linecap="round"><title>LamBai.MaCau → CauChep.MaCau · ON DELETE CASCADE</title></path>
+<path d="M 754 1000 L 660 1000" fill="none" stroke="#4a5c53" stroke-width="1.4" stroke-linecap="round"><title>LamBai.MaCau → CauChep.MaCau · ON DELETE CASCADE</title></path>
+<g>
+<title>PK (MaLT)</title>
+<rect x="280" y="142" width="184" height="64" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="372" y="166.44" dominant-baseline="central" text-anchor="middle" font-size="19" font-weight="700" fill="#19382f">LoTrinh</text><text x="372" y="185.97" dominant-baseline="central" text-anchor="middle" font-size="12" font-weight="400" fill="#4a5c53">Lộ trình học</text>
+</g>
+<g>
+<title>PK (MaDM)</title>
+<rect x="1176" y="142" width="184" height="64" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="1268" y="166.44" dominant-baseline="central" text-anchor="middle" font-size="19" font-weight="700" fill="#19382f">DanhMuc</text><text x="1268" y="185.97" dominant-baseline="central" text-anchor="middle" font-size="12" font-weight="400" fill="#4a5c53">Danh mục</text>
+</g>
+<g>
+<title>PK (MaTK)</title>
+<rect x="280" y="568" width="184" height="64" fill="#edf3ee" stroke="#19382f" stroke-width="1.4"/>
+<text x="372" y="592.44" dominant-baseline="central" text-anchor="middle" font-size="19" font-weight="700" fill="#19382f">TaiKhoan</text><text x="372" y="611.97" dominant-baseline="central" text-anchor="middle" font-size="12" font-weight="400" fill="#4a5c53">Tài khoản</text>
+</g>
+<g>
+<title>PK (MaBH)</title>
+<rect x="1176" y="568" width="184" height="64" fill="#edf3ee" stroke="#19382f" stroke-width="1.4"/>
+<text x="1268" y="592.44" dominant-baseline="central" text-anchor="middle" font-size="19" font-weight="700" fill="#19382f">BaiHoc</text><text x="1268" y="611.97" dominant-baseline="central" text-anchor="middle" font-size="12" font-weight="400" fill="#4a5c53">Bài học</text>
+</g>
+<g>
+<title>PK (MaTK, MaCau, Lan)</title>
+<rect x="476" y="968" width="184" height="64" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="568" y="992.44" dominant-baseline="central" text-anchor="middle" font-size="19" font-weight="700" fill="#19382f">LamBai</text><text x="568" y="1011.97" dominant-baseline="central" text-anchor="middle" font-size="12" font-weight="400" fill="#4a5c53">Lượt làm bài</text>
+</g>
+<g>
+<title>PK (MaCau)</title>
+<rect x="980" y="968" width="184" height="64" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="1072" y="992.44" dominant-baseline="central" text-anchor="middle" font-size="19" font-weight="700" fill="#19382f">CauChep</text><text x="1072" y="1011.97" dominant-baseline="central" text-anchor="middle" font-size="12" font-weight="400" fill="#4a5c53">Câu chép</text>
+</g>
+<g>
+<title>PK (MaTK, MaBH)</title>
+<rect x="728" y="360" width="184" height="64" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="820" y="384.44" dominant-baseline="central" text-anchor="middle" font-size="19" font-weight="700" fill="#19382f">TienDoBaiHoc</text><text x="820" y="403.97" dominant-baseline="central" text-anchor="middle" font-size="12" font-weight="400" fill="#4a5c53">Tiến độ bài học</text>
+</g>
+<g>
+<title>PK (MaDG)</title>
+<rect x="728" y="492" width="184" height="64" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="820" y="516.44" dominant-baseline="central" text-anchor="middle" font-size="19" font-weight="700" fill="#19382f">DanhGia</text><text x="820" y="535.97" dominant-baseline="central" text-anchor="middle" font-size="12" font-weight="400" fill="#4a5c53">Đánh giá</text>
+</g>
+<g>
+<title>PK (MaGC)</title>
+<rect x="728" y="644" width="184" height="64" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="820" y="668.44" dominant-baseline="central" text-anchor="middle" font-size="19" font-weight="700" fill="#19382f">GhiChu</text><text x="820" y="687.97" dominant-baseline="central" text-anchor="middle" font-size="12" font-weight="400" fill="#4a5c53">Ghi chú</text>
+</g>
+<g>
+<title>PK (MaTV)</title>
+<rect x="728" y="776" width="184" height="64" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="820" y="800.44" dominant-baseline="central" text-anchor="middle" font-size="19" font-weight="700" fill="#19382f">TuVung</text><text x="820" y="819.97" dominant-baseline="central" text-anchor="middle" font-size="12" font-weight="400" fill="#4a5c53">Từ vựng</text>
+</g>
+<g>
+<title>LoTrinh.MaDM → DanhMuc.MaDM · ON DELETE SET NULL</title>
+<polygon points="820,143 886,174 820,205 754,174" fill="#f9e7d9" stroke="#19382f" stroke-width="1.4"/>
+<text x="820" y="167.7" dominant-baseline="central" text-anchor="middle" font-size="12" font-weight="700" fill="#19382f">Theo danh mục</text><text x="820" y="181.56" dominant-baseline="central" text-anchor="middle" font-size="10" font-weight="400" fill="#4a5c53">SET NULL</text>
+</g>
+<g>
+<title>LoTrinh.MaTK → TaiKhoan.MaTK · ON DELETE CASCADE</title>
+<polygon points="330,313 396,344 330,375 264,344" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="330" y="337.7" dominant-baseline="central" text-anchor="middle" font-size="12" font-weight="700" fill="#19382f">Sở hữu</text><text x="330" y="351.56" dominant-baseline="central" text-anchor="middle" font-size="10" font-weight="400" fill="#4a5c53">CASCADE</text>
+</g>
+<g>
+<title>BaiHoc.MaDM → DanhMuc.MaDM · ON DELETE CASCADE</title>
+<polygon points="1310,313 1376,344 1310,375 1244,344" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="1310" y="337.7" dominant-baseline="central" text-anchor="middle" font-size="12" font-weight="700" fill="#19382f">Phân loại</text><text x="1310" y="351.56" dominant-baseline="central" text-anchor="middle" font-size="10" font-weight="400" fill="#4a5c53">CASCADE</text>
+</g>
+<g>
+<title>BaiHoc.MaTK → TaiKhoan.MaTK · ON DELETE SET NULL</title>
+<polygon points="820,247 886,278 820,309 754,278" fill="#f9e7d9" stroke="#19382f" stroke-width="1.4"/>
+<text x="820" y="271.7" dominant-baseline="central" text-anchor="middle" font-size="12" font-weight="700" fill="#19382f">Tạo bài học</text><text x="820" y="285.56" dominant-baseline="central" text-anchor="middle" font-size="10" font-weight="400" fill="#4a5c53">SET NULL</text>
+</g>
+<g>
+<title>TienDoBaiHoc.MaTK → TaiKhoan.MaTK · ON DELETE CASCADE</title>
+<polygon points="605,361 671,392 605,423 539,392" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="605" y="385.7" dominant-baseline="central" text-anchor="middle" font-size="12" font-weight="700" fill="#19382f">Có tiến độ</text><text x="605" y="399.56" dominant-baseline="central" text-anchor="middle" font-size="10" font-weight="400" fill="#4a5c53">CASCADE</text>
+</g>
+<g>
+<title>TienDoBaiHoc.MaBH → BaiHoc.MaBH · ON DELETE CASCADE</title>
+<polygon points="1035,361 1101,392 1035,423 969,392" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="1035" y="385.7" dominant-baseline="central" text-anchor="middle" font-size="12" font-weight="700" fill="#19382f">Ghi tiến độ</text><text x="1035" y="399.56" dominant-baseline="central" text-anchor="middle" font-size="10" font-weight="400" fill="#4a5c53">CASCADE</text>
+</g>
+<g>
+<title>DanhGia.MaTK → TaiKhoan.MaTK · ON DELETE CASCADE</title>
+<polygon points="605,493 671,524 605,555 539,524" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="605" y="517.7" dominant-baseline="central" text-anchor="middle" font-size="12" font-weight="700" fill="#19382f">Viết đánh giá</text><text x="605" y="531.56" dominant-baseline="central" text-anchor="middle" font-size="10" font-weight="400" fill="#4a5c53">CASCADE</text>
+</g>
+<g>
+<title>DanhGia.MaBH → BaiHoc.MaBH · ON DELETE CASCADE</title>
+<polygon points="1035,493 1101,524 1035,555 969,524" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="1035" y="517.7" dominant-baseline="central" text-anchor="middle" font-size="12" font-weight="700" fill="#19382f">Nhận đánh giá</text><text x="1035" y="531.56" dominant-baseline="central" text-anchor="middle" font-size="10" font-weight="400" fill="#4a5c53">CASCADE</text>
+</g>
+<g>
+<title>GhiChu.MaTK → TaiKhoan.MaTK · ON DELETE CASCADE</title>
+<polygon points="605,645 671,676 605,707 539,676" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="605" y="669.7" dominant-baseline="central" text-anchor="middle" font-size="12" font-weight="700" fill="#19382f">Viết ghi chú</text><text x="605" y="683.56" dominant-baseline="central" text-anchor="middle" font-size="10" font-weight="400" fill="#4a5c53">CASCADE</text>
+</g>
+<g>
+<title>GhiChu.MaBH → BaiHoc.MaBH · ON DELETE CASCADE</title>
+<polygon points="1035,645 1101,676 1035,707 969,676" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="1035" y="669.7" dominant-baseline="central" text-anchor="middle" font-size="12" font-weight="700" fill="#19382f">Có ghi chú</text><text x="1035" y="683.56" dominant-baseline="central" text-anchor="middle" font-size="10" font-weight="400" fill="#4a5c53">CASCADE</text>
+</g>
+<g>
+<title>TuVung.MaTK → TaiKhoan.MaTK · ON DELETE CASCADE</title>
+<polygon points="605,777 671,808 605,839 539,808" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="605" y="801.7" dominant-baseline="central" text-anchor="middle" font-size="12" font-weight="700" fill="#19382f">Lưu từ vựng</text><text x="605" y="815.56" dominant-baseline="central" text-anchor="middle" font-size="10" font-weight="400" fill="#4a5c53">CASCADE</text>
+</g>
+<g>
+<title>TuVung.MaBH → BaiHoc.MaBH · ON DELETE SET NULL</title>
+<polygon points="1035,777 1101,808 1035,839 969,808" fill="#f9e7d9" stroke="#19382f" stroke-width="1.4"/>
+<text x="1035" y="801.7" dominant-baseline="central" text-anchor="middle" font-size="12" font-weight="700" fill="#19382f">Cho ngữ cảnh</text><text x="1035" y="815.56" dominant-baseline="central" text-anchor="middle" font-size="10" font-weight="400" fill="#4a5c53">SET NULL</text>
+</g>
+<g>
+<title>LamBai.MaTK → TaiKhoan.MaTK · ON DELETE CASCADE</title>
+<polygon points="372,873 438,904 372,935 306,904" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="372" y="897.7" dominant-baseline="central" text-anchor="middle" font-size="12" font-weight="700" fill="#19382f">Thực hiện</text><text x="372" y="911.56" dominant-baseline="central" text-anchor="middle" font-size="10" font-weight="400" fill="#4a5c53">CASCADE</text>
+</g>
+<g>
+<title>CauChep.MaBH → BaiHoc.MaBH · ON DELETE CASCADE</title>
+<polygon points="1268,873 1334,904 1268,935 1202,904" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="1268" y="897.7" dominant-baseline="central" text-anchor="middle" font-size="12" font-weight="700" fill="#19382f">Gồm câu chép</text><text x="1268" y="911.56" dominant-baseline="central" text-anchor="middle" font-size="10" font-weight="400" fill="#4a5c53">CASCADE</text>
+</g>
+<g>
+<title>LamBai.MaCau → CauChep.MaCau · ON DELETE CASCADE</title>
+<polygon points="820,969 886,1000 820,1031 754,1000" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="820" y="993.7" dominant-baseline="central" text-anchor="middle" font-size="12" font-weight="700" fill="#19382f">Được làm</text><text x="820" y="1007.56" dominant-baseline="central" text-anchor="middle" font-size="10" font-weight="400" fill="#4a5c53">CASCADE</text>
+</g>
+<text x="44" y="47" dominant-baseline="central" text-anchor="start" font-size="29" font-weight="700" fill="#19382f">ERD EnglishListeningSystem</text>
+<text x="44" y="86" dominant-baseline="central" text-anchor="start" font-size="15" font-weight="400" fill="#4a5c53">MySQL · 10 bảng · 67 cột · 15 khóa ngoại</text>
+<text x="1142" y="159" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">0..1</text>
+<text x="500" y="159" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">0..N</text>
+<text x="350" y="543" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">1</text>
+<text x="351" y="228" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">0..N</text>
+<text x="1332" y="228" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">1</text>
+<text x="1333" y="543" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">0..N</text>
+<text x="434" y="543" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">0..1</text>
+<text x="1248" y="543" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">0..N</text>
+<text x="471" y="536" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">1</text>
+<text x="700" y="377" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">0..N</text>
+<text x="1169" y="536" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">1</text>
+<text x="940" y="377" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">0..N</text>
+<text x="547" y="553" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">1</text>
+<text x="700" y="509" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">0..N</text>
+<text x="1093" y="553" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">1</text>
+<text x="940" y="509" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">0..N</text>
+<text x="547" y="647" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">1</text>
+<text x="700" y="661" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">0..N</text>
+<text x="1093" y="647" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">1</text>
+<text x="940" y="661" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">0..N</text>
+<text x="471" y="664" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">1</text>
+<text x="700" y="793" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">0..N</text>
+<text x="1169" y="664" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">0..1</text>
+<text x="940" y="793" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">0..N</text>
+<text x="393" y="657" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">1</text>
+<text x="442" y="985" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">0..N</text>
+<text x="1289" y="657" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">1</text>
+<text x="1200" y="985" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">0..N</text>
+<text x="951" y="985" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">1</text>
+<text x="692" y="985" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">0..N</text>
+<text x="64" y="1097.18" dominant-baseline="central" text-anchor="start" font-size="14" font-weight="400" fill="#19382f">1 = đúng một · 0..1 = không hoặc một · 0..N = không hoặc nhiều. Số lượng ở mỗi đầu tính cho một bản ghi ở đầu đối diện.</text><text x="64" y="1114.82" dominant-baseline="central" text-anchor="start" font-size="14" font-weight="400" fill="#19382f">CASCADE = xóa theo · SET NULL = giữ bản ghi con, đặt khóa ngoại thành NULL.</text>
+</svg></div></section>
+<section id="cot-noi-dung" aria-label="Tài khoản và nội dung học"><div class="canvas" tabindex="0" aria-label="Cuộn ngang để xem toàn bộ sơ đồ"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1640 1392" role="img" aria-labelledby="english-listening-system-erd-cot-noi-dung-title english-listening-system-erd-cot-noi-dung-desc" style="min-width:1640px">
+<title id="english-listening-system-erd-cot-noi-dung-title">Tài khoản và nội dung học</title>
+<desc id="english-listening-system-erd-cot-noi-dung-desc">Thuộc tính, kiểu MySQL, khả năng nhận NULL và ràng buộc của từng bảng.</desc>
+<rect width="1640" height="1392" fill="#ffffff"/>
+<rect x="44" y="108" width="748" height="392" rx="10" fill="#f8faf8" stroke="#cbd5cc"/>
+<rect x="848" y="108" width="748" height="392" rx="10" fill="#f8faf8" stroke="#cbd5cc"/>
+<rect x="44" y="528" width="748" height="392" rx="10" fill="#f8faf8" stroke="#cbd5cc"/>
+<rect x="848" y="528" width="748" height="392" rx="10" fill="#f8faf8" stroke="#cbd5cc"/>
+<rect x="446" y="948" width="748" height="392" rx="10" fill="#f8faf8" stroke="#cbd5cc"/>
+<path d="M 332 281 L 326 281 Q 320 281 320 275 L 320 193 Q 320 185 312 185 L 284 185" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 332 293 L 316 293 Q 308 293 308 285 L 308 253 Q 308 245 300 245 L 284 245" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 332 305 L 284 305" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 332 317 L 316 317 Q 308 317 308 325 L 308 357 Q 308 365 300 365 L 284 365" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 332 329 L 326 329 Q 320 329 320 335 L 320 417 Q 320 425 312 425 L 284 425" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 504 287 L 514 287 Q 522 287 522 279 L 522 223 Q 522 215 530 215 L 552 215" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 504 299 L 526 299 Q 534 299 534 291 L 534 283 Q 534 275 542 275 L 552 275" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 504 311 L 526 311 Q 534 311 534 319 L 534 327 Q 534 335 542 335 L 552 335" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 504 323 L 514 323 Q 522 323 522 331 L 522 387 Q 522 395 530 395 L 552 395" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 1136 287 L 1126 287 Q 1118 287 1118 279 L 1118 223 Q 1118 215 1110 215 L 1088 215" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 1136 299 L 1114 299 Q 1106 299 1106 291 L 1106 283 Q 1106 275 1098 275 L 1088 275" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 1136 311 L 1114 311 Q 1106 311 1106 319 L 1106 327 Q 1106 335 1098 335 L 1088 335" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 1136 323 L 1126 323 Q 1118 323 1118 331 L 1118 387 Q 1118 395 1110 395 L 1088 395" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 1308 287 L 1318 287 Q 1326 287 1326 279 L 1326 223 Q 1326 215 1334 215 L 1356 215" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 1308 299 L 1330 299 Q 1338 299 1338 291 L 1338 283 Q 1338 275 1346 275 L 1356 275" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 1308 311 L 1330 311 Q 1338 311 1338 319 L 1338 327 Q 1338 335 1346 335 L 1356 335" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 1308 323 L 1318 323 Q 1326 323 1326 331 L 1326 387 Q 1326 395 1334 395 L 1356 395" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 332 719 L 310 719 Q 302 719 302 711 L 302 703 Q 302 695 294 695 L 284 695" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 332 731 L 310 731 Q 302 731 302 739 L 302 747 Q 302 755 294 755 L 284 755" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 504 719 L 526 719 Q 534 719 534 711 L 534 703 Q 534 695 542 695 L 552 695" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 504 731 L 526 731 Q 534 731 534 739 L 534 747 Q 534 755 542 755 L 552 755" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 1136 707 L 1126 707 Q 1118 707 1118 699 L 1118 643 Q 1118 635 1110 635 L 1088 635" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 1136 719 L 1114 719 Q 1106 719 1106 711 L 1106 703 Q 1106 695 1098 695 L 1088 695" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 1136 731 L 1114 731 Q 1106 731 1106 739 L 1106 747 Q 1106 755 1098 755 L 1088 755" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 1136 743 L 1126 743 Q 1118 743 1118 751 L 1118 807 Q 1118 815 1110 815 L 1088 815" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 1308 707 L 1318 707 Q 1326 707 1326 699 L 1326 643 Q 1326 635 1334 635 L 1356 635" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 1308 719 L 1330 719 Q 1338 719 1338 711 L 1338 703 Q 1338 695 1346 695 L 1356 695" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 1308 731 L 1330 731 Q 1338 731 1338 739 L 1338 747 Q 1338 755 1346 755 L 1356 755" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 1308 743 L 1318 743 Q 1326 743 1326 751 L 1326 807 Q 1326 815 1334 815 L 1356 815" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 734 1127 L 724 1127 Q 716 1127 716 1119 L 716 1063 Q 716 1055 708 1055 L 686 1055" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 734 1139 L 712 1139 Q 704 1139 704 1131 L 704 1123 Q 704 1115 696 1115 L 686 1115" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 734 1151 L 712 1151 Q 704 1151 704 1159 L 704 1167 Q 704 1175 696 1175 L 686 1175" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 734 1163 L 724 1163 Q 716 1163 716 1171 L 716 1227 Q 716 1235 708 1235 L 686 1235" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 906 1133 L 922 1133 Q 930 1133 930 1125 L 930 1093 Q 930 1085 938 1085 L 954 1085" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 906 1145 L 954 1145" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 906 1157 L 922 1157 Q 930 1157 930 1165 L 930 1197 Q 930 1205 938 1205 L 954 1205" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<g>
+
+<rect x="332" y="274" width="172" height="62" fill="#edf3ee" stroke="#19382f" stroke-width="1.4"/>
+<text x="418" y="305" dominant-baseline="central" text-anchor="middle" font-size="17" font-weight="700" fill="#19382f">TaiKhoan</text>
+</g>
+<g>
+
+<ellipse cx="174" cy="185" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="174" y="171.77" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f" text-decoration="underline">MaTK  [PK]</text><text x="174" y="186.89" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">int · NN</text><text x="174" y="200.12" dominant-baseline="central" text-anchor="middle" font-size="10" font-weight="400" fill="#4a5c53">AUTO_INCREMENT</text>
+</g>
+<g>
+
+<ellipse cx="174" cy="245" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="174" y="231.77" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">ChoDuyet</text><text x="174" y="246.89" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">tinyint(1) · NN</text><text x="174" y="260.12" dominant-baseline="central" text-anchor="middle" font-size="10" font-weight="400" fill="#4a5c53">= FALSE</text>
+</g>
+<g>
+
+<ellipse cx="174" cy="305" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="174" y="291.77" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">DiemTichLuy</text><text x="174" y="306.89" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">int · NN</text><text x="174" y="320.12" dominant-baseline="central" text-anchor="middle" font-size="10" font-weight="400" fill="#4a5c53">= 0</text>
+</g>
+<g>
+
+<ellipse cx="174" cy="365" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="174" y="358.07" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">Email  [UQ]</text><text x="174" y="373.19" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">varchar(150) · NULL</text>
+</g>
+<g>
+
+<ellipse cx="174" cy="425" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="174" y="418.07" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">HoTen</text><text x="174" y="433.19" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">varchar(100) · NN</text>
+</g>
+<g>
+
+<ellipse cx="662" cy="215" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="662" y="208.07" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">MatKhau</text><text x="662" y="223.19" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">varchar(255) · NN</text>
+</g>
+<g>
+
+<ellipse cx="662" cy="275" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="662" y="268.07" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">TenDangNhap  [UQ]</text><text x="662" y="283.19" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">varchar(50) · NN</text>
+</g>
+<g>
+
+<ellipse cx="662" cy="335" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="662" y="321.77" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">TrangThaiTK</text><text x="662" y="336.89" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">tinyint(1) · NN</text><text x="662" y="350.12" dominant-baseline="central" text-anchor="middle" font-size="10" font-weight="400" fill="#4a5c53">= TRUE</text>
+</g>
+<g>
+
+<ellipse cx="662" cy="395" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="662" y="381.77" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">VaiTro</text><text x="662" y="396.89" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">varchar(20) · NN</text><text x="662" y="410.12" dominant-baseline="central" text-anchor="middle" font-size="10" font-weight="400" fill="#4a5c53">= &#x27;Student&#x27;</text>
+</g>
+<g>
+
+<rect x="1136" y="274" width="172" height="62" fill="#edf3ee" stroke="#19382f" stroke-width="1.4"/>
+<text x="1222" y="305" dominant-baseline="central" text-anchor="middle" font-size="17" font-weight="700" fill="#19382f">BaiHoc</text>
+</g>
+<g>
+
+<ellipse cx="978" cy="215" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="978" y="201.77" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f" text-decoration="underline">MaBH  [PK]</text><text x="978" y="216.89" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">int · NN</text><text x="978" y="230.12" dominant-baseline="central" text-anchor="middle" font-size="10" font-weight="400" fill="#4a5c53">AUTO_INCREMENT</text>
+</g>
+<g>
+<title>BaiHoc.MaDM → DanhMuc.MaDM · ON DELETE CASCADE</title>
+<ellipse cx="978" cy="275" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="978" y="268.07" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">MaDM  [FK]</text><text x="978" y="283.19" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">int · NN</text>
+</g>
+<g>
+<title>BaiHoc.MaTK → TaiKhoan.MaTK · ON DELETE SET NULL</title>
+<ellipse cx="978" cy="335" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="978" y="328.07" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">MaTK  [FK]</text><text x="978" y="343.19" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">int · NULL</text>
+</g>
+<g>
+
+<ellipse cx="978" cy="395" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="978" y="388.07" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">AudioUrl</text><text x="978" y="403.19" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">varchar(255) · NULL</text>
+</g>
+<g>
+
+<ellipse cx="1466" cy="215" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="1466" y="208.07" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">CapDo</text><text x="1466" y="223.19" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">varchar(50) · NN</text>
+</g>
+<g>
+
+<ellipse cx="1466" cy="275" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="1466" y="261.77" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">NgayTao</text><text x="1466" y="276.89" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">datetime · NN</text><text x="1466" y="290.12" dominant-baseline="central" text-anchor="middle" font-size="10" font-weight="400" fill="#4a5c53">= CURRENT_TIMESTAMP</text>
+</g>
+<g>
+
+<ellipse cx="1466" cy="335" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="1466" y="328.07" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">TenBH</text><text x="1466" y="343.19" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">varchar(200) · NN</text>
+</g>
+<g>
+
+<ellipse cx="1466" cy="395" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="1466" y="388.07" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">YoutubeUrl</text><text x="1466" y="403.19" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">varchar(255) · NULL</text>
+</g>
+<g>
+
+<rect x="332" y="694" width="172" height="62" fill="#edf3ee" stroke="#19382f" stroke-width="1.4"/>
+<text x="418" y="725" dominant-baseline="central" text-anchor="middle" font-size="17" font-weight="700" fill="#19382f">DanhMuc</text>
+</g>
+<g>
+
+<ellipse cx="174" cy="695" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="174" y="681.77" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f" text-decoration="underline">MaDM  [PK]</text><text x="174" y="696.89" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">int · NN</text><text x="174" y="710.12" dominant-baseline="central" text-anchor="middle" font-size="10" font-weight="400" fill="#4a5c53">AUTO_INCREMENT</text>
+</g>
+<g>
+
+<ellipse cx="174" cy="755" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="174" y="748.07" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">MoTa</text><text x="174" y="763.19" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">longtext · NULL</text>
+</g>
+<g>
+
+<ellipse cx="662" cy="695" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="662" y="688.07" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">TenDM</text><text x="662" y="703.19" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">varchar(100) · NN</text>
+</g>
+<g>
+
+<ellipse cx="662" cy="755" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="662" y="741.77" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">TrangThaiHienThi</text><text x="662" y="756.89" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">tinyint(1) · NN</text><text x="662" y="770.12" dominant-baseline="central" text-anchor="middle" font-size="10" font-weight="400" fill="#4a5c53">= TRUE</text>
+</g>
+<g>
+
+<rect x="1136" y="694" width="172" height="62" fill="#edf3ee" stroke="#19382f" stroke-width="1.4"/>
+<text x="1222" y="725" dominant-baseline="central" text-anchor="middle" font-size="17" font-weight="700" fill="#19382f">CauChep</text>
+</g>
+<g>
+
+<ellipse cx="978" cy="635" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="978" y="621.77" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f" text-decoration="underline">MaCau  [PK]</text><text x="978" y="636.89" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">int · NN</text><text x="978" y="650.12" dominant-baseline="central" text-anchor="middle" font-size="10" font-weight="400" fill="#4a5c53">AUTO_INCREMENT</text>
+</g>
+<g>
+<title>CauChep.MaBH → BaiHoc.MaBH · ON DELETE CASCADE</title>
+<ellipse cx="978" cy="695" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="978" y="688.07" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">MaBH  [FK]</text><text x="978" y="703.19" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">int · NN</text>
+</g>
+<g>
+
+<ellipse cx="978" cy="755" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="978" y="748.07" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">GoiY</text><text x="978" y="763.19" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">varchar(255) · NULL</text>
+</g>
+<g>
+
+<ellipse cx="978" cy="815" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="978" y="808.07" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">NoiDungChuan</text><text x="978" y="823.19" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">longtext · NN</text>
+</g>
+<g>
+
+<ellipse cx="1466" cy="635" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="1466" y="628.07" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">ThoiGianBatDau</text><text x="1466" y="643.19" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">double · NN</text>
+</g>
+<g>
+
+<ellipse cx="1466" cy="695" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="1466" y="688.07" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">ThoiGianKetThuc</text><text x="1466" y="703.19" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">double · NN</text>
+</g>
+<g>
+
+<ellipse cx="1466" cy="755" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="1466" y="748.07" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">ThuTuCau</text><text x="1466" y="763.19" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">int · NN</text>
+</g>
+<g>
+
+<ellipse cx="1466" cy="815" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="1466" y="801.77" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">TrangThaiDuyet</text><text x="1466" y="816.89" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">tinyint(1) · NN</text><text x="1466" y="830.12" dominant-baseline="central" text-anchor="middle" font-size="10" font-weight="400" fill="#4a5c53">= TRUE</text>
+</g>
+<g>
+
+<rect x="734" y="1114" width="172" height="62" fill="#edf3ee" stroke="#19382f" stroke-width="1.4"/>
+<text x="820" y="1145" dominant-baseline="central" text-anchor="middle" font-size="17" font-weight="700" fill="#19382f">LoTrinh</text>
+</g>
+<g>
+
+<ellipse cx="576" cy="1055" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="576" y="1041.77" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f" text-decoration="underline">MaLT  [PK]</text><text x="576" y="1056.89" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">int · NN</text><text x="576" y="1070.12" dominant-baseline="central" text-anchor="middle" font-size="10" font-weight="400" fill="#4a5c53">AUTO_INCREMENT</text>
+</g>
+<g>
+<title>LoTrinh.MaDM → DanhMuc.MaDM · ON DELETE SET NULL</title>
+<ellipse cx="576" cy="1115" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="576" y="1108.07" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">MaDM  [FK]</text><text x="576" y="1123.19" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">int · NULL</text>
+</g>
+<g>
+<title>LoTrinh.MaTK → TaiKhoan.MaTK · ON DELETE CASCADE</title>
+<ellipse cx="576" cy="1175" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="576" y="1168.07" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">MaTK  [FK]</text><text x="576" y="1183.19" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">int · NN</text>
+</g>
+<g>
+
+<ellipse cx="576" cy="1235" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="576" y="1221.77" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">CauHienTai</text><text x="576" y="1236.89" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">int · NN</text><text x="576" y="1250.12" dominant-baseline="central" text-anchor="middle" font-size="10" font-weight="400" fill="#4a5c53">= 1</text>
+</g>
+<g>
+
+<ellipse cx="1064" cy="1085" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="1064" y="1071.77" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">NgayCapNhat</text><text x="1064" y="1086.89" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">datetime · NN</text><text x="1064" y="1100.12" dominant-baseline="central" text-anchor="middle" font-size="10" font-weight="400" fill="#4a5c53">= CURRENT_TIMESTAMP</text>
+</g>
+<g>
+
+<ellipse cx="1064" cy="1145" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="1064" y="1138.07" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">TenLT</text><text x="1064" y="1153.19" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">varchar(150) · NN</text>
+</g>
+<g>
+
+<ellipse cx="1064" cy="1205" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="1064" y="1191.77" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">TrangThaiLT</text><text x="1064" y="1206.89" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">varchar(50) · NULL</text><text x="1064" y="1220.12" dominant-baseline="central" text-anchor="middle" font-size="10" font-weight="400" fill="#4a5c53">= &#x27;Đang học&#x27;</text>
+</g>
+<text x="44" y="47" dominant-baseline="central" text-anchor="start" font-size="29" font-weight="700" fill="#19382f">Tài khoản và nội dung học</text>
+<text x="44" y="86" dominant-baseline="central" text-anchor="start" font-size="15" font-weight="400" fill="#4a5c53">PK = khóa chính (gạch chân) · FK = khóa ngoại · UQ = duy nhất · IDX = chỉ mục · NN = NOT NULL · Dòng “= …” ghi giá trị mặc định</text>
+<text x="64" y="134.5" dominant-baseline="central" text-anchor="start" font-size="17" font-weight="700" fill="#19382f">Tài khoản</text>
+<text x="334" y="134.5" dominant-baseline="central" text-anchor="start" font-size="13" font-weight="400" fill="#4a5c53">PK (MaTK)</text>
+<text x="64" y="469" dominant-baseline="central" text-anchor="start" font-size="12" font-weight="400" fill="#4a5c53">UQ (Email)   ·   UQ (TenDangNhap)</text>
+<text x="868" y="134.5" dominant-baseline="central" text-anchor="start" font-size="17" font-weight="700" fill="#19382f">Bài học</text>
+<text x="1138" y="134.5" dominant-baseline="central" text-anchor="start" font-size="13" font-weight="400" fill="#4a5c53">PK (MaBH)</text>
+<text x="868" y="469" dominant-baseline="central" text-anchor="start" font-size="12" font-weight="400" fill="#4a5c53">IDX (MaDM)   ·   IDX (MaTK)</text>
+<text x="64" y="554.5" dominant-baseline="central" text-anchor="start" font-size="17" font-weight="700" fill="#19382f">Danh mục</text>
+<text x="334" y="554.5" dominant-baseline="central" text-anchor="start" font-size="13" font-weight="400" fill="#4a5c53">PK (MaDM)</text>
+<text x="868" y="554.5" dominant-baseline="central" text-anchor="start" font-size="17" font-weight="700" fill="#19382f">Câu chép</text>
+<text x="1138" y="554.5" dominant-baseline="central" text-anchor="start" font-size="13" font-weight="400" fill="#4a5c53">PK (MaCau)</text>
+<text x="868" y="889" dominant-baseline="central" text-anchor="start" font-size="12" font-weight="400" fill="#4a5c53">IDX (MaBH)</text>
+<text x="466" y="974.5" dominant-baseline="central" text-anchor="start" font-size="17" font-weight="700" fill="#19382f">Lộ trình học</text>
+<text x="736" y="974.5" dominant-baseline="central" text-anchor="start" font-size="13" font-weight="400" fill="#4a5c53">PK (MaLT)</text>
+<text x="466" y="1309" dominant-baseline="central" text-anchor="start" font-size="12" font-weight="400" fill="#4a5c53">IDX (MaDM)   ·   IDX (MaTK)</text>
+</svg></div></section>
+<section id="cot-hoc-tap" aria-label="Hoạt động học tập"><div class="canvas" tabindex="0" aria-label="Cuộn ngang để xem toàn bộ sơ đồ"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1640 1392" role="img" aria-labelledby="english-listening-system-erd-cot-hoc-tap-title english-listening-system-erd-cot-hoc-tap-desc" style="min-width:1640px">
+<title id="english-listening-system-erd-cot-hoc-tap-title">Hoạt động học tập</title>
+<desc id="english-listening-system-erd-cot-hoc-tap-desc">Thuộc tính, kiểu MySQL, khả năng nhận NULL và ràng buộc của từng bảng.</desc>
+<rect width="1640" height="1392" fill="#ffffff"/>
+<rect x="44" y="108" width="748" height="392" rx="10" fill="#f8faf8" stroke="#cbd5cc"/>
+<rect x="848" y="108" width="748" height="392" rx="10" fill="#f8faf8" stroke="#cbd5cc"/>
+<rect x="44" y="528" width="748" height="392" rx="10" fill="#f8faf8" stroke="#cbd5cc"/>
+<rect x="848" y="528" width="748" height="392" rx="10" fill="#f8faf8" stroke="#cbd5cc"/>
+<rect x="446" y="948" width="748" height="392" rx="10" fill="#f8faf8" stroke="#cbd5cc"/>
+<path d="M 332 299 L 310 299 Q 302 299 302 291 L 302 283 Q 302 275 294 275 L 284 275" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 332 311 L 310 311 Q 302 311 302 319 L 302 327 Q 302 335 294 335 L 284 335" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 504 299 L 526 299 Q 534 299 534 291 L 534 283 Q 534 275 542 275 L 552 275" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 504 311 L 526 311 Q 534 311 534 319 L 534 327 Q 534 335 542 335 L 552 335" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 1136 293 L 1120 293 Q 1112 293 1112 285 L 1112 253 Q 1112 245 1104 245 L 1088 245" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 1136 305 L 1088 305" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 1136 317 L 1120 317 Q 1112 317 1112 325 L 1112 357 Q 1112 365 1104 365 L 1088 365" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 1308 293 L 1324 293 Q 1332 293 1332 285 L 1332 253 Q 1332 245 1340 245 L 1356 245" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 1308 305 L 1356 305" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 1308 317 L 1324 317 Q 1332 317 1332 325 L 1332 357 Q 1332 365 1340 365 L 1356 365" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 332 713 L 316 713 Q 308 713 308 705 L 308 673 Q 308 665 300 665 L 284 665" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 332 725 L 284 725" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 332 737 L 316 737 Q 308 737 308 745 L 308 777 Q 308 785 300 785 L 284 785" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 504 719 L 526 719 Q 534 719 534 711 L 534 703 Q 534 695 542 695 L 552 695" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 504 731 L 526 731 Q 534 731 534 739 L 534 747 Q 534 755 542 755 L 552 755" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 1136 707 L 1126 707 Q 1118 707 1118 699 L 1118 643 Q 1118 635 1110 635 L 1088 635" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 1136 719 L 1114 719 Q 1106 719 1106 711 L 1106 703 Q 1106 695 1098 695 L 1088 695" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 1136 731 L 1114 731 Q 1106 731 1106 739 L 1106 747 Q 1106 755 1098 755 L 1088 755" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 1136 743 L 1126 743 Q 1118 743 1118 751 L 1118 807 Q 1118 815 1110 815 L 1088 815" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 1308 707 L 1318 707 Q 1326 707 1326 699 L 1326 643 Q 1326 635 1334 635 L 1356 635" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 1308 719 L 1330 719 Q 1338 719 1338 711 L 1338 703 Q 1338 695 1346 695 L 1356 695" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 1308 731 L 1330 731 Q 1338 731 1338 739 L 1338 747 Q 1338 755 1346 755 L 1356 755" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 1308 743 L 1318 743 Q 1326 743 1326 751 L 1326 807 Q 1326 815 1334 815 L 1356 815" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 734 1127 L 724 1127 Q 716 1127 716 1119 L 716 1063 Q 716 1055 708 1055 L 686 1055" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 734 1139 L 712 1139 Q 704 1139 704 1131 L 704 1123 Q 704 1115 696 1115 L 686 1115" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 734 1151 L 712 1151 Q 704 1151 704 1159 L 704 1167 Q 704 1175 696 1175 L 686 1175" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 734 1163 L 724 1163 Q 716 1163 716 1171 L 716 1227 Q 716 1235 708 1235 L 686 1235" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 906 1127 L 916 1127 Q 924 1127 924 1119 L 924 1063 Q 924 1055 932 1055 L 954 1055" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 906 1139 L 928 1139 Q 936 1139 936 1131 L 936 1123 Q 936 1115 944 1115 L 954 1115" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 906 1151 L 928 1151 Q 936 1151 936 1159 L 936 1167 Q 936 1175 944 1175 L 954 1175" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<path d="M 906 1163 L 916 1163 Q 924 1163 924 1171 L 924 1227 Q 924 1235 932 1235 L 954 1235" fill="none" stroke="#93a399" stroke-width="1" stroke-linecap="round"></path>
+<g>
+
+<rect x="332" y="274" width="172" height="62" fill="#edf3ee" stroke="#19382f" stroke-width="1.4"/>
+<text x="418" y="305" dominant-baseline="central" text-anchor="middle" font-size="17" font-weight="700" fill="#19382f">TienDoBaiHoc</text>
+</g>
+<g>
+<title>TienDoBaiHoc.MaTK → TaiKhoan.MaTK · ON DELETE CASCADE</title>
+<ellipse cx="174" cy="275" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="174" y="268.07" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f" text-decoration="underline">MaTK  [PK/FK]</text><text x="174" y="283.19" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">int · NN</text>
+</g>
+<g>
+<title>TienDoBaiHoc.MaBH → BaiHoc.MaBH · ON DELETE CASCADE</title>
+<ellipse cx="174" cy="335" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="174" y="328.07" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f" text-decoration="underline">MaBH  [PK/FK]</text><text x="174" y="343.19" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">int · NN</text>
+</g>
+<g>
+
+<ellipse cx="662" cy="275" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="662" y="261.77" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">MucDoHoanThanh</text><text x="662" y="276.89" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">decimal(5, 2) · NN</text><text x="662" y="290.12" dominant-baseline="central" text-anchor="middle" font-size="10" font-weight="400" fill="#4a5c53">= 0</text>
+</g>
+<g>
+
+<ellipse cx="662" cy="335" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="662" y="321.77" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">NgayCapNhat</text><text x="662" y="336.89" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">datetime · NN</text><text x="662" y="350.12" dominant-baseline="central" text-anchor="middle" font-size="10" font-weight="400" fill="#4a5c53">= CURRENT_TIMESTAMP</text>
+</g>
+<g>
+
+<rect x="1136" y="274" width="172" height="62" fill="#edf3ee" stroke="#19382f" stroke-width="1.4"/>
+<text x="1222" y="305" dominant-baseline="central" text-anchor="middle" font-size="17" font-weight="700" fill="#19382f">DanhGia</text>
+</g>
+<g>
+
+<ellipse cx="978" cy="245" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="978" y="231.77" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f" text-decoration="underline">MaDG  [PK]</text><text x="978" y="246.89" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">int · NN</text><text x="978" y="260.12" dominant-baseline="central" text-anchor="middle" font-size="10" font-weight="400" fill="#4a5c53">AUTO_INCREMENT</text>
+</g>
+<g>
+<title>DanhGia.MaBH → BaiHoc.MaBH · ON DELETE CASCADE</title>
+<ellipse cx="978" cy="305" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="978" y="298.07" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">MaBH  [FK]</text><text x="978" y="313.19" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">int · NN</text>
+</g>
+<g>
+<title>DanhGia.MaTK → TaiKhoan.MaTK · ON DELETE CASCADE</title>
+<ellipse cx="978" cy="365" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="978" y="358.07" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">MaTK  [FK]</text><text x="978" y="373.19" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">int · NN</text>
+</g>
+<g>
+
+<ellipse cx="1466" cy="245" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="1466" y="231.77" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">NgayDanhGia</text><text x="1466" y="246.89" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">datetime(6) · NN</text><text x="1466" y="260.12" dominant-baseline="central" text-anchor="middle" font-size="10" font-weight="400" fill="#4a5c53">= CURRENT_TIMESTAMP(6)</text>
+</g>
+<g>
+
+<ellipse cx="1466" cy="305" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="1466" y="298.07" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">NhanXet</text><text x="1466" y="313.19" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">varchar(500) · NULL</text>
+</g>
+<g>
+
+<ellipse cx="1466" cy="365" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="1466" y="358.07" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">SoSao</text><text x="1466" y="373.19" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">int · NN</text>
+</g>
+<g>
+
+<rect x="332" y="694" width="172" height="62" fill="#edf3ee" stroke="#19382f" stroke-width="1.4"/>
+<text x="418" y="725" dominant-baseline="central" text-anchor="middle" font-size="17" font-weight="700" fill="#19382f">GhiChu</text>
+</g>
+<g>
+
+<ellipse cx="174" cy="665" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="174" y="651.77" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f" text-decoration="underline">MaGC  [PK]</text><text x="174" y="666.89" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">int · NN</text><text x="174" y="680.12" dominant-baseline="central" text-anchor="middle" font-size="10" font-weight="400" fill="#4a5c53">AUTO_INCREMENT</text>
+</g>
+<g>
+<title>GhiChu.MaBH → BaiHoc.MaBH · ON DELETE CASCADE</title>
+<ellipse cx="174" cy="725" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="174" y="718.07" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">MaBH  [FK]</text><text x="174" y="733.19" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">int · NN</text>
+</g>
+<g>
+<title>GhiChu.MaTK → TaiKhoan.MaTK · ON DELETE CASCADE</title>
+<ellipse cx="174" cy="785" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="174" y="778.07" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">MaTK  [FK]</text><text x="174" y="793.19" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">int · NN</text>
+</g>
+<g>
+
+<ellipse cx="662" cy="695" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="662" y="681.77" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">NgayTaoGC</text><text x="662" y="696.89" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">datetime · NN</text><text x="662" y="710.12" dominant-baseline="central" text-anchor="middle" font-size="10" font-weight="400" fill="#4a5c53">= CURRENT_TIMESTAMP</text>
+</g>
+<g>
+
+<ellipse cx="662" cy="755" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="662" y="748.07" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">NoiDungGC</text><text x="662" y="763.19" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">longtext · NN</text>
+</g>
+<g>
+
+<rect x="1136" y="694" width="172" height="62" fill="#edf3ee" stroke="#19382f" stroke-width="1.4"/>
+<text x="1222" y="725" dominant-baseline="central" text-anchor="middle" font-size="17" font-weight="700" fill="#19382f">TuVung</text>
+</g>
+<g>
+
+<ellipse cx="978" cy="635" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="978" y="621.77" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f" text-decoration="underline">MaTV  [PK]</text><text x="978" y="636.89" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">int · NN</text><text x="978" y="650.12" dominant-baseline="central" text-anchor="middle" font-size="10" font-weight="400" fill="#4a5c53">AUTO_INCREMENT</text>
+</g>
+<g>
+<title>TuVung.MaBH → BaiHoc.MaBH · ON DELETE SET NULL</title>
+<ellipse cx="978" cy="695" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="978" y="688.07" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">MaBH  [FK]</text><text x="978" y="703.19" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">int · NULL</text>
+</g>
+<g>
+<title>TuVung.MaTK → TaiKhoan.MaTK · ON DELETE CASCADE</title>
+<ellipse cx="978" cy="755" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="978" y="748.07" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">MaTK  [FK]</text><text x="978" y="763.19" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">int · NN</text>
+</g>
+<g>
+
+<ellipse cx="978" cy="815" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="978" y="808.07" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">NghiaNguCanh</text><text x="978" y="823.19" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">longtext · NN</text>
+</g>
+<g>
+
+<ellipse cx="1466" cy="635" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="1466" y="628.07" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">PhienAm</text><text x="1466" y="643.19" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">varchar(100) · NULL</text>
+</g>
+<g>
+
+<ellipse cx="1466" cy="695" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="1466" y="681.77" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">TrangThaiOnTap</text><text x="1466" y="696.89" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">tinyint(1) · NN</text><text x="1466" y="710.12" dominant-baseline="central" text-anchor="middle" font-size="10" font-weight="400" fill="#4a5c53">= FALSE</text>
+</g>
+<g>
+
+<ellipse cx="1466" cy="755" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="1466" y="748.07" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">TuTiengAnh</text><text x="1466" y="763.19" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">varchar(100) · NN</text>
+</g>
+<g>
+
+<ellipse cx="1466" cy="815" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="1466" y="808.07" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">ViDu</text><text x="1466" y="823.19" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">longtext · NULL</text>
+</g>
+<g>
+
+<rect x="734" y="1114" width="172" height="62" fill="#edf3ee" stroke="#19382f" stroke-width="1.4"/>
+<text x="820" y="1145" dominant-baseline="central" text-anchor="middle" font-size="17" font-weight="700" fill="#19382f">LamBai</text>
+</g>
+<g>
+<title>LamBai.MaTK → TaiKhoan.MaTK · ON DELETE CASCADE</title>
+<ellipse cx="576" cy="1055" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="576" y="1048.07" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f" text-decoration="underline">MaTK  [PK/FK]</text><text x="576" y="1063.19" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">int · NN</text>
+</g>
+<g>
+<title>LamBai.MaCau → CauChep.MaCau · ON DELETE CASCADE</title>
+<ellipse cx="576" cy="1115" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="576" y="1108.07" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f" text-decoration="underline">MaCau  [PK/FK]</text><text x="576" y="1123.19" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">int · NN</text>
+</g>
+<g>
+
+<ellipse cx="576" cy="1175" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="576" y="1168.07" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f" text-decoration="underline">Lan  [PK]</text><text x="576" y="1183.19" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">int · NN</text>
+</g>
+<g>
+
+<ellipse cx="576" cy="1235" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="576" y="1228.07" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">GoiYCaiThien</text><text x="576" y="1243.19" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">longtext · NULL</text>
+</g>
+<g>
+
+<ellipse cx="1064" cy="1055" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="1064" y="1041.77" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">NgayLam</text><text x="1064" y="1056.89" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">datetime · NN</text><text x="1064" y="1070.12" dominant-baseline="central" text-anchor="middle" font-size="10" font-weight="400" fill="#4a5c53">= CURRENT_TIMESTAMP</text>
+</g>
+<g>
+
+<ellipse cx="1064" cy="1115" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="1064" y="1101.77" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">SoLanSai</text><text x="1064" y="1116.89" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">int · NN</text><text x="1064" y="1130.12" dominant-baseline="central" text-anchor="middle" font-size="10" font-weight="400" fill="#4a5c53">= 0</text>
+</g>
+<g>
+
+<ellipse cx="1064" cy="1175" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="1064" y="1168.07" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">TuDung</text><text x="1064" y="1183.19" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">longtext · NULL</text>
+</g>
+<g>
+
+<ellipse cx="1064" cy="1235" rx="110" ry="26" fill="#ffffff" stroke="#19382f" stroke-width="1.4"/>
+<text x="1064" y="1228.07" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#19382f">TuVietSai</text><text x="1064" y="1243.19" dominant-baseline="central" text-anchor="middle" font-size="11" font-weight="400" fill="#4a5c53">longtext · NULL</text>
+</g>
+<text x="44" y="47" dominant-baseline="central" text-anchor="start" font-size="29" font-weight="700" fill="#19382f">Hoạt động học tập</text>
+<text x="44" y="86" dominant-baseline="central" text-anchor="start" font-size="15" font-weight="400" fill="#4a5c53">PK = khóa chính (gạch chân) · FK = khóa ngoại · UQ = duy nhất · IDX = chỉ mục · NN = NOT NULL · Dòng “= …” ghi giá trị mặc định</text>
+<text x="64" y="134.5" dominant-baseline="central" text-anchor="start" font-size="17" font-weight="700" fill="#19382f">Tiến độ bài học</text>
+<text x="334" y="134.5" dominant-baseline="central" text-anchor="start" font-size="13" font-weight="400" fill="#4a5c53">PK (MaTK, MaBH)</text>
+<text x="64" y="469" dominant-baseline="central" text-anchor="start" font-size="12" font-weight="400" fill="#4a5c53">IDX (MaBH)</text>
+<text x="868" y="134.5" dominant-baseline="central" text-anchor="start" font-size="17" font-weight="700" fill="#19382f">Đánh giá</text>
+<text x="1138" y="134.5" dominant-baseline="central" text-anchor="start" font-size="13" font-weight="400" fill="#4a5c53">PK (MaDG)</text>
+<text x="868" y="461.44" dominant-baseline="central" text-anchor="start" font-size="12" font-weight="400" fill="#4a5c53">IDX (MaBH)   ·   UQ (MaTK, MaBH)</text><text x="868" y="476.56" dominant-baseline="central" text-anchor="start" font-size="12" font-weight="400" fill="#4a5c53">CK_DanhGia_SoSao · SoSao BETWEEN 1 AND 5</text>
+<text x="64" y="554.5" dominant-baseline="central" text-anchor="start" font-size="17" font-weight="700" fill="#19382f">Ghi chú</text>
+<text x="334" y="554.5" dominant-baseline="central" text-anchor="start" font-size="13" font-weight="400" fill="#4a5c53">PK (MaGC)</text>
+<text x="64" y="889" dominant-baseline="central" text-anchor="start" font-size="12" font-weight="400" fill="#4a5c53">IDX (MaBH)   ·   IDX (MaTK)</text>
+<text x="868" y="554.5" dominant-baseline="central" text-anchor="start" font-size="17" font-weight="700" fill="#19382f">Từ vựng</text>
+<text x="1138" y="554.5" dominant-baseline="central" text-anchor="start" font-size="13" font-weight="400" fill="#4a5c53">PK (MaTV)</text>
+<text x="868" y="889" dominant-baseline="central" text-anchor="start" font-size="12" font-weight="400" fill="#4a5c53">IDX (MaBH)   ·   IDX (MaTK)</text>
+<text x="466" y="974.5" dominant-baseline="central" text-anchor="start" font-size="17" font-weight="700" fill="#19382f">Lượt làm bài</text>
+<text x="736" y="974.5" dominant-baseline="central" text-anchor="start" font-size="13" font-weight="400" fill="#4a5c53">PK (MaTK, MaCau, Lan)</text>
+<text x="466" y="1309" dominant-baseline="central" text-anchor="start" font-size="12" font-weight="400" fill="#4a5c53">IDX (MaCau)</text>
+</svg></div></section>
+<footer>Nguồn lược đồ: ApplicationDbContextModelSnapshot.cs và migration 20261203130040_UseChoDuyetForInstructorAccounts.</footer>
+</main></body>
+</html>
