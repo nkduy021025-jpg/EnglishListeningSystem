@@ -45,7 +45,7 @@ namespace EnglishListeningSystem.Controllers
             await using IDbContextTransaction giaoDich =
                 await _context.Database.BeginTransactionAsync(IsolationLevel.RepeatableRead);
 
-            int? tongDiemTichLuy = await _context.TaiKhoans.AsNoTracking()
+            int? tongDiemTichLuy = await _context.TaiKhoans
                 .Where(tk => tk.MaTK == maTK && tk.TrangThaiTK)
                 .Select(tk => (int?)tk.DiemTichLuy)
                 .SingleOrDefaultAsync();
@@ -54,12 +54,12 @@ namespace EnglishListeningSystem.Controllers
                 return Forbid();
             }
 
-            Dictionary<int, DateTime> ngayLamGanNhat = await _context.TienDoBaiHocs.AsNoTracking()
+            Dictionary<int, DateTime> ngayLamGanNhat = await _context.TienDoBaiHocs
                 .Where(tienDo => tienDo.MaTK == maTK)
                 .Select(tienDo => new { tienDo.MaBH, tienDo.NgayCapNhat })
                 .ToDictionaryAsync(tienDo => tienDo.MaBH, tienDo => tienDo.NgayCapNhat);
 
-            IQueryable<LamBai> dsLanLam = _context.LamBais.AsNoTracking().Where(lan => lan.MaTK == maTK);
+            IQueryable<LamBai> dsLanLam = _context.LamBais.Where(lan => lan.MaTK == maTK);
             List<KetQuaLichSuTheoCau> dsKetQuaTheoCau = await dsLanLam
                 .GroupBy(lan => new { lan.MaCau, lan.MaCauNavigation.MaBH })
                 .Select(nhom => new KetQuaLichSuTheoCau(nhom.Key.MaCau, nhom.Key.MaBH,
@@ -130,8 +130,6 @@ namespace EnglishListeningSystem.Controllers
             ViewBag.TongSoCau = tongSoCauTheoBai;
             ViewBag.SoCauHoanThanh = soCauHoanThanhTheoBai;
             ViewBag.TyLeHoanThanh = tyLeTheoBai;
-            // Mỗi câu đúng lần đầu đóng góp một điểm cho bài học.
-            ViewBag.DiemBaiHoc = soCauHoanThanhTheoBai;
             ViewBag.TrangThai = trangThaiTheoBai;
             ViewBag.NgayLamGanNhat = ngayLamGanNhat;
             ViewBag.TongDiemTichLuy = tongDiemTichLuy.Value;
@@ -265,7 +263,7 @@ namespace EnglishListeningSystem.Controllers
 
             List<CauChep> dsCau = baiHoc.CauCheps.Where(cau => cau.TrangThaiDuyet)
                 .OrderBy(cau => cau.ThuTuCau).ThenBy(cau => cau.MaCau).ToList();
-            List<DanhGia> dsDanhGia = await _context.DanhGias.AsNoTracking()
+            List<DanhGia> dsDanhGia = await _context.DanhGias
                 .Where(item => item.MaBH == id)
                 .Include(item => item.MaTKNavigation)
                 .OrderByDescending(item => item.NgayDanhGia)
@@ -322,7 +320,7 @@ namespace EnglishListeningSystem.Controllers
                 return BadRequest("Choose a valid lesson.");
             }
 
-            string? tenFile = await _context.BaiHocs.AsNoTracking()
+            string? tenFile = await _context.BaiHocs
                 .Where(bh => bh.MaBH == maBH && bh.MaDMNavigation.TrangThaiHienThi)
                 .Select(bh => bh.AudioUrl)
                 .SingleOrDefaultAsync();
@@ -384,7 +382,7 @@ namespace EnglishListeningSystem.Controllers
                 return BadRequest(new { message = "Enter a valid transcript of up to 1,000 characters." });
             }
 
-            int? maBH = await _context.CauCheps.AsNoTracking()
+            int? maBH = await _context.CauCheps
                 .Where(cau => cau.MaCau == maCau && cau.TrangThaiDuyet && cau.MaBHNavigation.MaDMNavigation.TrangThaiHienThi)
                 .Select(cau => (int?)cau.MaBH).SingleOrDefaultAsync();
             if (maBH == null)
@@ -539,7 +537,7 @@ namespace EnglishListeningSystem.Controllers
 
         private IQueryable<CauChep> TruyVanCauDaMo(int maTK)
         {
-            IQueryable<CauChep> dsCauDaDuyet = _context.CauCheps.AsNoTracking().Where(cau => cau.TrangThaiDuyet);
+            IQueryable<CauChep> dsCauDaDuyet = _context.CauCheps.Where(cau => cau.TrangThaiDuyet);
 
             // Câu được mở khi mọi câu đứng trước đã có lượt làm đúng.
             return dsCauDaDuyet.Where(cau => cau.MaBHNavigation.MaDMNavigation.TrangThaiHienThi)

@@ -79,7 +79,7 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <input type="hidden" name="MaBH" value="@Model.MaBH" />
+                <input type="hidden" asp-for="MaBH" />
                 <div class="mb-3">
                     <label class="form-label" for="sua-ten">Lesson Title</label>
                     <input class="form-control" id="sua-ten" name="TenBH" value="@Model.TenBH" minlength="3"

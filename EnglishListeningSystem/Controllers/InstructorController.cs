@@ -27,7 +27,7 @@ namespace EnglishListeningSystem.Controllers
         [HttpGet]
         public async Task<IActionResult> Index()
         {
-            List<InstructorTopicSummary> dsDanhMuc = await _context.DanhMucs.AsNoTracking()
+            List<InstructorTopicSummary> dsDanhMuc = await _context.DanhMucs
                 .OrderBy(dm => dm.MaDM)
                 .Select(dm => new InstructorTopicSummary
                 {
@@ -94,8 +94,8 @@ namespace EnglishListeningSystem.Controllers
                     return RedirectToAction(nameof(ManageTopics));
                 }
 
-                int soBaiHoc = await _context.BaiHocs.CountAsync(bh => bh.MaDM == maDM);
-                if (soBaiHoc > 0)
+                bool coBaiHoc = await _context.BaiHocs.AnyAsync(bh => bh.MaDM == maDM);
+                if (coBaiHoc)
                 {
                     TempData["ErrorMessage"] = "Cannot delete this topic because it still contains lessons. Please delete all lessons in this topic first!";
                     return RedirectToAction(nameof(ManageTopics));
@@ -129,7 +129,7 @@ namespace EnglishListeningSystem.Controllers
                 return NotFound();
             }
 
-            List<InstructorLessonSummary> dsBaiHoc = await _context.BaiHocs.AsNoTracking()
+            List<InstructorLessonSummary> dsBaiHoc = await _context.BaiHocs
                 .Where(bh => bh.MaDM == maDM)
                 .OrderByDescending(bh => bh.MaBH)
                 .Select(bh => new InstructorLessonSummary
@@ -760,7 +760,7 @@ namespace EnglishListeningSystem.Controllers
                     dm = new DanhMuc();
                 }
 
-                IQueryable<DanhMuc> dsChuDeKhac = _context.DanhMucs.AsNoTracking();
+                IQueryable<DanhMuc> dsChuDeKhac = _context.DanhMucs;
                 if (maDM.HasValue)
                 {
                     dsChuDeKhac = dsChuDeKhac.Where(item => item.MaDM != maDM.Value);

@@ -25,9 +25,10 @@ namespace EnglishListeningSystem.Controllers
         {
             roleFilter = roleFilter?.Trim() ?? "All";
             searchTerm = searchTerm?.Trim() ?? string.Empty;
+            bool locHocVien = string.Equals(roleFilter, "Student", StringComparison.OrdinalIgnoreCase);
+            bool locGiangVien = string.Equals(roleFilter, "Instructor", StringComparison.OrdinalIgnoreCase);
             if (roleFilter.Length > 0 && !string.Equals(roleFilter, "All", StringComparison.OrdinalIgnoreCase)
-                && !string.Equals(roleFilter, "Student", StringComparison.OrdinalIgnoreCase)
-                && !string.Equals(roleFilter, "Instructor", StringComparison.OrdinalIgnoreCase))
+                && !locHocVien && !locGiangVien)
             {
                 return BadRequest("Select All, Student, or Instructor.");
             }
@@ -77,12 +78,12 @@ namespace EnglishListeningSystem.Controllers
             ViewBag.DangHoatDong = dangHoatDong;
             ViewBag.DangBiKhoa = tongTaiKhoan - dangHoatDong;
 
-            if (string.Equals(roleFilter, "Student", StringComparison.OrdinalIgnoreCase))
+            if (locHocVien)
             {
                 roleFilter = "Student";
                 dsTaiKhoan = dsTaiKhoan.Where(t => t.VaiTro.ToLower() == "student");
             }
-            else if (string.Equals(roleFilter, "Instructor", StringComparison.OrdinalIgnoreCase))
+            else if (locGiangVien)
             {
                 roleFilter = "Instructor";
                 dsTaiKhoan = dsTaiKhoan.Where(t => t.VaiTro.ToLower() == "instructor");

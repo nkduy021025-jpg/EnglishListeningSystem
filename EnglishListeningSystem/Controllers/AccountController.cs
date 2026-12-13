@@ -134,14 +134,13 @@ namespace EnglishListeningSystem.Controllers
             }
 
             hoTen = hoTen.Trim();
-            string tenDangNhapMoi = tenDangNhap;
             if (!QuyTacNhapLieu.DoDaiHopLe(hoTen, 2, 100) || !QuyTacNhapLieu.KhopDinhDang(hoTen, QuyTacNhapLieu.MauHoTen))
             {
                 TempData["InfoError"] = "Enter a full name of 2 to 100 characters using only letters and spaces.";
                 return RedirectToAction(nameof(ThongTinCaNhan));
             }
-            else if (!QuyTacNhapLieu.DoDaiHopLe(tenDangNhapMoi, 4, 50)
-                || !QuyTacNhapLieu.KhopDinhDang(tenDangNhapMoi, QuyTacNhapLieu.MauTenDangNhap))
+            else if (!QuyTacNhapLieu.DoDaiHopLe(tenDangNhap, 4, 50)
+                || !QuyTacNhapLieu.KhopDinhDang(tenDangNhap, QuyTacNhapLieu.MauTenDangNhap))
             {
                 TempData["InfoError"] = "Enter a username of 4 to 50 characters using only letters A–Z, digits, underscores, and periods.";
                 return RedirectToAction(nameof(ThongTinCaNhan));
@@ -152,14 +151,14 @@ namespace EnglishListeningSystem.Controllers
             {
                 return RedirectToAction("Index", "Home");
             }
-            if (await TrungTenDangNhapAsync(tenDangNhapMoi, tk.MaTK))
+            if (await TrungTenDangNhapAsync(tenDangNhap, tk.MaTK))
             {
                 TempData["InfoError"] = LoiTenDangNhapDaTonTai;
                 return RedirectToAction(nameof(ThongTinCaNhan));
             }
 
             tk.HoTen = hoTen;
-            tk.TenDangNhap = tenDangNhapMoi;
+            tk.TenDangNhap = tenDangNhap;
             try
             {
                 await _context.SaveChangesAsync();
@@ -231,7 +230,7 @@ namespace EnglishListeningSystem.Controllers
                 return null;
             }
 
-            return await _context.TaiKhoans.FirstOrDefaultAsync(t => t.MaTK == maTK);
+            return await _context.TaiKhoans.FindAsync(maTK);
         }
 
         private static ClaimsPrincipal TaoNguoiDungDangNhap(TaiKhoan tk)
@@ -255,9 +254,9 @@ namespace EnglishListeningSystem.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Register(RegisterViewModel model)
         {
-            string? emailNhap = model.Email?.Trim();
-            string? hoTen = model.HoTen?.Trim();
-            if (model.HoTen != null && model.HoTen.Length <= 100)
+            string emailNhap = model.Email;
+            string hoTen = model.HoTen;
+            if (hoTen.Length <= 100)
             {
                 TempData["RegHoTen"] = hoTen;
             }
@@ -265,7 +264,7 @@ namespace EnglishListeningSystem.Controllers
             {
                 TempData["RegUsername"] = model.Username;
             }
-            if (model.Email != null && model.Email.Length <= 150)
+            if (emailNhap.Length <= 150)
             {
                 TempData["RegEmail"] = emailNhap;
             }
@@ -312,7 +311,7 @@ namespace EnglishListeningSystem.Controllers
             }
 
             TaiKhoan tk = new TaiKhoan();
-            tk.HoTen = hoTen!;
+            tk.HoTen = hoTen;
             tk.TenDangNhap = tenDangNhap;
             tk.Email = emailNhap;
             tk.VaiTro = model.VaiTro;

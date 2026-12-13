@@ -6,7 +6,6 @@
     IReadOnlyDictionary<int, int> tongSoCauTheoBai = (IReadOnlyDictionary<int, int>)ViewBag.TongSoCau;
     IReadOnlyDictionary<int, int> soCauHoanThanhTheoBai = (IReadOnlyDictionary<int, int>)ViewBag.SoCauHoanThanh;
     IReadOnlyDictionary<int, decimal> tyLeTheoBai = (IReadOnlyDictionary<int, decimal>)ViewBag.TyLeHoanThanh;
-    IReadOnlyDictionary<int, int> diemTheoBai = (IReadOnlyDictionary<int, int>)ViewBag.DiemBaiHoc;
     IReadOnlyDictionary<int, string> trangThaiTheoBai = (IReadOnlyDictionary<int, string>)ViewBag.TrangThai;
     IReadOnlyDictionary<int, DateTime> ngayLamGanNhat = (IReadOnlyDictionary<int, DateTime>)ViewBag.NgayLamGanNhat;
     CultureInfo vanHoaTiengAnh = CultureInfo.GetCultureInfo("en-US");
@@ -145,7 +144,8 @@ else
                                         <div class="progress-bar @mauTienDo" style="width: @(tyLe)%"></div>
                                     </div>
                                 </td>
-                                <td class="text-end fw-bold">@diemTheoBai[maBH]</td>
+                                @* Mỗi câu đúng lần đầu đóng góp một điểm cho bài học. *@
+                                <td class="text-end fw-bold">@soCauHoanThanh</td>
                                 <td><span class="badge @mauHuyHieu">@trangThai</span></td>
                                 <td>
                                     @if (item.MaDMNavigation.TrangThaiHienThi)
